@@ -13,7 +13,14 @@ fi
 
 mkdir -p "$config_directory"
 if [ -d "$config_seed_directory" ] && [ -w "$config_directory" ]; then
-  cp -Rn "$config_seed_directory"/. "$config_directory"/
+  # 已挂载的配置优先，避免 cp -n 在跳过已有文件时返回非零状态。
+  for config_file in "$config_seed_directory"/*.yaml; do
+    [ -f "$config_file" ] || continue
+    target="$config_directory/${config_file##*/}"
+    if [ ! -e "$target" ] && [ ! -L "$target" ]; then
+      cp "$config_file" "$target"
+    fi
+  done
 fi
 
 exec "$@"
