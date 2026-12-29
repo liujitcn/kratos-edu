@@ -5,12 +5,12 @@
 #   全仓生成：make gen
 #   全仓检查：make check
 #   统一打包：make package
-#   Docker 镜像：make docker-build
+#   Docker 镜像：make docker-build / make docker-push
 
 .PHONY: help init hooks check gen \
 	build build-backend build-frontend build-mp-weixin package package-backend package-frontend \
 	i18n i18n-check i18n-verify i18n-sync i18n-locale i18n-openapi \
-	docker-check docker-config docker-build docker-run docker-stop \
+	docker-check docker-buildx-check docker-config docker-build docker-push docker-push-hw docker-run docker-stop \
 	tag
 
 # ===== 公共路径与参数 =====
@@ -50,8 +50,13 @@ BACKEND_ARCHIVE ?= dist/$(BACKEND_PACKAGE_NAME).tar.gz
 DOCKER ?= docker
 DOCKER_CONTEXT ?= backend
 DOCKERFILE ?= backend/Dockerfile
-DOCKER_PLATFORM ?= linux/$(GOARCH)
-IMAGE ?= kratos-edu
+DOCKER_PLATFORM ?=
+DOCKER_PLATFORMS ?= $(if $(strip $(DOCKER_PLATFORM)),$(DOCKER_PLATFORM),linux/amd64,linux/arm64)
+# 将多架构镜像写入本地镜像存储，并使用 Docker media types。
+DOCKER_LOCAL_OUTPUT ?= --output type=image,oci-mediatypes=false,store=true
+DOCKER_GOPROXY ?= $(or $(shell go env GOPROXY 2>/dev/null),https://proxy.golang.org,direct)
+IMAGE ?= kratos/kratos-edu
+DOCKER_PUSH_IMAGE ?= swr.cn-north-4.myhuaweicloud.com/liujitcn/$(IMAGE)
 PROJECT_VERSION_FILE ?= $(BACKEND_DIR)/internal/const/app.go
 PROJECT_VERSION := $(shell sed -n 's/^[[:space:]]*Version[[:space:]]*=[[:space:]]*"\([^"]*\)".*/\1/p' "$(PROJECT_VERSION_FILE)")
 TAG ?= $(PROJECT_VERSION)
@@ -187,13 +192,17 @@ docker-check:
 	@"$(DOCKER)" info >/dev/null 2>&1 || (echo "Docker 服务不可用，请确认 Docker Desktop 或 Docker daemon 已启动" && exit 1)
 	@echo "==> Docker 可用: $$($(DOCKER) version --format 'client={{.Client.Version}} server={{.Server.Version}}')"
 
+# 检查 Docker Buildx 是否可用。
+docker-buildx-check: docker-check
+	@"$(DOCKER)" buildx version >/dev/null 2>&1 || (echo "Docker Buildx 不可用，请安装或启用 buildx 插件" && exit 1)
+
 # 初始化可由宿主机修改的容器运行配置。
 docker-config:
 	@test -d "$(DOCKER_CONFIG_SOURCE_DIR)" || (echo "未找到源配置目录: $(DOCKER_CONFIG_SOURCE_DIR)" && exit 1)
 	@if [ ! -d "$(DOCKER_CONFIG_DIR)" ]; then \
 		mkdir -p "$(DOCKER_CONFIG_DIR)"; \
 		cp "$(DOCKER_CONFIG_SOURCE_DIR)"/*.yaml "$(DOCKER_CONFIG_DIR)/"; \
-		for config_file in data.yaml data.dev.yaml logger.yaml pprof.yaml registry.yaml key.yaml; do \
+		for config_file in data.yaml data.dev.yaml data.local.yaml data.pg.yaml logger.yaml pprof.yaml registry.yaml key.yaml; do \
 			if [ -f "$(DOCKER_CONFIG_DIR)/$$config_file" ]; then \
 				perl -pi -e 's/127\.0\.0\.1/host.docker.internal/g; s/localhost/host.docker.internal/g' "$(DOCKER_CONFIG_DIR)/$$config_file"; \
 			fi; \
@@ -201,16 +210,33 @@ docker-config:
 		echo "==> Docker 运行配置已初始化: $(DOCKER_CONFIG_DIR)"; \
 	fi
 
-# 构建三端静态资源、后端程序和 Docker 镜像。
-docker-build: docker-check
-	@test -n "$(TAG)" || (echo "无法从 $(PROJECT_VERSION_FILE) 读取 Docker 镜像版本，请检查 Version 定义或显式指定 TAG" && exit 1)
+# 构建三端静态资源和 Docker 镜像，默认将双架构镜像写入本机。
+docker-build: docker-buildx-check
+	@test -n "$(TAG)" || (echo "无法读取项目版本，请检查 $(PROJECT_VERSION_FILE) 或指定 TAG" && exit 1)
 	@test -f "$(DOCKERFILE)" || (echo "未找到 Dockerfile: $(DOCKERFILE)，请通过 DOCKERFILE 指定有效文件" && exit 1)
 	@$(MAKE) build-frontend
-	@$(MAKE) -C "$(BACKEND_DIR)" build \
-		CGO_ENABLED="$(CGO_ENABLED)" GOOS=linux GOARCH="$(GOARCH)" \
-		BUILD_FLAGS="$(BUILD_FLAGS)" BINARY="$(BINARY)"
-	@"$(DOCKER)" build $(DOCKER_BUILD_ARGS) --platform "$(DOCKER_PLATFORM)" -f "$(DOCKERFILE)" -t "$(IMAGE):$(TAG)" "$(DOCKER_CONTEXT)"
-	@echo "==> Docker 镜像已生成: $(IMAGE):$(TAG)"
+	@BUILDKIT_PROGRESS=plain "$(DOCKER)" buildx build $(DOCKER_BUILD_ARGS) \
+		--build-arg BUILD_FLAGS="$(BUILD_FLAGS)" \
+		--build-arg GOPROXY="$(DOCKER_GOPROXY)" \
+		--platform "$(DOCKER_PLATFORMS)" \
+		--provenance=false \
+		$(DOCKER_LOCAL_OUTPUT) \
+		-f "$(DOCKERFILE)" -t "$(IMAGE):$(TAG)" "$(DOCKER_CONTEXT)"
+	@echo "==> Docker 镜像构建完成: $(IMAGE):$(TAG) ($(DOCKER_PLATFORMS))"
+
+# 默认只向华为云 SWR 发布。
+docker-push: docker-push-hw
+
+# 推送成功后清理本机的远端标签和构建标签。
+docker-push-hw: docker-check
+	@test -n "$(TAG)" || (echo "无法读取项目版本，请检查 $(PROJECT_VERSION_FILE) 或指定 TAG" && exit 1)
+	@test -n "$(strip $(DOCKER_PUSH_IMAGE))" || (echo "请设置 DOCKER_PUSH_IMAGE" && exit 1)
+	@"$(DOCKER)" image inspect "$(IMAGE):$(TAG)" >/dev/null 2>&1 || (echo "未找到 Docker 镜像: $(IMAGE):$(TAG)，请先执行 make docker-build TAG=$(TAG)" && exit 1)
+	@"$(DOCKER)" tag "$(IMAGE):$(TAG)" "$(DOCKER_PUSH_IMAGE):$(TAG)"
+	@"$(DOCKER)" push "$(DOCKER_PUSH_IMAGE):$(TAG)"
+	@echo "==> Docker 镜像已推送: $(DOCKER_PUSH_IMAGE):$(TAG)"
+	@"$(DOCKER)" image rm "$(DOCKER_PUSH_IMAGE):$(TAG)" "$(IMAGE):$(TAG)" >/dev/null
+	@echo "==> 已删除本地推送标签和构建标签"
 
 # 使用宿主机数据和配置目录启动容器。
 docker-run: docker-check docker-config
@@ -279,7 +305,11 @@ help:
 	@echo "  make build                        构建后端和三个前端 H5 宿主"
 	@echo "  make build-mp-weixin              构建 uni-app 和 Taro 微信小程序"
 	@echo "  make package                      生成后端压缩包和全部 npm 包"
-	@echo "  make docker-build                 构建 Docker 镜像"
+	@echo "  make docker-build                 构建并写入默认 AMD64、ARM64 双架构镜像"
+	@echo "  make docker-push                  按 TAG 推送镜像到华为云 SWR"
+	@echo "  make docker-push-hw               按 TAG 推送镜像到 SWR"
+	@echo "  make docker-run                   启动本机 Docker 容器"
+	@echo "  make docker-stop                  停止本机 Docker 容器"
 	@echo "  make tag VERSION=0.0.1            发布根项目和 Backend tag（会提交并推送）"
 	@echo ""
 	@echo "可用目标:"
@@ -296,7 +326,7 @@ help:
 	@echo "常用参数（命令行使用 参数=值 覆盖）:"
 	@printf "  %-24s %s\n" "VERSION" "发布版本；为空时由发布脚本决定"
 	@printf "  %-24s %s\n" "DRY_RUN" "设为 1 时仅预览发布版本，不修改文件、不提交、不推送"
-	@printf "  %-24s %s\n" "GOOS / GOARCH" "后端和镜像目标平台，当前: $(GOOS) / $(GOARCH)"
+	@printf "  %-24s %s\n" "GOOS / GOARCH" "后端二进制目标平台，当前: $(GOOS) / $(GOARCH)"
 	@printf "  %-24s %s\n" "APP_ENV" "Docker 容器运行环境，当前: $(APP_ENV)"
 	@printf "  %-24s %s\n" "BINARY" "后端二进制输出，当前: $(BINARY)"
 	@printf "  %-24s %s\n" "BACKEND_ARCHIVE" "后端目录内压缩包输出，当前: $(BACKEND_ARCHIVE)"
@@ -304,10 +334,14 @@ help:
 	@printf "  %-24s %s\n" "I18N_SOURCE_LOCALE" "源语言，当前: $(I18N_SOURCE_LOCALE)"
 	@printf "  %-24s %s\n" "I18N_OFFLINE" "设为 1 时离线生成"
 	@printf "  %-24s %s\n" "I18N_AUTO_LOCALIZE" "OpenAPI 是否自动翻译，当前: $(I18N_AUTO_LOCALIZE)"
-	@printf "  %-24s %s\n" "IMAGE / TAG" "Docker 镜像，当前: $(IMAGE):$(TAG)"
+	@printf "  %-24s %s\n" "IMAGE / TAG" "Docker 镜像；TAG 默认读取服务版本，当前: $(IMAGE):$(TAG)"
 	@printf "  %-24s %s\n" "DOCKER_CONTEXT" "Docker 构建上下文，当前: $(DOCKER_CONTEXT)"
 	@printf "  %-24s %s\n" "DOCKERFILE" "Dockerfile 路径，当前: $(DOCKERFILE)"
-	@printf "  %-24s %s\n" "DOCKER_PLATFORM" "Docker 平台，当前: $(DOCKER_PLATFORM)"
+	@printf "  %-24s %s\n" "DOCKER_PLATFORMS" "Docker 构建平台列表，当前: $(DOCKER_PLATFORMS)"
+	@printf "  %-24s %s\n" "DOCKER_PLATFORM" "单平台参数，将用作 DOCKER_PLATFORMS 的默认值"
+	@printf "  %-24s %s\n" "DOCKER_LOCAL_OUTPUT" "Docker 本地输出方式，当前: $(DOCKER_LOCAL_OUTPUT)"
+	@printf "  %-24s %s\n" "DOCKER_PUSH_IMAGE" "华为云 SWR 推送目标，当前为 $(DOCKER_PUSH_IMAGE):$(TAG)"
+	@printf "  %-24s %s\n" "DOCKER_GOPROXY" "Docker 内 Go 模块代理，当前: $(DOCKER_GOPROXY)"
 	@printf "  %-24s %s\n" "CONTAINER_NAME" "Docker 容器名，当前: $(CONTAINER_NAME)"
 	@printf "  %-24s %s\n" "DOCKER_NETWORK" "Docker 网络，当前: $(DOCKER_NETWORK)"
 	@printf "  %-24s %s\n" "DOCKER_HTTP_PORT" "宿主机 HTTP 端口，当前: $(DOCKER_HTTP_PORT)"

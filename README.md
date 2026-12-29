@@ -59,7 +59,27 @@ make -C frontend check
 
 使用配套的移动端底座处理会员分包和默认图片，业务图片优先通过模块导入，不要在宿主重复注册打包插件。发布前在微信开发者工具「代码依赖分析」中检查主包大小和分包引用。
 
+## Docker 构建与运行
+
+默认镜像名为 `kratos/kratos-edu`，标签取自 `backend/internal/const/app.go` 的 `Version`。首次构建前运行 `make -C frontend init` 安装三个工作区的依赖。
+
+```bash
+make docker-buildx-check
+make docker-build
+make docker-config
+```
+
+构建先生成三个 H5 宿主，再由 Buildx 在镜像内编译 Linux AMD64 和 ARM64 程序。本机需要支持多架构的 Docker 镜像存储。只构建单个平台可用 `make docker-build DOCKER_PLATFORM=linux/amd64`，显式设置的 `DOCKER_PLATFORMS` 优先。
+
+镜像排除本机数据库、密钥和开发环境配置。`make docker-config` 首次生成 `backend/runtime/configs`，保留已有目录。运行前核对其中的 `data.yaml` 和 `key.yaml`，通过 `DOCKER_RUN_ARGS` 只读挂载外部根密钥，确保配置指向容器内可读路径。使用 `make docker-run APP_ENV=prod` 启动，使用 `make docker-stop` 停止。
+
+手动发布前先登录华为云 SWR。执行 `make docker-push` 或 `make docker-push-hw` 将本地镜像推送到 `swr.cn-north-4.myhuaweicloud.com/liujitcn/kratos/kratos-edu`。构建时若覆盖了 `IMAGE` 或 `TAG`，运行和推送时使用相同参数。成功推送后会清理本地推送标签和构建标签。
+
 ## 版本发布
+
+[CI](.github/workflows/ci.yml) 检查推送到 `main` 的提交和面向 `main` 的拉取请求。[镜像发布](.github/workflows/release.yml) 只在推送与后端版本一致的根标签 `vX.Y.Z` 时，检查并发布 `linux/amd64` 和 `linux/arm64` 镜像到 `swr.cn-north-4.myhuaweicloud.com/liujitcn/kratos/kratos-edu:X.Y.Z`。
+
+在仓库的 Actions Secrets 中配置 `SWR_USERNAME` 和 `SWR_PASSWORD`。从 Actions 选择「华为云 SWR 镜像发布」并在 `main` 手动运行，可验证登录和双架构构建，不会推送镜像。
 
 ```bash
 make tag DRY_RUN=1
