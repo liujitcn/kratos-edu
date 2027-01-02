@@ -1,0 +1,13 @@
+// 微信组件启用 apply-shared，底座提交按钮需要从应用样式表读取业务样式。
+@use './views/teacher/styles.scss' with (
+  $u: 1rpx
+);
+
+/* #ifdef H5 || MP-WEIXIN */
+@include styles.skeleton-motion;
+/* #endif */
+.edu-caption {
+  font-size: inherit;
+  line-height: inherit;
+  text-align: center;
+}

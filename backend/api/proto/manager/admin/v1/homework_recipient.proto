@@ -1,0 +1,131 @@
+syntax = "proto3";
+
+package manager.admin.v1;
+
+import "buf/validate/validate.proto";
+import "gnostic/openapi/v3/annotations.proto";
+import "google/api/annotations.proto";
+import "manager/common/v1/answer_enum.proto";
+import "manager/common/v1/homework_enum.proto";
+
+// 作业接收服务
+service HomeworkRecipientService {
+  // 查询作业接收名单
+  rpc PageRecipients(PageRecipientsRequest) returns (PageRecipientsResponse) {
+    option (google.api.http) = {
+      get: "/api/v1/admin/homework/{id}/recipients"
+    };
+  }
+
+  // 提醒指定接收人
+  rpc RemindRecipients(RemindRecipientsRequest) returns (RemindRecipientsResponse) {
+    option (google.api.http) = {
+      post: "/api/v1/admin/homework/{id}/remind"
+      body: "*"
+    };
+  }
+
+  // 退回重交或指定订正
+  rpc ReturnHomework(ReturnHomeworkRequest) returns (ReturnHomeworkResponse) {
+    option (google.api.http) = {
+      post: "/api/v1/admin/homework/recipients/{id}/return"
+      body: "*"
+    };
+  }
+
+  // 复核订正
+  rpc CheckCorrection(CheckCorrectionRequest) returns (CheckCorrectionResponse) {
+    option (google.api.http) = {
+      post: "/api/v1/admin/homework/recipients/{id}/check"
+      body: "*"
+    };
+  }
+}
+
+// 查询作业接收名单请求
+message PageRecipientsRequest {
+  int64 id = 1 [(gnostic.openapi.v3.property) = {description: "记录ID"}, (buf.validate.field).int64 = {gte: 1}]; // 记录ID
+  optional .manager.common.v1.ReceiptStatus status = 2 [(gnostic.openapi.v3.property) = {description: "接收状态：枚举【ReceiptStatus】"}, (buf.validate.field).enum = {defined_only: true, not_in: [0]}]; // 接收状态：枚举【ReceiptStatus】
+  optional bool linked = 3 [(gnostic.openapi.v3.property) = {description: "已关联家长"}]; // 已关联家长
+  string name = 4 [(gnostic.openapi.v3.property) = {description: "学生姓名"}, (buf.validate.field).string = {min_len: 0, max_len: 64}]; // 学生姓名
+  optional int32 page_num = 101 [(gnostic.openapi.v3.property) = {description: "页码"}, (buf.validate.field).int32 = {gte: 1, lte: 1000000}]; // 页码
+  optional int32 page_size = 102 [(gnostic.openapi.v3.property) = {description: "每页记录数"}, (buf.validate.field).int32 = {gte: 1, lte: 100}]; // 每页记录数
+}
+
+// 查询作业接收名单结果
+message PageRecipientsResponse {
+  repeated HomeworkRecipient items = 1 [(gnostic.openapi.v3.property) = {description: "接收记录"}]; // 接收记录
+  int64 total = 2 [(gnostic.openapi.v3.property) = {description: "总条数"}]; // 总条数
+}
+
+// 提醒指定接收人请求
+message RemindRecipientsRequest {
+  int64 id = 1 [(gnostic.openapi.v3.property) = {description: "记录ID"}, (buf.validate.field).int64 = {gte: 1}]; // 记录ID
+  repeated int64 recipient_ids = 2 [(gnostic.openapi.v3.property) = {description: "作业接收ID"}, (buf.validate.field).repeated = {min_items: 1, max_items: 500, unique: true, items: {int64: {gt: 0}}}]; // 作业接收ID
+  string request_id = 3 [(gnostic.openapi.v3.property) = {description: "幂等请求号"}, (buf.validate.field).string = {min_len: 1, max_len: 64, pattern: "(?s).*\\S.*"}]; // 幂等请求号
+}
+
+// 提醒指定接收人结果
+message RemindRecipientsResponse {
+  int32 notify_count = 1 [(gnostic.openapi.v3.property) = {description: "安排通知数"}]; // 安排通知数
+  int32 offline_count = 2 [(gnostic.openapi.v3.property) = {description: "需线下提醒人数"}]; // 需线下提醒人数
+}
+
+// 退回重交或指定订正请求
+message ReturnHomeworkRequest {
+  int64 id = 1 [(gnostic.openapi.v3.property) = {description: "记录ID"}, (buf.validate.field).int64 = {gte: 1}]; // 记录ID
+  int32 revision = 2 [(gnostic.openapi.v3.property) = {description: "当前版本"}, (buf.validate.field).int32 = {gte: 1}]; // 当前版本
+  bool correction = 3 [(gnostic.openapi.v3.property) = {description: "是否指定订正"}]; // 是否指定订正
+  string reason = 4 [(gnostic.openapi.v3.property) = {description: "退回原因"}, (buf.validate.field).string = {min_len: 1, max_len: 255, pattern: "(?s).*\\S.*"}]; // 退回原因
+  repeated int32 correction_seqs = 5 [(gnostic.openapi.v3.property) = {description: "订正题序"}, (buf.validate.field).repeated = {min_items: 0, max_items: 200, unique: true, items: {int32: {gt: 0}}}]; // 订正题序
+  string request_id = 6 [(gnostic.openapi.v3.property) = {description: "幂等请求号"}, (buf.validate.field).string = {min_len: 1, max_len: 64, pattern: "(?s).*\\S.*"}]; // 幂等请求号
+}
+
+// 退回重交或指定订正结果
+message ReturnHomeworkResponse {
+  int64 id = 1 [(gnostic.openapi.v3.property) = {description: "记录ID"}]; // 记录ID
+  int32 revision = 2 [(gnostic.openapi.v3.property) = {description: "当前版本"}]; // 当前版本
+  .manager.common.v1.ReceiptStatus status = 3 [(gnostic.openapi.v3.property) = {description: "接收状态：枚举【ReceiptStatus】"}]; // 接收状态：枚举【ReceiptStatus】
+  int32 round_no = 4 [(gnostic.openapi.v3.property) = {description: "当前轮次"}]; // 当前轮次
+}
+
+// 复核订正请求
+message CheckCorrectionRequest {
+  int64 id = 1 [(gnostic.openapi.v3.property) = {description: "记录ID"}, (buf.validate.field).int64 = {gte: 1}]; // 记录ID
+  int32 revision = 2 [(gnostic.openapi.v3.property) = {description: "当前版本"}, (buf.validate.field).int32 = {gte: 1}]; // 当前版本
+  int32 round_no = 3 [(gnostic.openapi.v3.property) = {description: "待复核轮次"}, (buf.validate.field).int32 = {gte: 1}]; // 待复核轮次
+  bool approve = 4 [(gnostic.openapi.v3.property) = {description: "是否通过"}]; // 是否通过
+  string feedback = 5 [(gnostic.openapi.v3.property) = {description: "复核反馈"}, (buf.validate.field).string = {min_len: 1, max_len: 255, pattern: "(?s).*\\S.*"}]; // 复核反馈
+  string request_id = 6 [(gnostic.openapi.v3.property) = {description: "幂等请求号"}, (buf.validate.field).string = {min_len: 1, max_len: 64, pattern: "(?s).*\\S.*"}]; // 幂等请求号
+}
+
+// 复核订正结果
+message CheckCorrectionResponse {
+  int64 id = 1 [(gnostic.openapi.v3.property) = {description: "记录ID"}]; // 记录ID
+  int32 revision = 2 [(gnostic.openapi.v3.property) = {description: "当前版本"}]; // 当前版本
+  .manager.common.v1.ReceiptStatus status = 3 [(gnostic.openapi.v3.property) = {description: "接收状态：枚举【ReceiptStatus】"}]; // 接收状态：枚举【ReceiptStatus】
+  int32 round_no = 4 [(gnostic.openapi.v3.property) = {description: "当前轮次"}]; // 当前轮次
+}
+
+// 单名学生作业接收进度
+message HomeworkRecipient {
+  int64 id = 1 [(gnostic.openapi.v3.property) = {description: "作业接收ID"}]; // 作业接收ID
+  int64 homework_id = 2 [(gnostic.openapi.v3.property) = {description: "作业ID"}]; // 作业ID
+  int64 roster_id = 3 [(gnostic.openapi.v3.property) = {description: "花名册ID"}]; // 花名册ID
+  .manager.common.v1.ReceiptStatus status = 4 [(gnostic.openapi.v3.property) = {description: "接收状态：枚举【ReceiptStatus】"}]; // 接收状态：枚举【ReceiptStatus】
+  int32 round_no = 5 [(gnostic.openapi.v3.property) = {description: "轮次"}]; // 轮次
+  string first_submitted_at = 6 [(gnostic.openapi.v3.property) = {description: "首次提交时间"}]; // 首次提交时间
+  string last_submitted_at = 7 [(gnostic.openapi.v3.property) = {description: "最近提交时间"}]; // 最近提交时间
+  string returned_reason = 8 [(gnostic.openapi.v3.property) = {description: "退回原因"}]; // 退回原因
+  repeated int32 correction_seqs = 9 [(gnostic.openapi.v3.property) = {description: "订正题序"}]; // 订正题序
+  int32 revision = 10 [(gnostic.openapi.v3.property) = {description: "版本"}]; // 版本
+  string name = 11 [(gnostic.openapi.v3.property) = {description: "姓名"}]; // 姓名
+  string student_no = 12 [(gnostic.openapi.v3.property) = {description: "班内编号"}]; // 班内编号
+  bool linked = 13 [(gnostic.openapi.v3.property) = {description: "已关联家长"}]; // 已关联家长
+  .manager.common.v1.SubmissionChannel channel = 14 [(gnostic.openapi.v3.property) = {description: "提交渠道：枚举【SubmissionChannel】"}]; // 提交渠道：枚举【SubmissionChannel】
+  int64 attempt_id = 15 [(gnostic.openapi.v3.property) = {description: "最新答卷ID"}]; // 最新答卷ID
+  int32 grading_version = 16 [(gnostic.openapi.v3.property) = {description: "评分版本"}]; // 评分版本
+  optional int32 total_score = 17 [(gnostic.openapi.v3.property) = {description: "最新得分"}]; // 最新得分
+  bool overdue = 18 [(gnostic.openapi.v3.property) = {description: "是否逾期"}]; // 是否逾期
+  repeated int64 attempt_ids = 19 [(gnostic.openapi.v3.property) = {description: "历次交卷ID"}]; // 历次交卷ID
+}

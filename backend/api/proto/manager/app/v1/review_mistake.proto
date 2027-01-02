@@ -1,0 +1,97 @@
+syntax = "proto3";
+
+package manager.app.v1;
+
+import "buf/validate/validate.proto";
+import "gnostic/openapi/v3/annotations.proto";
+import "google/api/annotations.proto";
+import "manager/app/v1/answer_attempt.proto";
+import "manager/common/v1/answer_enum.proto";
+import "manager/common/v1/review_enum.proto";
+
+// 错题服务
+service ReviewMistakeService {
+  // 查询可见错题
+  rpc PageMistakes(PageMistakesRequest) returns (PageMistakesResponse) {
+    option (google.api.http) = {
+      get: "/api/v1/app/review/mistakes"
+    };
+  }
+
+  // 查看错题与复习历史
+  rpc GetMistake(GetMistakeRequest) returns (GetMistakeResponse) {
+    option (google.api.http) = {
+      get: "/api/v1/app/review/mistakes/{id}"
+    };
+  }
+
+  // 标注错因
+  rpc SetMistakeCause(SetMistakeCauseRequest) returns (SetMistakeCauseResponse) {
+    option (google.api.http) = {
+      put: "/api/v1/app/review/mistakes/{id}/cause"
+      body: "*"
+    };
+  }
+}
+
+// 查询可见错题请求
+message PageMistakesRequest {
+  int64 student_id = 1 [(gnostic.openapi.v3.property) = {description: "孩子ID"}, (buf.validate.field).int64.gt = 0]; // 孩子ID
+  optional int64 subject_id = 2 [(gnostic.openapi.v3.property) = {description: "学科ID"}, (buf.validate.field).int64.gt = 0]; // 学科ID
+  optional int64 point_id = 3 [(gnostic.openapi.v3.property) = {description: "知识点ID"}, (buf.validate.field).int64.gt = 0]; // 知识点ID
+  optional .manager.common.v1.MistakeCause cause = 4 [(gnostic.openapi.v3.property) = {description: "错因：枚举【MistakeCause】"}, (buf.validate.field).enum = {defined_only: true, not_in: [0]}]; // 错因：枚举【MistakeCause】
+  optional .manager.common.v1.MistakeStatus status = 5 [(gnostic.openapi.v3.property) = {description: "状态：枚举【MistakeStatus】"}, (buf.validate.field).enum = {defined_only: true, not_in: [0]}]; // 状态：枚举【MistakeStatus】
+  optional int32 page_num = 101 [(gnostic.openapi.v3.property) = {description: "页码"}, (buf.validate.field).int32 = {gte: 1, lte: 2147483647}]; // 页码
+  optional int32 page_size = 102 [(gnostic.openapi.v3.property) = {description: "每页数量"}, (buf.validate.field).int32 = {gte: 1, lte: 100}]; // 每页数量
+}
+
+// 查询可见错题结果
+message PageMistakesResponse {
+  repeated Mistake items = 1 [(gnostic.openapi.v3.property) = {description: "错题列表"}]; // 错题列表
+  int32 total = 2 [(gnostic.openapi.v3.property) = {description: "总数"}]; // 总数
+}
+
+// 查看错题与复习历史请求
+message GetMistakeRequest {
+  int64 id = 1 [(gnostic.openapi.v3.property) = {description: "错题ID"}, (buf.validate.field).int64.gt = 0]; // 错题ID
+}
+
+// 查看错题与复习历史结果
+message GetMistakeResponse {
+  Mistake mistake = 1 [(gnostic.openapi.v3.property) = {description: "错题"}]; // 错题
+  StudyResult result = 2 [(gnostic.openapi.v3.property) = {description: "原始题目作答及解析"}]; // 原始题目作答及解析
+  repeated ReviewRecord records = 3 [(gnostic.openapi.v3.property) = {description: "复习历史"}]; // 复习历史
+}
+
+// 标注错因请求
+message SetMistakeCauseRequest {
+  int64 id = 1 [(gnostic.openapi.v3.property) = {description: "错题ID"}, (buf.validate.field).int64.gt = 0]; // 错题ID
+  .manager.common.v1.MistakeCause cause = 2 [(gnostic.openapi.v3.property) = {description: "错因：枚举【MistakeCause】"}, (buf.validate.field).enum = {defined_only: true, not_in: [0]}]; // 错因：枚举【MistakeCause】
+}
+
+// 标注错因结果
+message SetMistakeCauseResponse {
+  Mistake mistake = 1 [(gnostic.openapi.v3.property) = {description: "错题"}]; // 错题
+}
+
+// 获准查看的错题
+message Mistake {
+  int64 id = 1 [(gnostic.openapi.v3.property) = {description: "错题ID"}]; // 错题ID
+  int64 subject_id = 2 [(gnostic.openapi.v3.property) = {description: "学科ID"}]; // 学科ID
+  repeated int64 point_ids = 3 [(gnostic.openapi.v3.property) = {description: "知识点"}]; // 知识点
+  string stem = 4 [(gnostic.openapi.v3.property) = {description: "题干"}]; // 题干
+  optional .manager.common.v1.MistakeCause cause = 5 [(gnostic.openapi.v3.property) = {description: "错因：枚举【MistakeCause】"}]; // 错因：枚举【MistakeCause】
+  .manager.common.v1.MistakeStatus status = 6 [(gnostic.openapi.v3.property) = {description: "状态：枚举【MistakeStatus】"}]; // 状态：枚举【MistakeStatus】
+  int64 plan_id = 7 [(gnostic.openapi.v3.property) = {description: "复习计划ID"}]; // 复习计划ID
+  string next_due_at = 8 [(gnostic.openapi.v3.property) = {description: "下次复习时间"}]; // 下次复习时间
+  int32 correct_streak = 9 [(gnostic.openapi.v3.property) = {description: "连续正确次数"}]; // 连续正确次数
+  string opened_at = 10 [(gnostic.openapi.v3.property) = {description: "首次错题时间"}]; // 首次错题时间
+}
+
+// 复习过程
+message ReviewRecord {
+  int64 attempt_id = 1 [(gnostic.openapi.v3.property) = {description: "答卷ID"}]; // 答卷ID
+  .manager.common.v1.AnswerVerdict verdict = 2 [(gnostic.openapi.v3.property) = {description: "复习判定：枚举【AnswerVerdict】"}]; // 复习判定：枚举【AnswerVerdict】
+  string reviewed_at = 3 [(gnostic.openapi.v3.property) = {description: "复习时间"}]; // 复习时间
+  string next_due_at = 4 [(gnostic.openapi.v3.property) = {description: "下次复习时间"}]; // 下次复习时间
+}

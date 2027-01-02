@@ -1,0 +1,33 @@
+syntax = "proto3";
+
+package manager.admin.v1;
+
+import "buf/validate/validate.proto";
+import "gnostic/openapi/v3/annotations.proto";
+import "google/api/annotations.proto";
+import "manager/admin/v1/question_item.proto";
+
+// 题目版本服务
+service QuestionVersionService {
+  // 审核题目版本
+  rpc ReviewQuestionVersion(ReviewQuestionVersionRequest) returns (ReviewQuestionVersionResponse) {
+    option (google.api.http) = {
+      post: "/api/v1/admin/question/versions/{id}/review"
+      body: "*"
+    };
+  }
+}
+
+// 审核题目版本请求
+message ReviewQuestionVersionRequest {
+  int64 id = 1 [(gnostic.openapi.v3.property) = {description: "版本ID"}, (buf.validate.field).int64.gt = 0]; // 版本ID
+  bool approve = 2 [(gnostic.openapi.v3.property) = {description: "审核通过"}]; // 审核通过
+  string reason = 3 [(gnostic.openapi.v3.property) = {description: "退回原因"}, (buf.validate.field).string.max_len = 255]; // 退回原因
+  int32 revision = 4 [(gnostic.openapi.v3.property) = {description: "题目修订号"}, (buf.validate.field).int32 = {gte: 1, lte: 2147483647}]; // 题目修订号
+  string request_id = 5 [(gnostic.openapi.v3.property) = {description: "请求编号"}, (buf.validate.field).string = {min_len: 1, max_len: 64}]; // 请求编号
+}
+
+// 审核题目版本结果
+message ReviewQuestionVersionResponse {
+  QuestionSummary question = 1 [(gnostic.openapi.v3.property) = {description: "审核结果"}]; // 审核结果
+}

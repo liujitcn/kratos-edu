@@ -1,1 +1,1016 @@
-{}
+{
+  "legacy.error.038cb44e0b64548d": {
+    "other": "Failed to disband family."
+  },
+  "legacy.error.04cc37e0ffcc4de0": {
+    "other": "Open the attachment from an authorized education page."
+  },
+  "legacy.error.097cbed7ec0c15e4": {
+    "other": "Failed to list my classes."
+  },
+  "legacy.error.09b3ac20d7d5746e": {
+    "other": "Failed to get teaching dashboard."
+  },
+  "legacy.error.0a98acce0bef3113": {
+    "other": "A family application is already pending."
+  },
+  "legacy.error.0ac64b21dd262846": {
+    "other": "Select a student enrolled in this class."
+  },
+  "legacy.error.0b1581f3cf1323ab": {
+    "other": "Incorrect number of columns for a question."
+  },
+  "legacy.error.0b48490ef2445096": {
+    "other": "Provide grading criteria for open-ended questions."
+  },
+  "legacy.error.0e721e7cd610c58c": {
+    "other": "Failed to list exam papers."
+  },
+  "legacy.error.0fdb46af01d0b47a": {
+    "other": "You do not have access to this question bank."
+  },
+  "legacy.error.10600ca3d9bd8097": {
+    "other": "This application expired. Scan the code again."
+  },
+  "legacy.error.106423d625a3247a": {
+    "other": "Finish grading and verifying corrections first."
+  },
+  "legacy.error.110ef2aec9c35d85": {
+    "other": "File storage is not configured."
+  },
+  "legacy.error.12a15ca9fe731fbb": {
+    "other": "Failed to get question generation rules."
+  },
+  "legacy.error.1347966abc5a8c51": {
+    "other": "Failed to save question draft."
+  },
+  "legacy.error.135053b3564a369d": {
+    "other": "Failed to get current family or my pending application."
+  },
+  "legacy.error.14b117ffbaf84fea": {
+    "other": "Access has expired or is not authorized."
+  },
+  "legacy.error.15bdff28791bcd49": {
+    "other": "Failed to get child exam calendar."
+  },
+  "legacy.error.1818bcf109087ea9": {
+    "other": "The textbook does not apply to this grade and subject."
+  },
+  "legacy.error.18a62698aa551f0f": {
+    "other": "Failed to add student to roster."
+  },
+  "legacy.error.19100e445b53b3c6": {
+    "other": "Failed to save revised grade."
+  },
+  "legacy.error.19ddcc3095112250": {
+    "other": "Failed to archive question."
+  },
+  "legacy.error.1a7b8507c3f45a94": {
+    "other": "Failed to get exam session."
+  },
+  "legacy.error.1b389add551f9aed": {
+    "other": "The generated count is incorrect. Generate again."
+  },
+  "legacy.error.1b886b1ecfe46b0e": {
+    "other": "This subject code is already in use in this tenant."
+  },
+  "legacy.error.1c198af4f5592bf1": {
+    "other": "Invalid start time."
+  },
+  "legacy.error.1cc022afb9c65190": {
+    "other": "Failed to remind selected recipients."
+  },
+  "legacy.error.1dbdad9f765bfd6e": {
+    "other": "Failed to withdraw my class application."
+  },
+  "legacy.error.1f776275a857162b": {
+    "other": "This round has already been submitted. Refresh to view it."
+  },
+  "legacy.error.1fcee31d94bfb538": {
+    "other": "Failed to generate question drafts for review."
+  },
+  "legacy.error.1ff9c1d77ef0fa02": {
+    "other": "The template must contain two operand placeholders."
+  },
+  "legacy.error.208f38b33506887f": {
+    "other": "Could not load assigned classes and pending work."
+  },
+  "legacy.error.2107be3bad6d9ef3": {
+    "other": "Invalid true-or-false response."
+  },
+  "legacy.error.211d49725a8d7523": {
+    "other": "Duplicate textbook."
+  },
+  "legacy.error.21de992f0222aeff": {
+    "other": "Invalid submission outcome."
+  },
+  "legacy.error.228936f604a9ea32": {
+    "other": "The first row must contain the class number and name columns."
+  },
+  "legacy.error.22f72ed121e9aa06": {
+    "other": "Failed to view mistakes and review history."
+  },
+  "legacy.error.23d632877267b2a6": {
+    "other": "Failed to apply to join family."
+  },
+  "legacy.error.24e509b1bec87413": {
+    "other": "Failed to export class progress."
+  },
+  "legacy.error.25be8e00aa15e2fa": {
+    "other": "The grade on the exam paper does not match the class."
+  },
+  "legacy.error.2971856073efd1b9": {
+    "other": "Homework photos must be PNG, JPEG or WebP."
+  },
+  "legacy.error.2a22aaa7055bb8c6": {
+    "other": "Failed to get student progress at school."
+  },
+  "legacy.error.2a65ac2a521c0e59": {
+    "other": "Column names do not match the question import template."
+  },
+  "legacy.error.2b7e93e49c865ea7": {
+    "other": "Failed to list my class applications."
+  },
+  "legacy.error.2c0bbf33eca6213d": {
+    "other": "Invalid verdict or duplicate or out-of-range question number."
+  },
+  "legacy.error.2d5b4551fa78fc54": {
+    "other": "Failed to submit homework photos for this round."
+  },
+  "legacy.error.2fc9d1b60a22970e": {
+    "other": "Failed to leave current family."
+  },
+  "legacy.error.32ab3bb5565e1f3e": {
+    "other": "Failed to get homework details."
+  },
+  "legacy.error.32df88659d333397": {
+    "other": "Specify one version or rule per question."
+  },
+  "legacy.error.33774793b48ec09e": {
+    "other": "Invalid review date format."
+  },
+  "legacy.error.3530a93539b0801a": {
+    "other": "Specify individual eligibility for the task."
+  },
+  "legacy.error.36af12b2e92b6b99": {
+    "other": "Failed to verify corrections."
+  },
+  "legacy.error.3744e819c4b36402": {
+    "other": "Specify homework or an exam for a school device."
+  },
+  "legacy.error.37b7f59fa6efb736": {
+    "other": "Some answer sheets are still in progress or awaiting grading."
+  },
+  "legacy.error.38755c7346e0dc98": {
+    "other": "Submit 1 to 15 homework images."
+  },
+  "legacy.error.3ade13d10f54f410": {
+    "other": "Failed to get child profile and study preferences."
+  },
+  "legacy.error.3b12be466367803b": {
+    "other": "Set points and choose exactly one version or rule per question."
+  },
+  "legacy.error.3c0680c16875d7d6": {
+    "other": "The invitation signing service is unavailable."
+  },
+  "legacy.error.3c164a579e4c3a18": {
+    "other": "Failed to save one response."
+  },
+  "legacy.error.3d3197924ccf9bf2": {
+    "other": "A guardian invitation cannot specify teaching subjects."
+  },
+  "legacy.error.3dae4c637c34b44e": {
+    "other": "You cannot manage shared question banks."
+  },
+  "legacy.error.3e53ec208d084f71": {
+    "other": "Failed to close submissions or archive."
+  },
+  "legacy.error.3f817db5a9047033": {
+    "other": "Difficulty must be an integer from 1 to 5."
+  },
+  "legacy.error.3fb4ca6238521a8f": {
+    "other": "This child is already linked to the class."
+  },
+  "legacy.error.4069787b8bbdb0fe": {
+    "other": "Failed to get grading queue."
+  },
+  "legacy.error.412fb76e42a804ae": {
+    "other": "No explanation is available for this question. Try again later."
+  },
+  "legacy.error.4203263836d879c3": {
+    "other": "Failed to print practice worksheet or separate answer key."
+  },
+  "legacy.error.42773eedc66fa203": {
+    "other": "Failed to transfer student out of class."
+  },
+  "legacy.error.4359590b6f0f1761": {
+    "other": "A submission roster cannot contain responses."
+  },
+  "legacy.error.45079cbebae9069d": {
+    "other": "Failed to validate or import questions."
+  },
+  "legacy.error.451e28e1f966a3e2": {
+    "other": "Failed to archive child and revoke access."
+  },
+  "legacy.error.452ac25f0b779eb6": {
+    "other": "Verify submitted corrections separately."
+  },
+  "legacy.error.452f476624ad97a2": {
+    "other": "Failed to get grading suggestions."
+  },
+  "legacy.error.46acf92d579b714f": {
+    "other": "Failed to filter questions."
+  },
+  "legacy.error.48121a47977de44c": {
+    "other": "Failed to end student mode and require adult verification."
+  },
+  "legacy.error.482b84eff89f659e": {
+    "other": "Failed to disable family invitation."
+  },
+  "legacy.error.49e2535e03f42221": {
+    "other": "Only private files for this homework are accepted."
+  },
+  "legacy.error.49f15a3c3a7e92af": {
+    "other": "Failed to review question version."
+  },
+  "legacy.error.4b58923b760785f4": {
+    "other": "The file or class roster changed. Check again."
+  },
+  "legacy.error.4b9ab26b09ff0b3d": {
+    "other": "The record changed. Refresh and try again."
+  },
+  "legacy.error.4dc49bb7bc7e2998": {
+    "other": "The exam or makeup exam is still open."
+  },
+  "legacy.error.4e5b890e2646ec2d": {
+    "other": "Invalid answer sheet source."
+  },
+  "legacy.error.4e7eb13b4b0807d0": {
+    "other": "Sign in on the device before entering student mode."
+  },
+  "legacy.error.4eeaacd1a6f2ba8f": {
+    "other": "Select an active child in this family."
+  },
+  "legacy.error.4f808f14ac98fe3e": {
+    "other": "Select addition, subtraction, multiplication or division."
+  },
+  "legacy.error.520c41db643a5fc8": {
+    "other": "Failed to review family application."
+  },
+  "legacy.error.523b45b732007d2a": {
+    "other": "This grade code is already in use within this stage."
+  },
+  "legacy.error.53f2b2325884a792": {
+    "other": "Sort order and parent node must be nonnegative."
+  },
+  "legacy.error.53fedcb7fe93e922": {
+    "other": "Failed to get weekly guardian report."
+  },
+  "legacy.error.55b373a20cca2348": {
+    "other": "Failed to apply to join class."
+  },
+  "legacy.error.5603655ac9c506f4": {
+    "other": "This device is in student mode. End the session and sign in again."
+  },
+  "legacy.error.56cbed4b1e8ea1a6": {
+    "other": "Failed to create child profile."
+  },
+  "legacy.error.56ecc48cf49eeb0a": {
+    "other": "Invalid visibility settings."
+  },
+  "legacy.error.56ed25b67647d40b": {
+    "other": "Failed to get child progress."
+  },
+  "legacy.error.56f5479c943f3e67": {
+    "other": "Invalid date range."
+  },
+  "legacy.error.576282a19090e424": {
+    "other": "Failed to start or resume an attempt."
+  },
+  "legacy.error.57a8e8961439934b": {
+    "other": "Failed to get available learning catalog."
+  },
+  "legacy.error.5b5b51036dac3acd": {
+    "other": "Failed to list class applications."
+  },
+  "legacy.error.5c03a43967f4f0b2": {
+    "other": "The learning objective or catalog entry is missing or disabled."
+  },
+  "legacy.error.5c53f0c0b1da07a2": {
+    "other": "The question score does not match the verdict."
+  },
+  "legacy.error.5ce4b08ed399a3c0": {
+    "other": "Failed to get reviews due."
+  },
+  "legacy.error.5d4cbd94e20dad3f": {
+    "other": "Failed to set homework visibility."
+  },
+  "legacy.error.5dcb703b8246e25d": {
+    "other": "No questions were assigned for correction."
+  },
+  "legacy.error.5df3167de47929c7": {
+    "other": "Student mode is not active."
+  },
+  "legacy.error.5f47723465b0ead6": {
+    "other": "The total score does not match the sum of question scores."
+  },
+  "legacy.error.608f3c95dab10c83": {
+    "other": "Only CSV and XLSX files are supported."
+  },
+  "legacy.error.62064093b3d06393": {
+    "other": "Failed to assign teaching subjects."
+  },
+  "legacy.error.62809db7391ee5d1": {
+    "other": "Failed to get accessible mistakes."
+  },
+  "legacy.error.62c3aa0986dca6d9": {
+    "other": "You cannot edit this grade."
+  },
+  "legacy.error.63b1cbc809b42b31": {
+    "other": "Enter a score for a partially correct answer."
+  },
+  "legacy.error.63ce83d4e85eaa84": {
+    "other": "The chapter or catalog entry is missing or disabled."
+  },
+  "legacy.error.648750780b204aac": {
+    "other": "Invalid education resource."
+  },
+  "legacy.error.677cf5b08b9a36f0": {
+    "other": "Failed to set exam visibility."
+  },
+  "legacy.error.67910fdc950f1b07": {
+    "other": "Invalid due date."
+  },
+  "legacy.error.67df4e4e46d3b5fc": {
+    "other": "Could not record submission. Refresh and try again."
+  },
+  "legacy.error.691d1b74d824a515": {
+    "other": "The subject is invalid, duplicated or disabled."
+  },
+  "legacy.error.693394c601f265bd": {
+    "other": "Each review record must refer to one original question."
+  },
+  "legacy.error.6968b0f3c1fe1048": {
+    "other": "Failed to get candidates and scores."
+  },
+  "legacy.error.69aaf37867d73a40": {
+    "other": "Failed to get printable homework."
+  },
+  "legacy.error.6ac6f9748db762db": {
+    "other": "Failed to schedule home practice."
+  },
+  "legacy.error.6bbec52076e2411a": {
+    "other": "Online exams do not accept paper submissions."
+  },
+  "legacy.error.6bd0656a1ed393a8": {
+    "other": "Duplicate chapter."
+  },
+  "legacy.error.6c51506a85db1f1f": {
+    "other": "The answer is duplicated or the option does not exist."
+  },
+  "legacy.error.6d54ff7c68aa32bb": {
+    "other": "Failed to record cause of mistake."
+  },
+  "legacy.error.6de1b37bbd105dda": {
+    "other": "Failed to get question banks."
+  },
+  "legacy.error.6e3fd1fb75af29be": {
+    "other": "You have already joined this class."
+  },
+  "legacy.error.704debf339a94aaf": {
+    "other": "Failed to explain a released question."
+  },
+  "legacy.error.72ee00a15551bb69": {
+    "other": "Enter a reason for returning the submission."
+  },
+  "legacy.error.731103dfe3abbffd": {
+    "other": "Failed to save learning objective."
+  },
+  "legacy.error.735d041e8253d76f": {
+    "other": "Failed to preview family invitation."
+  },
+  "legacy.error.7443079e471065cd": {
+    "other": "Please assess each open-ended question."
+  },
+  "legacy.error.7484308515e5592c": {
+    "other": "Failed to get guardian grants for a student."
+  },
+  "legacy.error.75c7b9aeb68efc20": {
+    "other": "Failed to update child profile."
+  },
+  "legacy.error.7688ef57c2d4b09e": {
+    "other": "Each option needs a unique ID and text."
+  },
+  "legacy.error.7969a16faa314f71": {
+    "other": "Invalid or duplicate option."
+  },
+  "legacy.error.7986123a96427812": {
+    "other": "Release scores before enabling feedback or sharing."
+  },
+  "legacy.error.798784305d5a4905": {
+    "other": "Required, up to 64 characters."
+  },
+  "legacy.error.7a47284880d2f8ec": {
+    "other": "Student mode has ended. Sign in again."
+  },
+  "legacy.error.7dffbf44fb028196": {
+    "other": "Failed to view homework details."
+  },
+  "legacy.error.7e97e7a7a8fb0641": {
+    "other": "The applicant role does not match the invitation."
+  },
+  "legacy.error.7ff2c52ac2d43bab": {
+    "other": "Duplicate student number in class or file."
+  },
+  "legacy.error.80d27376c4216306": {
+    "other": "Failed to list homework."
+  },
+  "legacy.error.81bbfa9b21e44351": {
+    "other": "Could not load the progress report for this class."
+  },
+  "legacy.error.822dc0f76bde6fe2": {
+    "other": "No active campuses are configured for this school"
+  },
+  "legacy.error.8231582eea5b8c07": {
+    "other": "The parent node is unavailable or would create a circular reference."
+  },
+  "legacy.error.82ae48b11fe83bb4": {
+    "other": "Invalid question number."
+  },
+  "legacy.error.83c5f54b0f5fbf76": {
+    "other": "Failed to confirm final grade."
+  },
+  "legacy.error.8470ae597da01327": {
+    "other": "Select either homework or an exam."
+  },
+  "legacy.error.889099ebd91745a9": {
+    "other": "Failed to view authorized question version."
+  },
+  "legacy.error.89d72ce0a09cbe11": {
+    "other": "Invalid question numbers for correction."
+  },
+  "legacy.error.8a01ee80b96e2ed4": {
+    "other": "Send reminders only to students who need to submit, resubmit or correct their work."
+  },
+  "legacy.error.8ced8dfb71202911": {
+    "other": "Enter a total score when recording only some questions."
+  },
+  "legacy.error.8e7fda70ce2a3a30": {
+    "other": "The teaching model returned no valid result. Try again later."
+  },
+  "legacy.error.8ea8428854e9e022": {
+    "other": "Upload educational attachments as private files."
+  },
+  "legacy.error.90319061bad9a830": {
+    "other": "Failed to submit saved responses."
+  },
+  "legacy.error.90a01acf3f8f6424": {
+    "other": "Failed to get homework recipients."
+  },
+  "legacy.error.92a63ad241f14085": {
+    "other": "Failed to create class."
+  },
+  "legacy.error.92a75ca653d5689d": {
+    "other": "Failed to get printable exam paper."
+  },
+  "legacy.error.9329b89df32965e5": {
+    "other": "The file contents changed. Upload the file again."
+  },
+  "legacy.error.93c7fa5c13e89c62": {
+    "other": "You cannot edit this subject."
+  },
+  "legacy.error.9420033c247fde78": {
+    "other": "Failed to view individual exam feedback."
+  },
+  "legacy.error.943ba8ec66c1698c": {
+    "other": "Could not save the grade."
+  },
+  "legacy.error.945320efc462d4c6": {
+    "other": "Failed to enter student mode."
+  },
+  "legacy.error.951296abc4f75859": {
+    "other": "The teaching model is not configured. Continue manually."
+  },
+  "legacy.error.956b1ee23394625e": {
+    "other": "Failed to save exam draft."
+  },
+  "legacy.error.95a91935cea0a508": {
+    "other": "Revoke or transfer homeroom duties first."
+  },
+  "legacy.error.968b24bee5e5b0d2": {
+    "other": "Invalid start date."
+  },
+  "legacy.error.96b0ee6e42512750": {
+    "other": "Select a child or specify a student and one task."
+  },
+  "legacy.error.96ce8ccee7c706ae": {
+    "other": "Failed to remove invited guardian."
+  },
+  "legacy.error.9849a314c0959766": {
+    "other": "Failed to get my school links for a child."
+  },
+  "legacy.error.9a88bb495a683f47": {
+    "other": "Failed to get full answer sheet and grading history."
+  },
+  "legacy.error.9e5f7066ad82a236": {
+    "other": "Provide a reason for regrading and the original grading version."
+  },
+  "legacy.error.9ef791c95565d426": {
+    "other": "Subject not found."
+  },
+  "legacy.error.a0b40c763b99d03d": {
+    "other": "The file changed. Validate it again."
+  },
+  "legacy.error.a0f49b675c89e806": {
+    "other": "Failed to save child’s subject preferences."
+  },
+  "legacy.error.a17483d4e9424db0": {
+    "other": "Use true or false for true-or-false questions."
+  },
+  "legacy.error.a2a2c6314235a28c": {
+    "other": "Request ID required."
+  },
+  "legacy.error.a4d6b7d489b54246": {
+    "other": "Failed to save exam paper draft."
+  },
+  "legacy.error.a56b98dee0e4b65f": {
+    "other": "Failed to get practice worksheet."
+  },
+  "legacy.error.a6bedfa4df273185": {
+    "other": "Duplicate learning objective."
+  },
+  "legacy.error.a6e670ac08993bad": {
+    "other": "The operation produced no valid result."
+  },
+  "legacy.error.a9a1e18f4b3e4e00": {
+    "other": "Failed to update family details."
+  },
+  "legacy.error.abe0b76ccc6a18e9": {
+    "other": "Failed to revoke a guardian’s school access."
+  },
+  "legacy.error.acdf06fd2b0b6765": {
+    "other": "Invalid date format."
+  },
+  "legacy.error.af29a7f0fba5f4b1": {
+    "other": "Failed to validate roster file."
+  },
+  "legacy.error.af40cb0c950212db": {
+    "other": "Work that has not been submitted cannot be graded."
+  },
+  "legacy.error.af46943a502e2ac5": {
+    "other": "Failed to return for resubmission or assign corrections."
+  },
+  "legacy.error.b080daa0e775c95d": {
+    "other": "Failed to list class roster."
+  },
+  "legacy.error.b0ede5b0765bd2b0": {
+    "other": "Failed to get exam paper details."
+  },
+  "legacy.error.b3064663dc06bde2": {
+    "other": "Failed to leave a class as co-teacher."
+  },
+  "legacy.error.b3fdae2444e427f4": {
+    "other": "Specify questions to correct for graded homework."
+  },
+  "legacy.error.b44713c50f584390": {
+    "other": "Failed to remove co-teacher."
+  },
+  "legacy.error.b5183983ef3a0838": {
+    "other": "Sign in again."
+  },
+  "legacy.error.b5335ad2fc527d77": {
+    "other": "Failed to get family details."
+  },
+  "legacy.error.b692c93fc1358bf0": {
+    "other": "Failed to get answer sheet feedback."
+  },
+  "legacy.error.b810e4f622ed34e9": {
+    "other": "Unknown worksheet source."
+  },
+  "legacy.error.b90279edfcbd2f66": {
+    "other": "Students share the same name. Check their numbers."
+  },
+  "legacy.error.b9116dd673ea49ba": {
+    "other": "Do not reuse a request ID for different content."
+  },
+  "legacy.error.b971e19ddbd042a1": {
+    "other": "Failed to publish homework."
+  },
+  "legacy.error.ba6f16c643b79c41": {
+    "other": "Verify the details and select a student on the roster."
+  },
+  "legacy.error.bb602e3a279af1f4": {
+    "other": "Grade not found or disabled."
+  },
+  "legacy.error.bb764d732310c541": {
+    "other": "Invalid file size."
+  },
+  "legacy.error.bba1a5cf4ea47163": {
+    "other": "Select teaching subjects."
+  },
+  "legacy.error.be7bfc0fb4955ed6": {
+    "other": "Use a previously uploaded private file."
+  },
+  "legacy.error.bee5cc7361dd70a9": {
+    "other": "You cannot archive this question."
+  },
+  "legacy.error.bfe0b4bbf0cd6ba2": {
+    "other": "Failed to issue family invitation QR code."
+  },
+  "legacy.error.c0053e7f2a817b3c": {
+    "other": "Select a valid time zone."
+  },
+  "legacy.error.c083df152d68f82d": {
+    "other": "Study access expired. Sign in again."
+  },
+  "legacy.error.c0df20848fd98690": {
+    "other": "This review plan has ended."
+  },
+  "legacy.error.c0fdc073d4a41e13": {
+    "other": "Failed to get child homework."
+  },
+  "legacy.error.c2c9579fffd9948c": {
+    "other": "Failed to get today’s tasks."
+  },
+  "legacy.error.c379f587f438cf9f": {
+    "other": "You have already joined this family."
+  },
+  "legacy.error.c3e72ee624a372a2": {
+    "other": "Use hours and minutes for the deadline."
+  },
+  "legacy.error.c4488815006c380f": {
+    "other": "Two columns are required."
+  },
+  "legacy.error.c4a5b733a7263623": {
+    "other": "This question type accepts one response only."
+  },
+  "legacy.error.c964a0423cd62f87": {
+    "other": "A roster entry cannot be specified for this application."
+  },
+  "legacy.error.ca7777b58c5f3f29": {
+    "other": "Could not save the subject."
+  },
+  "legacy.error.cc9ae89fdab76adb": {
+    "other": "Failed to issue class invitation QR code."
+  },
+  "legacy.error.ccf51ca5af4e715c": {
+    "other": "Schedule makeup exams after the regular exam ends and while feedback is hidden."
+  },
+  "legacy.error.cddd1bb96e636d95": {
+    "other": "Failed to update future practice."
+  },
+  "legacy.error.cf55b06bd404c3f1": {
+    "other": "Failed to list exam sessions."
+  },
+  "legacy.error.cfff579ab5d851b4": {
+    "other": "This student number is already in use."
+  },
+  "legacy.error.d18174953f73d5d4": {
+    "other": "Task not found."
+  },
+  "legacy.error.d1b94fb9f5d8307b": {
+    "other": "Failed to review class applications individually."
+  },
+  "legacy.error.d1fb6a0a63ed66f9": {
+    "other": "The weekly report must start on Monday."
+  },
+  "legacy.error.d205dd99af552be3": {
+    "other": "Feedback for the original question is not yet available."
+  },
+  "legacy.error.d2957fdc0e92f422": {
+    "other": "You cannot manage this question bank."
+  },
+  "legacy.error.d2d38322de36b3ba": {
+    "other": "Invalid date."
+  },
+  "legacy.error.d409817c3a23bc1c": {
+    "other": "Feedback is not yet available."
+  },
+  "legacy.error.d4b762d5f1daf9a4": {
+    "other": "The textbook or referenced catalog entry is missing or disabled."
+  },
+  "legacy.error.d5c1785e4f00ade0": {
+    "other": "Failed to get practice and completion status."
+  },
+  "legacy.error.d5c5f61d1dd7022b": {
+    "other": "Invalid makeup exam start time."
+  },
+  "legacy.error.d60fdd192d5035c7": {
+    "other": "Select a campus for this class"
+  },
+  "legacy.error.d6258b5af6e10fcd": {
+    "other": "The number of options or answers does not match the question type."
+  },
+  "legacy.error.d62e4afa63a55b11": {
+    "other": "Failed to get study scope on this device."
+  },
+  "legacy.error.d64bd2067574e3e4": {
+    "other": "Failed to get shared question counts and rules."
+  },
+  "legacy.error.d68361fb0e672644": {
+    "other": "Failed to save homework draft."
+  },
+  "legacy.error.db3bdaf8b644d019": {
+    "other": "The response window is closed."
+  },
+  "legacy.error.db4b32b8ce1022b3": {
+    "other": "Failed to save textbook chapter."
+  },
+  "legacy.error.dcdd29f93e03361c": {
+    "other": "Use a file uploaded through the roster import page."
+  },
+  "legacy.error.de085713e23c939f": {
+    "other": "Failed to record paper submissions in bulk."
+  },
+  "legacy.error.de0f45c85cd5bd3b": {
+    "other": "Failed to unlink my school connection."
+  },
+  "legacy.error.de9bd549e7cb0d92": {
+    "other": "Failed to confirm roster import."
+  },
+  "legacy.error.df54a50edcc3199d": {
+    "other": "Failed to save textbook."
+  },
+  "legacy.error.df6cd014f410a981": {
+    "other": "Failed to grant makeup exam eligibility."
+  },
+  "legacy.error.df9943b981847c18": {
+    "other": "Grade not found."
+  },
+  "legacy.error.e188458b90e90311": {
+    "other": "Invalid makeup exam window or attempt count."
+  },
+  "legacy.error.e226be129b69d3e6": {
+    "other": "Sign-in session unavailable."
+  },
+  "legacy.error.e2df513beaed1b0d": {
+    "other": "An application is already pending."
+  },
+  "legacy.error.e35e7ffcb7dc8900": {
+    "other": "Failed to publish exam and freeze paper."
+  },
+  "legacy.error.e37e776e3e9a59cb": {
+    "other": "Set bounds between 0 and 10,000 with the upper bound greater than the lower one."
+  },
+  "legacy.error.e474e6fe584642f6": {
+    "other": "Only submitted homework awaiting grading can be returned for resubmission."
+  },
+  "legacy.error.e58915daa83dba2a": {
+    "other": "Check the file format and provide between 1 and 10,000 data rows."
+  },
+  "legacy.error.e5c7dfb845a2b4f1": {
+    "other": "The campus is invalid or inactive"
+  },
+  "legacy.error.e61a345d7d0f6100": {
+    "other": "Failed to get class details."
+  },
+  "legacy.error.e630926a56e2b950": {
+    "other": "The end date cannot precede the start date."
+  },
+  "legacy.error.e650e84eaefdb8f0": {
+    "other": "Invalid exam window, duration or attempt limit."
+  },
+  "legacy.error.e90c5928536382fb": {
+    "other": "This invitation is no longer valid. Scan the code again."
+  },
+  "legacy.error.e976e2ed42a719cf": {
+    "other": "Do not submit the same image twice."
+  },
+  "legacy.error.ea1260a16fa984e4": {
+    "other": "Failed to save and preview question rule."
+  },
+  "legacy.error.eb10df8293300600": {
+    "other": "The version changed. Refresh and try again."
+  },
+  "legacy.error.eb5ee96ef5cb0ed7": {
+    "other": "Failed to withdraw family application."
+  },
+  "legacy.error.ebbe07b9f5910f08": {
+    "other": "Invalid study date."
+  },
+  "legacy.error.ed3a828eabaa3018": {
+    "other": "You cannot access this task."
+  },
+  "legacy.error.ee2c2eb32c92366c": {
+    "other": "Failed to create family."
+  },
+  "legacy.error.f0111b00fae8c6fe": {
+    "other": "The task window has closed."
+  },
+  "legacy.error.f02ab3257fb658f3": {
+    "other": "Failed to update invited guardian access."
+  },
+  "legacy.error.f0bf6e960528b321": {
+    "other": "Failed to update class and homeroom teacher."
+  },
+  "legacy.error.f0e35570c3044534": {
+    "other": "Students are still working online. Wait for their submissions before closing."
+  },
+  "legacy.error.f16fd3d7820c29b8": {
+    "other": "The child or student number is linked elsewhere. Verify the records manually."
+  },
+  "legacy.error.f17ed7e89e3a1766": {
+    "other": "Specify 1 to 200 questions."
+  },
+  "legacy.error.f329a58b5e09444e": {
+    "other": "Select valid, distinct learning objectives from the same subject."
+  },
+  "legacy.error.f440c40334fb5ac6": {
+    "other": "Invalid homework image path."
+  },
+  "legacy.error.f52570b3d7474774": {
+    "other": "Failed to update student on roster."
+  },
+  "legacy.error.f54e8d1c5fbba01d": {
+    "other": "Could not load the teaching catalog."
+  },
+  "legacy.error.f6518b9a5529a06d": {
+    "other": "Failed to preview class invitation."
+  },
+  "legacy.error.f692f171a8c3bd31": {
+    "other": "Failed to get class progress."
+  },
+  "legacy.error.f75dfbbccefba9a5": {
+    "other": "Invalid learning objective ID."
+  },
+  "legacy.error.f7a26a29e9b0c372": {
+    "other": "Failed to disband class."
+  },
+  "legacy.error.f7c6d45d01e3a8d5": {
+    "other": "Select homework or an exam for a school device."
+  },
+  "legacy.error.f9e1ae07e83798be": {
+    "other": "Invalid deadline."
+  },
+  "legacy.error.fa53d4ad4c967464": {
+    "other": "Failed to get authorized children."
+  },
+  "legacy.error.fac5190762c8a3f2": {
+    "other": "Failed to disable class invitation."
+  },
+  "legacy.error.fc279acf3ab7b0ed": {
+    "other": "Enter a reason for unlinking."
+  },
+  "legacy.error.fd5e226e5f4cee4a": {
+    "other": "Complete the question text, type, difficulty, answer and learning objectives."
+  },
+  "legacy.error.fda04d39a59a12df": {
+    "other": "Invalid homework recipient."
+  },
+  "legacy.error.fe153c20ffe8127c": {
+    "other": "Failed to record practice results."
+  },
+  "legacy.error.fef85a5631b6f42c": {
+    "other": "Failed to list family applications."
+  },
+  "legacy.error.ff5746d34b229484": {
+    "other": "Invalid education event."
+  },
+  "legacy.error.ff85b58b088bc41d": {
+    "other": "Failed to save question bank."
+  },
+  "manager.catalog.openapi.created_at": {
+    "other": "Created at"
+  },
+  "manager.catalog.openapi.created_by": {
+    "other": "Creator ID"
+  },
+  "manager.catalog.openapi.deleted_at": {
+    "other": "Deleted at"
+  },
+  "manager.catalog.openapi.enabled": {
+    "other": "Enabled"
+  },
+  "manager.catalog.openapi.get": {
+    "other": "Get teaching catalog"
+  },
+  "manager.catalog.openapi.get_result": {
+    "other": "Teaching catalog results"
+  },
+  "manager.catalog.openapi.grade_form": {
+    "other": "Grade form (omit ID when creating)"
+  },
+  "manager.catalog.openapi.grade_id": {
+    "other": "Grade ID"
+  },
+  "manager.catalog.openapi.grade_info": {
+    "other": "Grade information"
+  },
+  "manager.catalog.openapi.grade_result": {
+    "other": "Saved grade"
+  },
+  "manager.catalog.openapi.grades": {
+    "other": "Grade list"
+  },
+  "manager.catalog.openapi.save_grade": {
+    "other": "Save grade"
+  },
+  "manager.catalog.openapi.save_subject": {
+    "other": "Save subject"
+  },
+  "manager.catalog.openapi.service": {
+    "other": "Teaching catalog service"
+  },
+  "manager.catalog.openapi.sort": {
+    "other": "Display order"
+  },
+  "manager.catalog.openapi.subject_form": {
+    "other": "Subject form (omit ID when creating)"
+  },
+  "manager.catalog.openapi.subject_id": {
+    "other": "Subject ID"
+  },
+  "manager.catalog.openapi.subject_info": {
+    "other": "Subject information"
+  },
+  "manager.catalog.openapi.subject_result": {
+    "other": "Saved subject"
+  },
+  "manager.catalog.openapi.subjects": {
+    "other": "Subject list"
+  },
+  "manager.catalog.openapi.tenant_id": {
+    "other": "Tenant ID"
+  },
+  "manager.catalog.openapi.updated_at": {
+    "other": "Updated at"
+  },
+  "manager.catalog.openapi.updated_by": {
+    "other": "Updater ID"
+  },
+  "manager.homework.error.followup_items": {
+    "other": "Choose new questions that share a topic with the source question."
+  },
+  "manager.homework.error.followup_source": {
+    "other": "The source question for follow-up practice is invalid."
+  },
+  "manager.practice.error.insufficient_questions": {
+    "other": "You need {{.Count}} more questions matching the filters."
+  },
+  "manager.report.no_attempts": {
+    "other": "No first attempts have been graded for this period."
+  },
+  "manager.report.first_attempts": {
+    "other": "First attempts this period: {{.Correct}} correct out of {{.Total}}."
+  },
+  "manager.report.review_first": {
+    "other": " Review {{.Point}} first."
+  },
+  "manager.report.week_dates": {
+    "other": "{{.Start}} – {{.End}} (UTC)"
+  },
+  "manager.report.week_empty": {
+    "other": "There were no assignments or tests in this class in the past seven days. No AI suggestions were generated."
+  },
+  "manager.report.week_tasks": {
+    "other": "Assignments: {{.Homework}}. Tests: {{.Exams}}. Submissions expected: {{.Assigned}}, received: {{.Submitted}}, graded: {{.Graded}}."
+  },
+  "manager.report.week_minutes": {
+    "other": " Based on recorded estimates, homework takes about {{.Minutes}} minutes per day."
+  },
+  "manager.report.week_unavailable": {
+    "other": "AI suggestions are unavailable. Refer to the figures above."
+  },
+  "manager.report.week_advice": {
+    "other": "AI suggestions (for reference only): {{.Advice}}"
+  },
+  "manager.report.week_prompt": {
+    "other": "Write the suggestions in English."
+  },
+  "manager.import.roster_header": {
+    "other": "Student no.,Student name"
+  },
+  "manager.import.question_header": {
+    "other": "Question type,Difficulty,Question,Options,Answer,Knowledge point ID,Explanation,Scoring rubric"
+  },
+  "manager.import.question": {
+    "other": "Question"
+  },
+  "manager.import.header": {
+    "other": "Header"
+  },
+  "manager.import.row": {
+    "other": "Entire row"
+  },
+  "manager.import.roster_columns": {
+    "other": "Use the template header: Student no.,Student name"
+  },
+  "manager.import.two_columns": {
+    "other": "Each row must have two columns."
+  },
+  "manager.import.required": {
+    "other": "Required. Enter up to 64 characters."
+  },
+  "manager.import.duplicate_no": {
+    "other": "This number already appears in the class or file."
+  },
+  "manager.import.duplicate_name": {
+    "other": "Another student has this name. Check the student number."
+  },
+  "manager.report.csv_name": {
+    "other": "class-report-{{.ID}}.csv"
+  },
+  "manager.report.csv_header": {
+    "other": "Student no.,Student name,First attempts,Correct,Missing,Corrections,Corrections assigned,Corrections passed,Similar questions,Similar questions correct"
+  }
+}

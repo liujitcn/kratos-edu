@@ -1,0 +1,113 @@
+syntax = "proto3";
+
+package manager.admin.v1;
+
+import "buf/validate/validate.proto";
+import "gnostic/openapi/v3/annotations.proto";
+import "google/api/annotations.proto";
+import "manager/admin/v1/homework_task.proto";
+import "manager/common/v1/exam_enum.proto";
+
+// 试卷服务
+service ExamPaperService {
+  // 分页查询试卷
+  rpc PagePapers(PagePapersRequest) returns (PagePapersResponse) {
+    option (google.api.http) = {
+      get: "/api/v1/admin/exam/papers"
+    };
+  }
+
+  // 查询试卷详情
+  rpc GetPaper(GetPaperRequest) returns (GetPaperResponse) {
+    option (google.api.http) = {
+      get: "/api/v1/admin/exam/papers/{id}"
+    };
+  }
+
+  // 保存试卷草稿
+  rpc SavePaper(SavePaperRequest) returns (SavePaperResponse) {
+    option (google.api.http) = {
+      put: "/api/v1/admin/exam/paper"
+      body: "*"
+    };
+  }
+
+  // 获取试卷打印内容
+  rpc PrintPaper(PrintPaperRequest) returns (PrintPaperResponse) {
+    option (google.api.http) = {
+      post: "/api/v1/admin/exam/papers/{id}/print"
+      body: "*"
+    };
+  }
+}
+
+// 分页查询试卷请求
+message PagePapersRequest {
+  optional int64 subject_id = 1 [(gnostic.openapi.v3.property) = {description: "学科ID"}, (buf.validate.field).int64 = {gte: 1}]; // 学科ID
+  optional int64 grade_id = 2 [(gnostic.openapi.v3.property) = {description: "年级ID"}, (buf.validate.field).int64 = {gte: 1}]; // 年级ID
+  optional .manager.common.v1.ExamPaperStatus status = 3 [(gnostic.openapi.v3.property) = {description: "试卷状态：枚举【ExamPaperStatus】"}, (buf.validate.field).enum = {defined_only: true, not_in: [0]}]; // 试卷状态：枚举【ExamPaperStatus】
+  optional int32 page_num = 101 [(gnostic.openapi.v3.property) = {description: "页码"}, (buf.validate.field).int32 = {gte: 1, lte: 1000000}]; // 页码
+  optional int32 page_size = 102 [(gnostic.openapi.v3.property) = {description: "每页记录数"}, (buf.validate.field).int32 = {gte: 1, lte: 100}]; // 每页记录数
+}
+
+// 分页查询试卷结果
+message PagePapersResponse {
+  repeated ExamPaper items = 1 [(gnostic.openapi.v3.property) = {description: "试卷列表"}]; // 试卷列表
+  int64 total = 2 [(gnostic.openapi.v3.property) = {description: "总条数"}]; // 总条数
+}
+
+// 查询试卷详情请求
+message GetPaperRequest {
+  int64 id = 1 [(gnostic.openapi.v3.property) = {description: "记录ID"}, (buf.validate.field).int64 = {gte: 1}]; // 记录ID
+}
+
+// 查询试卷详情结果
+message GetPaperResponse {
+  ExamPaper paper = 1 [(gnostic.openapi.v3.property) = {description: "试卷信息"}]; // 试卷信息
+  repeated TeachingQuestion items = 2 [(gnostic.openapi.v3.property) = {description: "题单"}]; // 题单
+  repeated int64 session_ids = 3 [(gnostic.openapi.v3.property) = {description: "引用场次ID"}]; // 引用场次ID
+}
+
+// 保存试卷草稿请求
+message SavePaperRequest {
+  optional int64 id = 1 [(gnostic.openapi.v3.property) = {description: "草稿ID"}, (buf.validate.field).int64 = {gte: 1}]; // 草稿ID
+  optional int32 revision = 2 [(gnostic.openapi.v3.property) = {description: "当前版本"}, (buf.validate.field).int32 = {gte: 1}]; // 当前版本
+  int64 subject_id = 3 [(gnostic.openapi.v3.property) = {description: "学科ID"}, (buf.validate.field).int64 = {gte: 1}]; // 学科ID
+  int64 grade_id = 4 [(gnostic.openapi.v3.property) = {description: "年级ID"}, (buf.validate.field).int64 = {gte: 1}]; // 年级ID
+  string title = 5 [(gnostic.openapi.v3.property) = {description: "名称"}, (buf.validate.field).string = {min_len: 1, max_len: 128, pattern: "(?s).*\\S.*"}]; // 名称
+  repeated TeachingItemInput items = 6 [(gnostic.openapi.v3.property) = {description: "按题序排列的题目"}, (buf.validate.field).repeated = {min_items: 1, max_items: 200}]; // 按题序排列的题目
+  string request_id = 7 [(gnostic.openapi.v3.property) = {description: "幂等请求号"}, (buf.validate.field).string = {min_len: 1, max_len: 64, pattern: "(?s).*\\S.*"}]; // 幂等请求号
+}
+
+// 保存试卷草稿结果
+message SavePaperResponse {
+  ExamPaper paper = 1 [(gnostic.openapi.v3.property) = {description: "试卷信息"}]; // 试卷信息
+  repeated TeachingQuestion items = 2 [(gnostic.openapi.v3.property) = {description: "实际题单"}]; // 实际题单
+  repeated string warnings = 3 [(gnostic.openapi.v3.property) = {description: "缺题提示"}]; // 缺题提示
+}
+
+// 获取试卷打印内容请求
+message PrintPaperRequest {
+  int64 id = 1 [(gnostic.openapi.v3.property) = {description: "记录ID"}, (buf.validate.field).int64 = {gte: 1}]; // 记录ID
+  bool with_answers = 2 [(gnostic.openapi.v3.property) = {description: "教师评分参考"}]; // 教师评分参考
+}
+
+// 获取试卷打印内容结果
+message PrintPaperResponse {
+  string title = 1 [(gnostic.openapi.v3.property) = {description: "试卷标题"}]; // 试卷标题
+  repeated TeachingQuestion items = 2 [(gnostic.openapi.v3.property) = {description: "可打印题单"}]; // 可打印题单
+}
+
+// 试卷概要
+message ExamPaper {
+  int64 id = 1 [(gnostic.openapi.v3.property) = {description: "试卷ID"}]; // 试卷ID
+  int64 subject_id = 2 [(gnostic.openapi.v3.property) = {description: "学科ID"}]; // 学科ID
+  int64 grade_id = 3 [(gnostic.openapi.v3.property) = {description: "年级ID"}]; // 年级ID
+  int64 owner_id = 4 [(gnostic.openapi.v3.property) = {description: "出卷人ID"}]; // 出卷人ID
+  string title = 5 [(gnostic.openapi.v3.property) = {description: "标题"}]; // 标题
+  int32 total_score = 6 [(gnostic.openapi.v3.property) = {description: "总分"}]; // 总分
+  .manager.common.v1.ExamPaperStatus status = 7 [(gnostic.openapi.v3.property) = {description: "试卷状态：枚举【ExamPaperStatus】"}]; // 试卷状态：枚举【ExamPaperStatus】
+  string frozen_at = 8 [(gnostic.openapi.v3.property) = {description: "冻结时间"}]; // 冻结时间
+  int32 revision = 9 [(gnostic.openapi.v3.property) = {description: "当前版本"}]; // 当前版本
+  int32 item_count = 10 [(gnostic.openapi.v3.property) = {description: "题数"}]; // 题数
+}

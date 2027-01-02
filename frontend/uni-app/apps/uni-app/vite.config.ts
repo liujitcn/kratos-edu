@@ -42,6 +42,7 @@ export default defineConfig(({ mode }: ConfigEnv): UserConfig => {
     envDir: workspaceRoot,
     resolve: {
       preserveSymlinks: true,
+      dedupe: ['vue', 'pinia', '@liujitcn/kratos-uni-app-core', '@liujitcn/kratos-uni-app-system'],
       alias: [
         { find: '@', replacement: resolve(coreRoot, 'src') },
         {
@@ -59,6 +60,10 @@ export default defineConfig(({ mode }: ConfigEnv): UserConfig => {
       'import.meta.env.VITE_APP_API_URL': JSON.stringify(env.VITE_APP_API_URL || ''),
       'import.meta.env.VITE_APP_STATIC_API': JSON.stringify(env.VITE_APP_STATIC_API || ''),
       'import.meta.env.VITE_APP_STATIC_URL': JSON.stringify(env.VITE_APP_STATIC_URL || ''),
+    },
+    optimizeDeps: {
+      // 这两个包引用的 .uvue 组件需要交给 uni-app 插件编译。
+      exclude: ['@liujitcn/kratos-uni-app-core', '@liujitcn/kratos-uni-app-system'],
     },
     server: {
       host: '0.0.0.0',
@@ -79,6 +84,20 @@ export default defineConfig(({ mode }: ConfigEnv): UserConfig => {
         : {}),
       sourcemap: process.env.NODE_ENV === 'development',
     },
-    plugins: [createKratosUniPlugin()],
+    plugins: [
+      createKratosUniPlugin(),
+      {
+        name: 'edu:h5-picker-dispose',
+        enforce: 'pre',
+        /** H5 选择器收起动画结束前切换主题或语言会重建组件，旧实例不能再操作已卸载的节点。 */
+        transform(code, id) {
+          if (!id.endsWith('/@dcloudio/uni-h5/dist-x/uni-h5.es.js')) return
+          return code.replace(
+            'setTimeout(() => {\n      let $picker = pickerRef.value;',
+            'const $picker = pickerRef.value; setTimeout(() => { if (!rootRef.value) return $picker?.remove();',
+          )
+        },
+      },
+    ],
   }
 })

@@ -1,0 +1,86 @@
+syntax = "proto3";
+
+package manager.app.v1;
+
+import "buf/validate/validate.proto";
+import "gnostic/openapi/v3/annotations.proto";
+import "google/api/annotations.proto";
+import "manager/app/v1/answer_attempt.proto";
+import "manager/app/v1/practice_plan.proto";
+import "manager/common/v1/answer_enum.proto";
+
+// 练习题单服务
+service PracticeSessionService {
+  // 读取练习单
+  rpc GetPracticeSession(GetPracticeSessionRequest) returns (GetPracticeSessionResponse) {
+    option (google.api.http) = {
+      get: "/api/v1/app/practice/sessions/{id}"
+    };
+  }
+
+  // 打印练习单或单独核对页
+  rpc PrintPractice(PrintPracticeRequest) returns (PrintPracticeResponse) {
+    option (google.api.http) = {
+      post: "/api/v1/app/practice/sessions/{id}/print"
+      body: "*"
+    };
+  }
+
+  // 登记练习结果
+  rpc RecordPracticeResult(RecordPracticeResultRequest) returns (RecordPracticeResultResponse) {
+    option (google.api.http) = {
+      post: "/api/v1/app/practice/sessions/{id}/result"
+      body: "*"
+    };
+  }
+}
+
+// 读取练习单请求
+message GetPracticeSessionRequest {
+  int64 id = 1 [(gnostic.openapi.v3.property) = {description: "练习ID"}, (buf.validate.field).int64.gt = 0]; // 练习ID
+}
+
+// 读取练习单结果
+message GetPracticeSessionResponse {
+  PracticeSession session = 1 [(gnostic.openapi.v3.property) = {description: "练习"}]; // 练习
+  repeated StudyQuestion items = 2 [(gnostic.openapi.v3.property) = {description: "题单"}]; // 题单
+  repeated StudyResult results = 3 [(gnostic.openapi.v3.property) = {description: "练习反馈"}]; // 练习反馈
+}
+
+// 打印练习单或单独核对页请求
+message PrintPracticeRequest {
+  int64 id = 1 [(gnostic.openapi.v3.property) = {description: "练习ID"}, (buf.validate.field).int64.gt = 0]; // 练习ID
+  bool answer_sheet = 2 [(gnostic.openapi.v3.property) = {description: "核对页"}]; // 核对页
+}
+
+// 打印练习单或单独核对页结果
+message PrintPracticeResponse {
+  repeated StudyQuestion items = 1 [(gnostic.openapi.v3.property) = {description: "空白题单"}]; // 空白题单
+  repeated StudyResult answers = 2 [(gnostic.openapi.v3.property) = {description: "核对页"}]; // 核对页
+}
+
+// 登记练习结果请求
+message RecordPracticeResultRequest {
+  int64 id = 1 [(gnostic.openapi.v3.property) = {description: "练习ID"}, (buf.validate.field).int64.gt = 0]; // 练习ID
+  int32 revision = 2 [(gnostic.openapi.v3.property) = {description: "修订号"}, (buf.validate.field).int32 = {gte: 1, lte: 2147483647}]; // 修订号
+  bool self_assessed = 3 [(gnostic.openapi.v3.property) = {description: "是否自评"}]; // 是否自评
+  optional int32 total_score = 4 [(gnostic.openapi.v3.property) = {description: "总分"}]; // 总分
+  repeated PracticeMark items = 5 [(gnostic.openapi.v3.property) = {description: "逐题结果"}, (buf.validate.field).repeated = {max_items: 100}]; // 逐题结果
+  string request_id = 6 [(gnostic.openapi.v3.property) = {description: "请求编号"}, (buf.validate.field).string = {min_len: 1, max_len: 64}]; // 请求编号
+}
+
+// 登记练习结果结果
+message RecordPracticeResultResponse {
+  int64 attempt_id = 1 [(gnostic.openapi.v3.property) = {description: "答卷ID"}]; // 答卷ID
+  int32 formal_count = 2 [(gnostic.openapi.v3.property) = {description: "正式判定数量"}]; // 正式判定数量
+  int32 self_count = 3 [(gnostic.openapi.v3.property) = {description: "自评数量"}]; // 自评数量
+  int32 guardian_count = 4 [(gnostic.openapi.v3.property) = {description: "家长评价数量"}]; // 家长评价数量
+}
+
+// 纸质或自主评价
+message PracticeMark {
+  int32 seq = 1 [(gnostic.openapi.v3.property) = {description: "题序"}]; // 题序
+  .manager.common.v1.AnswerVerdict verdict = 2 [(gnostic.openapi.v3.property) = {description: "单题判定：枚举【AnswerVerdict】"}]; // 单题判定：枚举【AnswerVerdict】
+  optional int32 score = 3 [(gnostic.openapi.v3.property) = {description: "得分"}]; // 得分
+  repeated string response = 4 [(gnostic.openapi.v3.property) = {description: "作答"}]; // 作答
+}

@@ -1,0 +1,24 @@
+syntax = "proto3";
+
+package manager.common.v1;
+
+// 班级老师的成员角色。
+enum ClassroomMemberRole {
+  CLASSROOM_MEMBER_ROLE_UNSPECIFIED = 0; // 未指定
+  CLASSROOM_MEMBER_ROLE_OWNER = 1; // 班级创建人
+  CLASSROOM_MEMBER_ROLE_TEACHER = 2; // 协作老师
+}
+
+// 班级花名册中的学生状态。
+enum ClassroomStudentStatus {
+  CLASSROOM_STUDENT_STATUS_UNSPECIFIED = 0; // 未指定
+  CLASSROOM_STUDENT_STATUS_ENROLLED = 1; // 在读
+  CLASSROOM_STUDENT_STATUS_TRANSFERRED_OUT = 2; // 已转出
+}
+
+// 班级二维码用途。申请沿用签发时的用途。
+enum ClassroomInvitePurpose {
+  CLASSROOM_INVITE_PURPOSE_UNSPECIFIED = 0; // 未指定
+  CLASSROOM_INVITE_PURPOSE_GUARDIAN = 1; // 家长关联孩子，多人可申请
+  CLASSROOM_INVITE_PURPOSE_TEACHER = 2; // 邀请协作老师，单人使用
+}

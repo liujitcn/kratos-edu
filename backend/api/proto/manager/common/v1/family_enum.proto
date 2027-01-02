@@ -1,0 +1,10 @@
+syntax = "proto3";
+
+package manager.common.v1;
+
+// 家庭成人成员角色。孩子通过监护关系关联。
+enum FamilyMemberRole {
+  FAMILY_MEMBER_ROLE_UNSPECIFIED = 0; // 未指定
+  FAMILY_MEMBER_ROLE_OWNER = 1; // 家庭创建人
+  FAMILY_MEMBER_ROLE_GUARDIAN = 2; // 受邀家长
+}

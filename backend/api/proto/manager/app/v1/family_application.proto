@@ -1,0 +1,119 @@
+syntax = "proto3";
+
+package manager.app.v1;
+
+import "buf/validate/validate.proto";
+import "gnostic/openapi/v3/annotations.proto";
+import "google/api/annotations.proto";
+import "manager/common/v1/enum.proto";
+
+// 家庭申请服务
+service FamilyApplicationService {
+  // 申请加入家庭
+  rpc ApplyFamily(ApplyFamilyRequest) returns (ApplyFamilyResponse) {
+    option (google.api.http) = {
+      post: "/api/v1/app/family/invite/apply"
+      body: "*"
+    };
+  }
+
+  // 分页查询家庭申请
+  rpc PageFamilyApplications(PageFamilyApplicationsRequest) returns (PageFamilyApplicationsResponse) {
+    option (google.api.http) = {
+      get: "/api/v1/app/family/applications"
+    };
+  }
+
+  // 审批家庭申请
+  rpc ReviewFamilyApplication(ReviewFamilyApplicationRequest) returns (ReviewFamilyApplicationResponse) {
+    option (google.api.http) = {
+      post: "/api/v1/app/family/applications/{id}/review"
+      body: "*"
+    };
+  }
+
+  // 撤回家庭申请
+  rpc WithdrawFamilyApplication(WithdrawFamilyApplicationRequest) returns (WithdrawFamilyApplicationResponse) {
+    option (google.api.http) = {
+      post: "/api/v1/app/family/applications/{id}/withdraw"
+      body: "*"
+    };
+  }
+}
+
+// 家庭申请摘要
+message FamilyApplication {
+  int64 id = 1 [(gnostic.openapi.v3.property) = {description: "申请ID"}]; // 申请ID
+  int64 family_id = 2 [(gnostic.openapi.v3.property) = {description: "家庭ID"}]; // 家庭ID
+  int64 applicant_id = 3 [(gnostic.openapi.v3.property) = {description: "申请人ID"}]; // 申请人ID
+  int32 application_version = 4 [(gnostic.openapi.v3.property) = {description: "申请版本"}]; // 申请版本
+  .manager.common.v1.ApplicationStatus status = 5 [(gnostic.openapi.v3.property) = {description: "申请状态：枚举【ApplicationStatus】"}]; // 申请状态：枚举【ApplicationStatus】
+  string applied_at = 6 [(gnostic.openapi.v3.property) = {description: "申请时间"}]; // 申请时间
+  string expires_at = 7 [(gnostic.openapi.v3.property) = {description: "到期时间"}]; // 到期时间
+  string reason = 8 [(gnostic.openapi.v3.property) = {description: "处理原因"}]; // 处理原因
+  string family_name = 9 [(gnostic.openapi.v3.property) = {description: "家庭名称"}]; // 家庭名称
+  string owner_name = 10 [(gnostic.openapi.v3.property) = {description: "创建人昵称"}]; // 创建人昵称
+  string applicant_name = 11 [(gnostic.openapi.v3.property) = {description: "申请人昵称"}]; // 申请人昵称
+  int32 student_count = 12 [(gnostic.openapi.v3.property) = {description: "授权孩子数量"}]; // 授权孩子数量
+  repeated int64 student_ids = 13 [(gnostic.openapi.v3.property) = {description: "孩子ID列表"}]; // 孩子ID列表
+}
+
+// 申请加入家庭请求
+message ApplyFamilyRequest {
+  string token = 1 [(gnostic.openapi.v3.property) = {description: "邀请凭据"}, (buf.validate.field).string = {min_len: 1, max_len: 1024, pattern: ".*\\S.*"}]; // 邀请凭据
+  string request_id = 2 [(gnostic.openapi.v3.property) = {description: "请求号"}, (buf.validate.field).string = {min_len: 1, max_len: 64, pattern: ".*\\S.*"}]; // 请求号
+}
+
+// 申请加入家庭结果
+message ApplyFamilyResponse {
+  int64 application_id = 1 [(gnostic.openapi.v3.property) = {description: "申请ID"}]; // 申请ID
+  int32 application_version = 2 [(gnostic.openapi.v3.property) = {description: "申请版本"}]; // 申请版本
+  string expires_at = 3 [(gnostic.openapi.v3.property) = {description: "到期时间"}]; // 到期时间
+  .manager.common.v1.ApplicationStatus status = 4 [(gnostic.openapi.v3.property) = {description: "申请状态：枚举【ApplicationStatus】"}]; // 申请状态：枚举【ApplicationStatus】
+}
+
+// 分页查询家庭申请请求
+message PageFamilyApplicationsRequest {
+  optional int64 family_id = 1 [(gnostic.openapi.v3.property) = {description: "创建人查询的家庭ID"}, (buf.validate.field).int64.gt = 0]; // 创建人查询的家庭ID
+  optional .manager.common.v1.ApplicationStatus status = 2 [(gnostic.openapi.v3.property) = {description: "申请状态：枚举【ApplicationStatus】"}, (buf.validate.field).enum = {defined_only: true, not_in: [0]}]; // 申请状态：枚举【ApplicationStatus】
+  optional int32 page_num = 101 [(gnostic.openapi.v3.property) = {description: "页码"}, (buf.validate.field).int32 = {gte: 1}]; // 页码
+  optional int32 page_size = 102 [(gnostic.openapi.v3.property) = {description: "每页数量"}, (buf.validate.field).int32 = {gte: 1, lte: 100}]; // 每页数量
+}
+
+// 分页查询家庭申请结果
+message PageFamilyApplicationsResponse {
+  repeated FamilyApplication items = 1 [(gnostic.openapi.v3.property) = {description: "申请列表"}]; // 申请列表
+  int64 total = 2 [(gnostic.openapi.v3.property) = {description: "总数"}]; // 总数
+}
+
+// 审批家庭申请请求
+message ReviewFamilyApplicationRequest {
+  int64 id = 1 [(gnostic.openapi.v3.property) = {description: "申请ID"}, (buf.validate.field).int64.gt = 0]; // 申请ID
+  int32 application_version = 2 [(gnostic.openapi.v3.property) = {description: "申请版本"}, (buf.validate.field).int32.gt = 0]; // 申请版本
+  optional bool approve = 3 [(gnostic.openapi.v3.property) = {description: "是否批准"}, (buf.validate.field).required = true]; // 是否批准
+  string reason = 4 [(gnostic.openapi.v3.property) = {description: "处理原因"}, (buf.validate.field).string = {max_len: 255}]; // 处理原因
+  string request_id = 5 [(gnostic.openapi.v3.property) = {description: "请求号"}, (buf.validate.field).string = {min_len: 1, max_len: 64, pattern: ".*\\S.*"}]; // 请求号
+}
+
+// 审批家庭申请结果
+message ReviewFamilyApplicationResponse {
+  int64 application_id = 1 [(gnostic.openapi.v3.property) = {description: "申请ID"}]; // 申请ID
+  int32 application_version = 2 [(gnostic.openapi.v3.property) = {description: "申请版本"}]; // 申请版本
+  string expires_at = 3 [(gnostic.openapi.v3.property) = {description: "到期时间"}]; // 到期时间
+  .manager.common.v1.ApplicationStatus status = 4 [(gnostic.openapi.v3.property) = {description: "申请状态：枚举【ApplicationStatus】"}]; // 申请状态：枚举【ApplicationStatus】
+  int64 member_id = 5 [(gnostic.openapi.v3.property) = {description: "成员ID"}]; // 成员ID
+}
+
+// 撤回家庭申请请求
+message WithdrawFamilyApplicationRequest {
+  int64 id = 1 [(gnostic.openapi.v3.property) = {description: "申请ID"}, (buf.validate.field).int64.gt = 0]; // 申请ID
+  int32 application_version = 2 [(gnostic.openapi.v3.property) = {description: "申请版本"}, (buf.validate.field).int32.gt = 0]; // 申请版本
+}
+
+// 撤回家庭申请结果
+message WithdrawFamilyApplicationResponse {
+  int64 application_id = 1 [(gnostic.openapi.v3.property) = {description: "申请ID"}]; // 申请ID
+  int32 application_version = 2 [(gnostic.openapi.v3.property) = {description: "申请版本"}]; // 申请版本
+  string expires_at = 3 [(gnostic.openapi.v3.property) = {description: "到期时间"}]; // 到期时间
+  .manager.common.v1.ApplicationStatus status = 4 [(gnostic.openapi.v3.property) = {description: "申请状态：枚举【ApplicationStatus】"}]; // 申请状态：枚举【ApplicationStatus】
+}

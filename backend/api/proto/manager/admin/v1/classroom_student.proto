@@ -1,0 +1,164 @@
+syntax = "proto3";
+
+package manager.admin.v1;
+
+import "buf/validate/validate.proto";
+import "gnostic/openapi/v3/annotations.proto";
+import "google/api/annotations.proto";
+import "manager/common/v1/classroom_enum.proto";
+
+// 班级学生服务
+service ClassroomStudentService {
+  // 分页查询班级花名册
+  rpc PageRoster(PageRosterRequest) returns (PageRosterResponse) {
+    option (google.api.http) = {
+      get: "/api/v1/admin/classroom/{id}/roster"
+    };
+  }
+
+  // 添加班内学生
+  rpc AddRosterStudent(AddRosterStudentRequest) returns (AddRosterStudentResponse) {
+    option (google.api.http) = {
+      post: "/api/v1/admin/classroom/{id}/roster"
+      body: "*"
+    };
+  }
+
+  // 更新班内学生
+  rpc UpdateRosterStudent(UpdateRosterStudentRequest) returns (UpdateRosterStudentResponse) {
+    option (google.api.http) = {
+      put: "/api/v1/admin/classroom/roster/{id}"
+      body: "*"
+    };
+  }
+
+  // 预检名单文件
+  rpc CheckRosterImport(CheckRosterImportRequest) returns (CheckRosterImportResponse) {
+    option (google.api.http) = {
+      post: "/api/v1/admin/classroom/{id}/roster/check"
+      body: "*"
+    };
+  }
+
+  // 确认导入名单
+  rpc ImportRoster(ImportRosterRequest) returns (ImportRosterResponse) {
+    option (google.api.http) = {
+      post: "/api/v1/admin/classroom/{id}/roster/import"
+      body: "*"
+    };
+  }
+
+  // 转出班内学生
+  rpc TransferOut(TransferOutRequest) returns (TransferOutResponse) {
+    option (google.api.http) = {
+      post: "/api/v1/admin/classroom/roster/{id}/transfer"
+      body: "*"
+    };
+  }
+}
+
+// 班级花名册学生
+message RosterStudent {
+  int64 id = 1 [(gnostic.openapi.v3.property) = {description: "班内学生ID"}]; // 班内学生ID
+  int64 classroom_id = 2 [(gnostic.openapi.v3.property) = {description: "班级ID"}]; // 班级ID
+  string roster_no = 3 [(gnostic.openapi.v3.property) = {description: "班内编号"}]; // 班内编号
+  string display_name = 4 [(gnostic.openapi.v3.property) = {description: "学生姓名"}]; // 学生姓名
+  .manager.common.v1.ClassroomStudentStatus status = 5 [(gnostic.openapi.v3.property) = {description: "在读状态：枚举【ClassroomStudentStatus】"}]; // 在读状态：枚举【ClassroomStudentStatus】
+  string enrolled_at = 6 [(gnostic.openapi.v3.property) = {description: "入班时间"}]; // 入班时间
+  string left_at = 7 [(gnostic.openapi.v3.property) = {description: "转出时间"}]; // 转出时间
+  int32 revision = 8 [(gnostic.openapi.v3.property) = {description: "当前版本"}]; // 当前版本
+  bool linked = 9 [(gnostic.openapi.v3.property) = {description: "已关联家长"}]; // 已关联家长
+  int32 guardian_count = 10 [(gnostic.openapi.v3.property) = {description: "关联家长数量"}]; // 关联家长数量
+  bool offline_notice = 11 [(gnostic.openapi.v3.property) = {description: "需线下通知"}]; // 需线下通知
+}
+
+// 名单导入校验提示
+message RosterImportIssue {
+  int32 row = 1 [(gnostic.openapi.v3.property) = {description: "行号"}]; // 行号
+  string column = 2 [(gnostic.openapi.v3.property) = {description: "列名"}]; // 列名
+  string message = 3 [(gnostic.openapi.v3.property) = {description: "提示内容"}]; // 提示内容
+  bool warning = 4 [(gnostic.openapi.v3.property) = {description: "是否为非阻断提醒"}]; // 是否为非阻断提醒
+}
+
+// 分页查询班级花名册请求
+message PageRosterRequest {
+  int64 id = 1 [(gnostic.openapi.v3.property) = {description: "班级ID"}, (buf.validate.field).int64.gt = 0]; // 班级ID
+  string roster_no = 2 [(gnostic.openapi.v3.property) = {description: "班内编号"}, (buf.validate.field).string = {max_len: 64}]; // 班内编号
+  string display_name = 3 [(gnostic.openapi.v3.property) = {description: "姓名"}, (buf.validate.field).string = {max_len: 64}]; // 姓名
+  optional .manager.common.v1.ClassroomStudentStatus status = 4 [(gnostic.openapi.v3.property) = {description: "在读状态：枚举【ClassroomStudentStatus】"}, (buf.validate.field).enum = {defined_only: true, not_in: [0]}]; // 在读状态：枚举【ClassroomStudentStatus】
+  optional bool linked = 5 [(gnostic.openapi.v3.property) = {description: "是否已关联"}]; // 是否已关联
+  optional int32 page_num = 101 [(gnostic.openapi.v3.property) = {description: "页码"}, (buf.validate.field).int32 = {gte: 1}]; // 页码
+  optional int32 page_size = 102 [(gnostic.openapi.v3.property) = {description: "每页数量"}, (buf.validate.field).int32 = {gte: 1, lte: 100}]; // 每页数量
+}
+
+// 分页查询班级花名册结果
+message PageRosterResponse {
+  repeated RosterStudent items = 1 [(gnostic.openapi.v3.property) = {description: "班内学生列表"}]; // 班内学生列表
+  int64 total = 2 [(gnostic.openapi.v3.property) = {description: "总数"}]; // 总数
+}
+
+// 添加班内学生请求
+message AddRosterStudentRequest {
+  int64 id = 1 [(gnostic.openapi.v3.property) = {description: "班级ID"}, (buf.validate.field).int64.gt = 0]; // 班级ID
+  string roster_no = 2 [(gnostic.openapi.v3.property) = {description: "班内编号"}, (buf.validate.field).string = {min_len: 1, max_len: 64, pattern: ".*\\S.*"}]; // 班内编号
+  string display_name = 3 [(gnostic.openapi.v3.property) = {description: "学生姓名"}, (buf.validate.field).string = {min_len: 1, max_len: 64, pattern: ".*\\S.*"}]; // 学生姓名
+}
+
+// 添加班内学生结果
+message AddRosterStudentResponse {
+  int64 roster_id = 1 [(gnostic.openapi.v3.property) = {description: "班内学生ID"}]; // 班内学生ID
+  int32 revision = 2 [(gnostic.openapi.v3.property) = {description: "当前版本"}]; // 当前版本
+}
+
+// 更新班内学生请求
+message UpdateRosterStudentRequest {
+  int64 id = 1 [(gnostic.openapi.v3.property) = {description: "班内学生ID"}, (buf.validate.field).int64.gt = 0]; // 班内学生ID
+  string roster_no = 2 [(gnostic.openapi.v3.property) = {description: "班内编号"}, (buf.validate.field).string = {min_len: 1, max_len: 64, pattern: ".*\\S.*"}]; // 班内编号
+  string display_name = 3 [(gnostic.openapi.v3.property) = {description: "学生姓名"}, (buf.validate.field).string = {min_len: 1, max_len: 64, pattern: ".*\\S.*"}]; // 学生姓名
+  int32 revision = 4 [(gnostic.openapi.v3.property) = {description: "当前版本"}, (buf.validate.field).int32.gt = 0]; // 当前版本
+}
+
+// 更新班内学生结果
+message UpdateRosterStudentResponse {
+  RosterStudent student = 1 [(gnostic.openapi.v3.property) = {description: "班内学生信息"}]; // 班内学生信息
+}
+
+// 预检名单文件请求
+message CheckRosterImportRequest {
+  int64 id = 1 [(gnostic.openapi.v3.property) = {description: "班级ID"}, (buf.validate.field).int64.gt = 0]; // 班级ID
+  string file_url = 2 [(gnostic.openapi.v3.property) = {description: "已上传的名单文件引用"}, (buf.validate.field).string = {min_len: 1, max_len: 2048, pattern: ".*\\S.*"}]; // 已上传的名单文件引用
+}
+
+// 预检名单文件结果
+message CheckRosterImportResponse {
+  string checksum = 1 [(gnostic.openapi.v3.property) = {description: "校验摘要"}]; // 校验摘要
+  repeated RosterImportIssue issues = 2 [(gnostic.openapi.v3.property) = {description: "校验提示"}]; // 校验提示
+  int32 valid_count = 3 [(gnostic.openapi.v3.property) = {description: "可导入人数"}]; // 可导入人数
+  int32 error_count = 4 [(gnostic.openapi.v3.property) = {description: "错误数量"}]; // 错误数量
+  repeated RosterStudent preview = 5 [(gnostic.openapi.v3.property) = {description: "可导入名单"}]; // 可导入名单
+}
+
+// 确认导入名单请求
+message ImportRosterRequest {
+  int64 id = 1 [(gnostic.openapi.v3.property) = {description: "班级ID"}, (buf.validate.field).int64.gt = 0]; // 班级ID
+  string file_url = 2 [(gnostic.openapi.v3.property) = {description: "已上传的名单文件引用"}, (buf.validate.field).string = {min_len: 1, max_len: 2048, pattern: ".*\\S.*"}]; // 已上传的名单文件引用
+  string checksum = 3 [(gnostic.openapi.v3.property) = {description: "校验摘要"}, (buf.validate.field).string = {min_len: 1, max_len: 128, pattern: ".*\\S.*"}]; // 校验摘要
+}
+
+// 确认导入名单结果
+message ImportRosterResponse {
+  int32 created_count = 1 [(gnostic.openapi.v3.property) = {description: "新增人数"}]; // 新增人数
+}
+
+// 转出班内学生请求
+message TransferOutRequest {
+  int64 id = 1 [(gnostic.openapi.v3.property) = {description: "班内学生ID"}, (buf.validate.field).int64.gt = 0]; // 班内学生ID
+  int32 revision = 2 [(gnostic.openapi.v3.property) = {description: "当前版本"}, (buf.validate.field).int32.gt = 0]; // 当前版本
+}
+
+// 转出班内学生结果
+message TransferOutResponse {
+  int64 id = 1 [(gnostic.openapi.v3.property) = {description: "记录ID"}]; // 记录ID
+  int32 revision = 2 [(gnostic.openapi.v3.property) = {description: "当前版本"}]; // 当前版本
+  int32 revoked_count = 3 [(gnostic.openapi.v3.property) = {description: "撤销授权数量"}]; // 撤销授权数量
+}

@@ -1,6 +1,10 @@
 {
   "dependencies": {
-    "@liujitcn/kratos-uni-app-core": "^0.1.48"
+    "@dcloudio/uni-app": "3.0.0-alpha-5030320261021002",
+    "@liujitcn/kratos-uni-app-core": "^0.1.50",
+    "@liujitcn/kratos-uni-app-system": "^0.1.50",
+    "qrcode-generator": "^2.0.4",
+    "vue": "^3.4.21"
   },
   "description": "Local Kratos uni-app module for manager.",
   "exports": {
@@ -10,6 +14,7 @@
       "default": "./src/index.mjs"
     },
     "./views/*": "./src/views/*",
+    "./styles.scss": "./src/styles.scss",
     "./package.json": "./package.json"
   },
   "name": "@manager/uni-app-module",

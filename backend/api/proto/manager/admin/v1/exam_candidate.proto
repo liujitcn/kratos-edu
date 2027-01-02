@@ -1,0 +1,79 @@
+syntax = "proto3";
+
+package manager.admin.v1;
+
+import "buf/validate/validate.proto";
+import "gnostic/openapi/v3/annotations.proto";
+import "google/api/annotations.proto";
+import "manager/common/v1/exam_enum.proto";
+
+// 考生资格服务
+service ExamCandidateService {
+  // 查询考生及成绩
+  rpc PageCandidates(PageCandidatesRequest) returns (PageCandidatesResponse) {
+    option (google.api.http) = {
+      get: "/api/v1/admin/exam/sessions/{id}/candidates"
+    };
+  }
+
+  // 授予补考资格
+  rpc GrantMakeup(GrantMakeupRequest) returns (GrantMakeupResponse) {
+    option (google.api.http) = {
+      post: "/api/v1/admin/exam/candidates/{id}/makeup"
+      body: "*"
+    };
+  }
+}
+
+// 查询考生及成绩请求
+message PageCandidatesRequest {
+  int64 id = 1 [(gnostic.openapi.v3.property) = {description: "记录ID"}, (buf.validate.field).int64 = {gte: 1}]; // 记录ID
+  optional .manager.common.v1.ExamCandidateStatus status = 2 [(gnostic.openapi.v3.property) = {description: "考生状态：枚举【ExamCandidateStatus】"}, (buf.validate.field).enum = {defined_only: true, not_in: [0]}]; // 考生状态：枚举【ExamCandidateStatus】
+  string name = 3 [(gnostic.openapi.v3.property) = {description: "学生姓名"}, (buf.validate.field).string = {min_len: 0, max_len: 64}]; // 学生姓名
+  optional int32 page_num = 101 [(gnostic.openapi.v3.property) = {description: "页码"}, (buf.validate.field).int32 = {gte: 1, lte: 1000000}]; // 页码
+  optional int32 page_size = 102 [(gnostic.openapi.v3.property) = {description: "每页记录数"}, (buf.validate.field).int32 = {gte: 1, lte: 100}]; // 每页记录数
+}
+
+// 查询考生及成绩结果
+message PageCandidatesResponse {
+  repeated ExamCandidate items = 1 [(gnostic.openapi.v3.property) = {description: "考生列表"}]; // 考生列表
+  int64 total = 2 [(gnostic.openapi.v3.property) = {description: "总条数"}]; // 总条数
+}
+
+// 授予补考资格请求
+message GrantMakeupRequest {
+  int64 id = 1 [(gnostic.openapi.v3.property) = {description: "记录ID"}, (buf.validate.field).int64 = {gte: 1}]; // 记录ID
+  int32 revision = 2 [(gnostic.openapi.v3.property) = {description: "当前版本"}, (buf.validate.field).int32 = {gte: 1}]; // 当前版本
+  int32 extra_attempts = 3 [(gnostic.openapi.v3.property) = {description: "增加次数"}, (buf.validate.field).int32 = {gte: 1, lte: 100}]; // 增加次数
+  string makeup_start = 4 [(gnostic.openapi.v3.property) = {description: "补考开始时间"}, (buf.validate.field).string = {min_len: 20, max_len: 40}]; // 补考开始时间
+  string makeup_end = 5 [(gnostic.openapi.v3.property) = {description: "补考结束时间"}, (buf.validate.field).string = {min_len: 20, max_len: 40}]; // 补考结束时间
+  string reason = 6 [(gnostic.openapi.v3.property) = {description: "补考原因"}, (buf.validate.field).string = {min_len: 1, max_len: 255, pattern: "(?s).*\\S.*"}]; // 补考原因
+  string request_id = 7 [(gnostic.openapi.v3.property) = {description: "幂等请求号"}, (buf.validate.field).string = {min_len: 1, max_len: 64, pattern: "(?s).*\\S.*"}]; // 幂等请求号
+}
+
+// 授予补考资格结果
+message GrantMakeupResponse {
+  int64 id = 1 [(gnostic.openapi.v3.property) = {description: "记录ID"}]; // 记录ID
+  int32 revision = 2 [(gnostic.openapi.v3.property) = {description: "当前版本"}]; // 当前版本
+  int32 extra_attempts = 3 [(gnostic.openapi.v3.property) = {description: "累计补考次数"}]; // 累计补考次数
+}
+
+// 单名考生的资格与进度
+message ExamCandidate {
+  int64 id = 1 [(gnostic.openapi.v3.property) = {description: "考生资格ID"}]; // 考生资格ID
+  int64 session_id = 2 [(gnostic.openapi.v3.property) = {description: "场次ID"}]; // 场次ID
+  int64 roster_id = 3 [(gnostic.openapi.v3.property) = {description: "花名册ID"}]; // 花名册ID
+  .manager.common.v1.ExamCandidateStatus status = 4 [(gnostic.openapi.v3.property) = {description: "考生状态：枚举【ExamCandidateStatus】"}]; // 考生状态：枚举【ExamCandidateStatus】
+  int32 extra_attempts = 5 [(gnostic.openapi.v3.property) = {description: "补考次数"}]; // 补考次数
+  int32 used_attempts = 6 [(gnostic.openapi.v3.property) = {description: "已用次数"}]; // 已用次数
+  string makeup_start = 7 [(gnostic.openapi.v3.property) = {description: "补考开始时间"}]; // 补考开始时间
+  string makeup_end = 8 [(gnostic.openapi.v3.property) = {description: "补考结束时间"}]; // 补考结束时间
+  string makeup_reason = 9 [(gnostic.openapi.v3.property) = {description: "补考原因"}]; // 补考原因
+  int32 revision = 10 [(gnostic.openapi.v3.property) = {description: "当前版本"}]; // 当前版本
+  string name = 11 [(gnostic.openapi.v3.property) = {description: "姓名"}]; // 姓名
+  string student_no = 12 [(gnostic.openapi.v3.property) = {description: "班内编号"}]; // 班内编号
+  optional int32 total_score = 13 [(gnostic.openapi.v3.property) = {description: "最后一次终评成绩"}]; // 最后一次终评成绩
+  repeated int64 attempt_ids = 14 [(gnostic.openapi.v3.property) = {description: "历史答卷ID"}]; // 历史答卷ID
+  bool can_handoff = 15 [(gnostic.openapi.v3.property) = {description: "允许交接作答"}]; // 允许交接作答
+  optional int64 grading_attempt_id = 16 [(gnostic.openapi.v3.property) = {description: "最近已交答卷ID"}]; // 最近已交答卷ID
+}

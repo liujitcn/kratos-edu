@@ -1,0 +1,63 @@
+syntax = "proto3";
+
+package manager.common.v1;
+
+// 题库可见范围。共享题库的维护权限另行校验。
+enum QuestionBankVisibility {
+  QUESTION_BANK_VISIBILITY_UNSPECIFIED = 0; // 未指定
+  QUESTION_BANK_VISIBILITY_PRIVATE = 1; // 老师私有
+  QUESTION_BANK_VISIBILITY_SHARED = 2; // 租户内共享
+}
+
+// 题库启停状态。
+enum QuestionBankStatus {
+  QUESTION_BANK_STATUS_UNSPECIFIED = 0; // 未指定
+  QUESTION_BANK_STATUS_ENABLED = 1; // 启用
+  QUESTION_BANK_STATUS_DISABLED = 2; // 停用
+}
+
+// 题目来源。
+enum QuestionSource {
+  QUESTION_SOURCE_UNSPECIFIED = 0; // 未指定
+  QUESTION_SOURCE_MANUAL = 1; // 人工录入
+  QUESTION_SOURCE_IMPORT = 2; // 批量导入
+  QUESTION_SOURCE_AI = 3; // AI 生成
+  QUESTION_SOURCE_RULE = 4; // 规则生成
+}
+
+// 题目状态。已有可用版本时，新草稿不影响原版选用。
+enum QuestionStatus {
+  QUESTION_STATUS_UNSPECIFIED = 0; // 未指定
+  QUESTION_STATUS_DRAFT = 1; // 暂无审核通过的版本
+  QUESTION_STATUS_ACTIVE = 2; // 可选用当前版本
+  QUESTION_STATUS_ARCHIVED = 3; // 已归档，停止新选用
+}
+
+// 题型。固定题目和出题规则使用同一组取值。
+enum QuestionKind {
+  QUESTION_KIND_UNSPECIFIED = 0; // 未指定
+  QUESTION_KIND_SINGLE_CHOICE = 1; // 单选题
+  QUESTION_KIND_MULTIPLE_CHOICE = 2; // 多选题
+  QUESTION_KIND_TRUE_FALSE = 3; // 判断题
+  QUESTION_KIND_FILL_BLANK = 4; // 填空题
+  QUESTION_KIND_SUBJECTIVE = 5; // 主观题
+}
+
+// 题目难度。数值对应选题时的五个等级。
+enum QuestionDifficulty {
+  QUESTION_DIFFICULTY_UNSPECIFIED = 0; // 未指定
+  QUESTION_DIFFICULTY_VERY_EASY = 1; // 很容易
+  QUESTION_DIFFICULTY_EASY = 2; // 容易
+  QUESTION_DIFFICULTY_MEDIUM = 3; // 中等
+  QUESTION_DIFFICULTY_HARD = 4; // 较难
+  QUESTION_DIFFICULTY_VERY_HARD = 5; // 很难
+}
+
+// 题目版本审核状态。
+enum QuestionVersionStatus {
+  QUESTION_VERSION_STATUS_UNSPECIFIED = 0; // 未指定
+  QUESTION_VERSION_STATUS_DRAFT = 1; // 编辑中的草稿
+  QUESTION_VERSION_STATUS_PENDING = 2; // 待审核
+  QUESTION_VERSION_STATUS_APPROVED = 3; // 审核通过
+  QUESTION_VERSION_STATUS_RETURNED = 4; // 已退回
+}

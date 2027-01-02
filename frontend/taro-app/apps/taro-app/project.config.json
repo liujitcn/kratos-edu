@@ -1,6 +1,6 @@
 {
   "miniprogramRoot": "./dist/dev/mp-weixin",
-  "projectname": "taro-app",
+  "projectname": "kratos-edu-parent",
   "description": "taro-app Taro React application",
   "appid": "",
   "setting": {

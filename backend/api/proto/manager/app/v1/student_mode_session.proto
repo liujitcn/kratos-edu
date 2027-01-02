@@ -1,0 +1,81 @@
+syntax = "proto3";
+
+package manager.app.v1;
+
+import "buf/validate/validate.proto";
+import "gnostic/openapi/v3/annotations.proto";
+import "google/api/annotations.proto";
+import "manager/common/v1/enum.proto";
+import "manager/common/v1/student_enum.proto";
+import "manager/common/v1/task_ref.proto";
+
+// 学生模式服务
+service StudentModeSessionService {
+  // 进入学生模式
+  rpc OpenStudyMode(OpenStudyModeRequest) returns (OpenStudyModeResponse) {
+    option (google.api.http) = {
+      post: "/api/v1/app/student/mode/open"
+      body: "*"
+    };
+  }
+
+  // 获取当前设备学习范围
+  rpc GetStudyMode(GetStudyModeRequest) returns (GetStudyModeResponse) {
+    option (google.api.http) = {
+      get: "/api/v1/app/student/mode"
+    };
+  }
+
+  // 结束学生模式并要求成人复验
+  rpc EndStudyMode(EndStudyModeRequest) returns (EndStudyModeResponse) {
+    option (google.api.http) = {
+      post: "/api/v1/app/student/mode/end"
+      body: "*"
+    };
+  }
+}
+
+// 进入学生模式请求
+message OpenStudyModeRequest {
+  oneof learner {
+    option (buf.validate.oneof).required = true;
+    int64 student_id = 1 [(gnostic.openapi.v3.property) = {description: "孩子ID"}, (buf.validate.field).int64.gt = 0]; // 孩子ID
+    int64 roster_id = 2 [(gnostic.openapi.v3.property) = {description: "班内学生ID"}, (buf.validate.field).int64.gt = 0]; // 班内学生ID
+  }
+  .manager.common.v1.TaskRef task_ref = 3 [(gnostic.openapi.v3.property) = {description: "学校设备指定任务"}]; // 学校设备指定任务
+}
+
+// 进入学生模式结果
+message OpenStudyModeResponse {
+  .manager.common.v1.StudyScope scope = 1 [(gnostic.openapi.v3.property) = {description: "学习范围：枚举【StudyScope】"}]; // 学习范围：枚举【StudyScope】
+  .manager.common.v1.LearnerKind learner_kind = 2 [(gnostic.openapi.v3.property) = {description: "学习者类型：枚举【LearnerKind】"}]; // 学习者类型：枚举【LearnerKind】
+  int64 learner_id = 3 [(gnostic.openapi.v3.property) = {description: "学习者ID"}]; // 学习者ID
+  .manager.common.v1.TaskRef task_ref = 4 [(gnostic.openapi.v3.property) = {description: "指定任务"}]; // 指定任务
+  string expires_at = 5 [(gnostic.openapi.v3.property) = {description: "到期时间"}]; // 到期时间
+  int32 valid_seconds = 6 [(gnostic.openapi.v3.property) = {description: "剩余有效秒数"}]; // 剩余有效秒数
+  string display_name = 7 [(gnostic.openapi.v3.property) = {description: "学习者称呼"}]; // 学习者称呼
+}
+
+// 获取当前设备学习范围请求
+message GetStudyModeRequest {}
+
+// 获取当前设备学习范围结果
+message GetStudyModeResponse {
+  bool active = 1 [(gnostic.openapi.v3.property) = {description: "是否处于学生模式"}]; // 是否处于学生模式
+  .manager.common.v1.StudyScope scope = 2 [(gnostic.openapi.v3.property) = {description: "学习范围：枚举【StudyScope】"}]; // 学习范围：枚举【StudyScope】
+  .manager.common.v1.LearnerKind learner_kind = 3 [(gnostic.openapi.v3.property) = {description: "学习者类型：枚举【LearnerKind】"}]; // 学习者类型：枚举【LearnerKind】
+  int64 learner_id = 4 [(gnostic.openapi.v3.property) = {description: "学习者ID"}]; // 学习者ID
+  .manager.common.v1.TaskRef task_ref = 5 [(gnostic.openapi.v3.property) = {description: "指定任务"}]; // 指定任务
+  string expires_at = 6 [(gnostic.openapi.v3.property) = {description: "到期时间"}]; // 到期时间
+  int32 valid_seconds = 7 [(gnostic.openapi.v3.property) = {description: "剩余有效秒数"}]; // 剩余有效秒数
+  string display_name = 8 [(gnostic.openapi.v3.property) = {description: "学习者称呼"}]; // 学习者称呼
+  repeated string actions = 9 [(gnostic.openapi.v3.property) = {description: "获准操作列表"}]; // 获准操作列表
+}
+
+// 结束学生模式并要求成人复验请求
+message EndStudyModeRequest {}
+
+// 结束学生模式并要求成人复验结果
+message EndStudyModeResponse {
+  bool login_required = 1 [(gnostic.openapi.v3.property) = {description: "需要重新登录"}]; // 需要重新登录
+}

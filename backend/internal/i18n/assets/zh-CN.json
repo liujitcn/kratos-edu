@@ -1,1 +1,1016 @@
-{}
+{
+  "legacy.error.038cb44e0b64548d": {
+    "other": "解散家庭失败"
+  },
+  "legacy.error.04cc37e0ffcc4de0": {
+    "other": "请通过已授权的教育业务查看附件"
+  },
+  "legacy.error.097cbed7ec0c15e4": {
+    "other": "分页查询我的班级失败"
+  },
+  "legacy.error.09b3ac20d7d5746e": {
+    "other": "查询教学工作台失败"
+  },
+  "legacy.error.0a98acce0bef3113": {
+    "other": "已有待审核的家庭申请"
+  },
+  "legacy.error.0ac64b21dd262846": {
+    "other": "请选择本班在读学生"
+  },
+  "legacy.error.0b1581f3cf1323ab": {
+    "other": "题目列数不正确"
+  },
+  "legacy.error.0b48490ef2445096": {
+    "other": "主观题需填写评分标准"
+  },
+  "legacy.error.0e721e7cd610c58c": {
+    "other": "分页查询试卷失败"
+  },
+  "legacy.error.0fdb46af01d0b47a": {
+    "other": "无权使用该题库"
+  },
+  "legacy.error.10600ca3d9bd8097": {
+    "other": "申请已过期，请重新扫码"
+  },
+  "legacy.error.106423d625a3247a": {
+    "other": "请先完成批改与订正复核"
+  },
+  "legacy.error.110ef2aec9c35d85": {
+    "other": "文件存储未配置"
+  },
+  "legacy.error.12a15ca9fe731fbb": {
+    "other": "查询出题规则失败"
+  },
+  "legacy.error.1347966abc5a8c51": {
+    "other": "保存题目草稿失败"
+  },
+  "legacy.error.135053b3564a369d": {
+    "other": "查询当前家庭或本人待审申请失败"
+  },
+  "legacy.error.14b117ffbaf84fea": {
+    "other": "授权已失效或无权访问"
+  },
+  "legacy.error.15bdff28791bcd49": {
+    "other": "查询孩子考试日历失败"
+  },
+  "legacy.error.1818bcf109087ea9": {
+    "other": "教材不适用当前年级和学科"
+  },
+  "legacy.error.18a62698aa551f0f": {
+    "other": "添加班内学生失败"
+  },
+  "legacy.error.19100e445b53b3c6": {
+    "other": "保存改判失败"
+  },
+  "legacy.error.19ddcc3095112250": {
+    "other": "归档题目失败"
+  },
+  "legacy.error.1a7b8507c3f45a94": {
+    "other": "查询考试场次失败"
+  },
+  "legacy.error.1b389add551f9aed": {
+    "other": "生成数量不符，请重新生成"
+  },
+  "legacy.error.1b886b1ecfe46b0e": {
+    "other": "同一租户的学科编码重复"
+  },
+  "legacy.error.1c198af4f5592bf1": {
+    "other": "开始时间无效"
+  },
+  "legacy.error.1cc022afb9c65190": {
+    "other": "提醒指定接收人失败"
+  },
+  "legacy.error.1dbdad9f765bfd6e": {
+    "other": "撤回本人班级申请失败"
+  },
+  "legacy.error.1f776275a857162b": {
+    "other": "本轮已收取，请刷新查看"
+  },
+  "legacy.error.1fcee31d94bfb538": {
+    "other": "辅助生成待审题目失败"
+  },
+  "legacy.error.1ff9c1d77ef0fa02": {
+    "other": "模板应包含两个运算数占位符"
+  },
+  "legacy.error.208f38b33506887f": {
+    "other": "查询任教班级与待办汇总失败"
+  },
+  "legacy.error.2107be3bad6d9ef3": {
+    "other": "判断题答案无效"
+  },
+  "legacy.error.211d49725a8d7523": {
+    "other": "教材重复"
+  },
+  "legacy.error.21de992f0222aeff": {
+    "other": "收取结果无效"
+  },
+  "legacy.error.228936f604a9ea32": {
+    "other": "首行应为班内编号、姓名"
+  },
+  "legacy.error.22f72ed121e9aa06": {
+    "other": "查看错题与复习历史失败"
+  },
+  "legacy.error.23d632877267b2a6": {
+    "other": "申请加入家庭失败"
+  },
+  "legacy.error.24e509b1bec87413": {
+    "other": "导出班级学情失败"
+  },
+  "legacy.error.25be8e00aa15e2fa": {
+    "other": "试卷年级与班级不符"
+  },
+  "legacy.error.2971856073efd1b9": {
+    "other": "作业照片仅支持 PNG、JPEG 和 WebP"
+  },
+  "legacy.error.2a22aaa7055bb8c6": {
+    "other": "查询学生在校学情失败"
+  },
+  "legacy.error.2a65ac2a521c0e59": {
+    "other": "列名与题目导入模板不一致"
+  },
+  "legacy.error.2b7e93e49c865ea7": {
+    "other": "分页查询本人班级申请失败"
+  },
+  "legacy.error.2c0bbf33eca6213d": {
+    "other": "判定无效、题序重复或超出范围"
+  },
+  "legacy.error.2d5b4551fa78fc54": {
+    "other": "提交本轮作业照片失败"
+  },
+  "legacy.error.2fc9d1b60a22970e": {
+    "other": "退出当前家庭失败"
+  },
+  "legacy.error.32ab3bb5565e1f3e": {
+    "other": "查询作业详情失败"
+  },
+  "legacy.error.32df88659d333397": {
+    "other": "每题应指定一个版本或一条规则"
+  },
+  "legacy.error.33774793b48ec09e": {
+    "other": "复习日期格式错误"
+  },
+  "legacy.error.3530a93539b0801a": {
+    "other": "请指定个人任务资格"
+  },
+  "legacy.error.36af12b2e92b6b99": {
+    "other": "复核订正失败"
+  },
+  "legacy.error.3744e819c4b36402": {
+    "other": "学校设备需指定作业或考试"
+  },
+  "legacy.error.37b7f59fa6efb736": {
+    "other": "存在作答中或尚未评阅的答卷"
+  },
+  "legacy.error.38755c7346e0dc98": {
+    "other": "请提交1至15张作业图片"
+  },
+  "legacy.error.3ade13d10f54f410": {
+    "other": "查询孩子档案和学习偏好失败"
+  },
+  "legacy.error.3b12be466367803b": {
+    "other": "每题须填写分值并且仅选择一个题目版本或规则"
+  },
+  "legacy.error.3c0680c16875d7d6": {
+    "other": "邀请签名服务不可用"
+  },
+  "legacy.error.3c164a579e4c3a18": {
+    "other": "保存单题回答失败"
+  },
+  "legacy.error.3d3197924ccf9bf2": {
+    "other": "家长邀请不应包含任教学科"
+  },
+  "legacy.error.3dae4c637c34b44e": {
+    "other": "没有共享题库维护权限"
+  },
+  "legacy.error.3e53ec208d084f71": {
+    "other": "停止收取或归档失败"
+  },
+  "legacy.error.3f817db5a9047033": {
+    "other": "难度应为一到五的整数"
+  },
+  "legacy.error.3fb4ca6238521a8f": {
+    "other": "孩子已关联该班级"
+  },
+  "legacy.error.4069787b8bbdb0fe": {
+    "other": "查询批改队列失败"
+  },
+  "legacy.error.412fb76e42a804ae": {
+    "other": "本题暂无解析，请稍后重试"
+  },
+  "legacy.error.4203263836d879c3": {
+    "other": "打印练习单或单独核对页失败"
+  },
+  "legacy.error.42773eedc66fa203": {
+    "other": "转出班内学生失败"
+  },
+  "legacy.error.4359590b6f0f1761": {
+    "other": "收取名单不得附带答案"
+  },
+  "legacy.error.45079cbebae9069d": {
+    "other": "校验或导入题目失败"
+  },
+  "legacy.error.451e28e1f966a3e2": {
+    "other": "归档孩子并终止授权失败"
+  },
+  "legacy.error.452ac25f0b779eb6": {
+    "other": "订正交回后请单独复核"
+  },
+  "legacy.error.452f476624ad97a2": {
+    "other": "获取辅助批改建议失败"
+  },
+  "legacy.error.46acf92d579b714f": {
+    "other": "筛选题目失败"
+  },
+  "legacy.error.48121a47977de44c": {
+    "other": "结束学生模式并要求成人复验失败"
+  },
+  "legacy.error.482b84eff89f659e": {
+    "other": "停用家庭邀请失败"
+  },
+  "legacy.error.49e2535e03f42221": {
+    "other": "仅接受本次作业的私有文件"
+  },
+  "legacy.error.49f15a3c3a7e92af": {
+    "other": "审核题目版本失败"
+  },
+  "legacy.error.4b58923b760785f4": {
+    "other": "文件或班内名单已变化，请重新检查"
+  },
+  "legacy.error.4b9ab26b09ff0b3d": {
+    "other": "记录已更新，请刷新后重试"
+  },
+  "legacy.error.4dc49bb7bc7e2998": {
+    "other": "考试或补考尚未结束"
+  },
+  "legacy.error.4e5b890e2646ec2d": {
+    "other": "答卷来源无效"
+  },
+  "legacy.error.4e7eb13b4b0807d0": {
+    "other": "必须从已登录设备进入学生模式"
+  },
+  "legacy.error.4eeaacd1a6f2ba8f": {
+    "other": "请选择本家庭有效的孩子"
+  },
+  "legacy.error.4f808f14ac98fe3e": {
+    "other": "请选择加减乘除运算"
+  },
+  "legacy.error.520c41db643a5fc8": {
+    "other": "审批家庭申请失败"
+  },
+  "legacy.error.523b45b732007d2a": {
+    "other": "同一学段的年级编码重复"
+  },
+  "legacy.error.53f2b2325884a792": {
+    "other": "排序和父节点不能为负数"
+  },
+  "legacy.error.53fedcb7fe93e922": {
+    "other": "查询家长周报失败"
+  },
+  "legacy.error.55b373a20cca2348": {
+    "other": "申请加入班级失败"
+  },
+  "legacy.error.5603655ac9c506f4": {
+    "other": "当前设备处于学生模式，请先结束学习并重新登录"
+  },
+  "legacy.error.56cbed4b1e8ea1a6": {
+    "other": "新建孩子档案失败"
+  },
+  "legacy.error.56ecc48cf49eeb0a": {
+    "other": "开放范围无效"
+  },
+  "legacy.error.56ed25b67647d40b": {
+    "other": "查询孩子学情失败"
+  },
+  "legacy.error.56f5479c943f3e67": {
+    "other": "起止日期不正确"
+  },
+  "legacy.error.576282a19090e424": {
+    "other": "开始或恢复作答失败"
+  },
+  "legacy.error.57a8e8961439934b": {
+    "other": "查询可用学习目录失败"
+  },
+  "legacy.error.5b5b51036dac3acd": {
+    "other": "分页查询班级申请失败"
+  },
+  "legacy.error.5c03a43967f4f0b2": {
+    "other": "知识点或引用的目录不存在或已停用"
+  },
+  "legacy.error.5c53f0c0b1da07a2": {
+    "other": "单题分数与判定不一致"
+  },
+  "legacy.error.5ce4b08ed399a3c0": {
+    "other": "查询到期复习失败"
+  },
+  "legacy.error.5d4cbd94e20dad3f": {
+    "other": "设置作业开放范围失败"
+  },
+  "legacy.error.5dcb703b8246e25d": {
+    "other": "未指定订正题目"
+  },
+  "legacy.error.5df3167de47929c7": {
+    "other": "未进入学生模式"
+  },
+  "legacy.error.5f47723465b0ead6": {
+    "other": "总分与题目分值不一致"
+  },
+  "legacy.error.608f3c95dab10c83": {
+    "other": "仅支持 CSV 和 XLSX 文件"
+  },
+  "legacy.error.62064093b3d06393": {
+    "other": "设置老师任教学科失败"
+  },
+  "legacy.error.62809db7391ee5d1": {
+    "other": "查询可见错题失败"
+  },
+  "legacy.error.62c3aa0986dca6d9": {
+    "other": "无权修改该年级"
+  },
+  "legacy.error.63b1cbc809b42b31": {
+    "other": "部分正确须填写得分"
+  },
+  "legacy.error.63ce83d4e85eaa84": {
+    "other": "章节或引用的目录不存在或已停用"
+  },
+  "legacy.error.648750780b204aac": {
+    "other": "无效的教育资源"
+  },
+  "legacy.error.677cf5b08b9a36f0": {
+    "other": "设置考试开放范围失败"
+  },
+  "legacy.error.67910fdc950f1b07": {
+    "other": "截止日期不正确"
+  },
+  "legacy.error.67df4e4e46d3b5fc": {
+    "other": "收取失败，请刷新后重试"
+  },
+  "legacy.error.691d1b74d824a515": {
+    "other": "学科无效、重复或已停用"
+  },
+  "legacy.error.693394c601f265bd": {
+    "other": "复习记录必须对应一道原题"
+  },
+  "legacy.error.6968b0f3c1fe1048": {
+    "other": "查询考生及成绩失败"
+  },
+  "legacy.error.69aaf37867d73a40": {
+    "other": "获取作业打印内容失败"
+  },
+  "legacy.error.6ac6f9748db762db": {
+    "other": "安排家庭练习失败"
+  },
+  "legacy.error.6bbec52076e2411a": {
+    "other": "在线考试不可纸质登记"
+  },
+  "legacy.error.6bd0656a1ed393a8": {
+    "other": "章节重复"
+  },
+  "legacy.error.6c51506a85db1f1f": {
+    "other": "答案重复或选项不存在"
+  },
+  "legacy.error.6d54ff7c68aa32bb": {
+    "other": "标注错因失败"
+  },
+  "legacy.error.6de1b37bbd105dda": {
+    "other": "查询题库失败"
+  },
+  "legacy.error.6e3fd1fb75af29be": {
+    "other": "已加入该班级"
+  },
+  "legacy.error.704debf339a94aaf": {
+    "other": "讲解已开放的题目失败"
+  },
+  "legacy.error.72ee00a15551bb69": {
+    "other": "退回时需填写原因"
+  },
+  "legacy.error.731103dfe3abbffd": {
+    "other": "保存知识点失败"
+  },
+  "legacy.error.735d041e8253d76f": {
+    "other": "预览家庭邀请失败"
+  },
+  "legacy.error.7443079e471065cd": {
+    "other": "请逐题完成主观题评价"
+  },
+  "legacy.error.7484308515e5592c": {
+    "other": "查询班内学生的家长授权失败"
+  },
+  "legacy.error.75c7b9aeb68efc20": {
+    "other": "更新孩子档案失败"
+  },
+  "legacy.error.7688ef57c2d4b09e": {
+    "other": "选项需要唯一标识和内容"
+  },
+  "legacy.error.7969a16faa314f71": {
+    "other": "选项无效或重复"
+  },
+  "legacy.error.7986123a96427812": {
+    "other": "开放讲评或分享前请先公布成绩"
+  },
+  "legacy.error.798784305d5a4905": {
+    "other": "必填，最多64个字符"
+  },
+  "legacy.error.7a47284880d2f8ec": {
+    "other": "学生模式已结束，请重新登录"
+  },
+  "legacy.error.7dffbf44fb028196": {
+    "other": "查看作业详情失败"
+  },
+  "legacy.error.7e97e7a7a8fb0641": {
+    "other": "申请身份与邀请不一致"
+  },
+  "legacy.error.7ff2c52ac2d43bab": {
+    "other": "班内或文件中编号重复"
+  },
+  "legacy.error.80d27376c4216306": {
+    "other": "分页查询作业失败"
+  },
+  "legacy.error.81bbfa9b21e44351": {
+    "other": "查询任教班级学情汇总失败"
+  },
+  "legacy.error.822dc0f76bde6fe2": {
+    "other": "本校尚未配置启用校区"
+  },
+  "legacy.error.8231582eea5b8c07": {
+    "other": "父节点不可用或会造成循环引用"
+  },
+  "legacy.error.82ae48b11fe83bb4": {
+    "other": "题序无效"
+  },
+  "legacy.error.83c5f54b0f5fbf76": {
+    "other": "确认终判失败"
+  },
+  "legacy.error.8470ae597da01327": {
+    "other": "请只选择作业或考试"
+  },
+  "legacy.error.889099ebd91745a9": {
+    "other": "查看授权题目版本失败"
+  },
+  "legacy.error.89d72ce0a09cbe11": {
+    "other": "指定订正题序无效"
+  },
+  "legacy.error.8a01ee80b96e2ed4": {
+    "other": "仅可提醒待交、重交或订正的学生"
+  },
+  "legacy.error.8ced8dfb71202911": {
+    "other": "仅录入部分题目时须另填总分"
+  },
+  "legacy.error.8e7fda70ce2a3a30": {
+    "other": "教学模型本次未返回有效结果，请稍后重试"
+  },
+  "legacy.error.8ea8428854e9e022": {
+    "other": "教育附件必须使用私有方式上传"
+  },
+  "legacy.error.90319061bad9a830": {
+    "other": "提交已保存的答卷失败"
+  },
+  "legacy.error.90a01acf3f8f6424": {
+    "other": "查询作业接收名单失败"
+  },
+  "legacy.error.92a63ad241f14085": {
+    "other": "创建班级失败"
+  },
+  "legacy.error.92a75ca653d5689d": {
+    "other": "获取试卷打印内容失败"
+  },
+  "legacy.error.9329b89df32965e5": {
+    "other": "文件内容已变化，请重新上传"
+  },
+  "legacy.error.93c7fa5c13e89c62": {
+    "other": "无权修改该学科"
+  },
+  "legacy.error.9420033c247fde78": {
+    "other": "查看个人考试反馈失败"
+  },
+  "legacy.error.943ba8ec66c1698c": {
+    "other": "保存年级失败"
+  },
+  "legacy.error.945320efc462d4c6": {
+    "other": "进入学生模式失败"
+  },
+  "legacy.error.951296abc4f75859": {
+    "other": "尚未配置教学模型，请继续手动处理"
+  },
+  "legacy.error.956b1ee23394625e": {
+    "other": "保存考试草稿失败"
+  },
+  "legacy.error.95a91935cea0a508": {
+    "other": "请先撤销或移交班主任职责"
+  },
+  "legacy.error.968b24bee5e5b0d2": {
+    "other": "开始日期不正确"
+  },
+  "legacy.error.96b0ee6e42512750": {
+    "other": "请选择孩子或指定班内学生及单一任务"
+  },
+  "legacy.error.96ce8ccee7c706ae": {
+    "other": "移除受邀家长失败"
+  },
+  "legacy.error.9849a314c0959766": {
+    "other": "查询本人对孩子的家校关联失败"
+  },
+  "legacy.error.9a88bb495a683f47": {
+    "other": "查询完整答卷及评分历史失败"
+  },
+  "legacy.error.9e5f7066ad82a236": {
+    "other": "请填写改判依据并提供原判版本"
+  },
+  "legacy.error.9ef791c95565d426": {
+    "other": "学科不存在"
+  },
+  "legacy.error.a0b40c763b99d03d": {
+    "other": "文件已变化，请重新预检"
+  },
+  "legacy.error.a0f49b675c89e806": {
+    "other": "保存孩子学科学习偏好失败"
+  },
+  "legacy.error.a17483d4e9424db0": {
+    "other": "判断题答案应为 true 或 false"
+  },
+  "legacy.error.a2a2c6314235a28c": {
+    "other": "缺少请求编号"
+  },
+  "legacy.error.a4d6b7d489b54246": {
+    "other": "保存试卷草稿失败"
+  },
+  "legacy.error.a56b98dee0e4b65f": {
+    "other": "读取练习单失败"
+  },
+  "legacy.error.a6bedfa4df273185": {
+    "other": "知识点重复"
+  },
+  "legacy.error.a6e670ac08993bad": {
+    "other": "操作未产生有效结果"
+  },
+  "legacy.error.a9a1e18f4b3e4e00": {
+    "other": "更新家庭资料失败"
+  },
+  "legacy.error.abe0b76ccc6a18e9": {
+    "other": "撤销指定家长的家校授权失败"
+  },
+  "legacy.error.acdf06fd2b0b6765": {
+    "other": "日期格式无效"
+  },
+  "legacy.error.af29a7f0fba5f4b1": {
+    "other": "预检名单文件失败"
+  },
+  "legacy.error.af40cb0c950212db": {
+    "other": "未交不得登记评分"
+  },
+  "legacy.error.af46943a502e2ac5": {
+    "other": "退回重交或指定订正失败"
+  },
+  "legacy.error.b080daa0e775c95d": {
+    "other": "分页查询班级花名册失败"
+  },
+  "legacy.error.b0ede5b0765bd2b0": {
+    "other": "查询试卷详情失败"
+  },
+  "legacy.error.b3064663dc06bde2": {
+    "other": "退出协作班级失败"
+  },
+  "legacy.error.b3fdae2444e427f4": {
+    "other": "须对已评作业指定订正题目"
+  },
+  "legacy.error.b44713c50f584390": {
+    "other": "移除协作老师失败"
+  },
+  "legacy.error.b5183983ef3a0838": {
+    "other": "请重新登录"
+  },
+  "legacy.error.b5335ad2fc527d77": {
+    "other": "查询家庭详情失败"
+  },
+  "legacy.error.b692c93fc1358bf0": {
+    "other": "查询答卷反馈失败"
+  },
+  "legacy.error.b810e4f622ed34e9": {
+    "other": "未知的题单来源"
+  },
+  "legacy.error.b90279edfcbd2f66": {
+    "other": "存在同名学生，请核对编号"
+  },
+  "legacy.error.b9116dd673ea49ba": {
+    "other": "同一请求编号不能用于不同内容"
+  },
+  "legacy.error.b971e19ddbd042a1": {
+    "other": "发布作业失败"
+  },
+  "legacy.error.ba6f16c643b79c41": {
+    "other": "请人工核对并选择班内学生"
+  },
+  "legacy.error.bb602e3a279af1f4": {
+    "other": "年级不存在或已停用"
+  },
+  "legacy.error.bb764d732310c541": {
+    "other": "文件大小无效"
+  },
+  "legacy.error.bba1a5cf4ea47163": {
+    "other": "请选择任教学科"
+  },
+  "legacy.error.be7bfc0fb4955ed6": {
+    "other": "请使用已上传的私有文件"
+  },
+  "legacy.error.bee5cc7361dd70a9": {
+    "other": "无权归档该题目"
+  },
+  "legacy.error.bfe0b4bbf0cd6ba2": {
+    "other": "签发家庭邀请二维码失败"
+  },
+  "legacy.error.c0053e7f2a817b3c": {
+    "other": "请选择有效时区"
+  },
+  "legacy.error.c083df152d68f82d": {
+    "other": "学习授权已失效，请重新登录"
+  },
+  "legacy.error.c0df20848fd98690": {
+    "other": "该复习计划已结束"
+  },
+  "legacy.error.c0fdc073d4a41e13": {
+    "other": "查询孩子的作业失败"
+  },
+  "legacy.error.c2c9579fffd9948c": {
+    "other": "查询今日任务失败"
+  },
+  "legacy.error.c379f587f438cf9f": {
+    "other": "已加入家庭"
+  },
+  "legacy.error.c3e72ee624a372a2": {
+    "other": "截止时间应为时分"
+  },
+  "legacy.error.c4488815006c380f": {
+    "other": "必须包含两列"
+  },
+  "legacy.error.c4a5b733a7263623": {
+    "other": "当前题型只能提交一个回答"
+  },
+  "legacy.error.c964a0423cd62f87": {
+    "other": "此申请不允许指定花名册记录"
+  },
+  "legacy.error.ca7777b58c5f3f29": {
+    "other": "保存学科失败"
+  },
+  "legacy.error.cc9ae89fdab76adb": {
+    "other": "签发班级邀请二维码失败"
+  },
+  "legacy.error.ccf51ca5af4e715c": {
+    "other": "补考须在正常考试结束后且讲评关闭时安排"
+  },
+  "legacy.error.cddd1bb96e636d95": {
+    "other": "调整未来练习失败"
+  },
+  "legacy.error.cf55b06bd404c3f1": {
+    "other": "分页查询考试场次失败"
+  },
+  "legacy.error.cfff579ab5d851b4": {
+    "other": "班内编号已使用"
+  },
+  "legacy.error.d18174953f73d5d4": {
+    "other": "任务不存在"
+  },
+  "legacy.error.d1b94fb9f5d8307b": {
+    "other": "逐项审批班级申请失败"
+  },
+  "legacy.error.d1fb6a0a63ed66f9": {
+    "other": "周报开始日应为周一"
+  },
+  "legacy.error.d205dd99af552be3": {
+    "other": "原题尚未开放讲评"
+  },
+  "legacy.error.d2957fdc0e92f422": {
+    "other": "无权操作该题库"
+  },
+  "legacy.error.d2d38322de36b3ba": {
+    "other": "日期不正确"
+  },
+  "legacy.error.d409817c3a23bc1c": {
+    "other": "当前未开放讲评"
+  },
+  "legacy.error.d4b762d5f1daf9a4": {
+    "other": "教材或引用的目录不存在或已停用"
+  },
+  "legacy.error.d5c1785e4f00ade0": {
+    "other": "查询练习与完成情况失败"
+  },
+  "legacy.error.d5c5f61d1dd7022b": {
+    "other": "补考开始时间无效"
+  },
+  "legacy.error.d60fdd192d5035c7": {
+    "other": "请选择班级所属校区"
+  },
+  "legacy.error.d6258b5af6e10fcd": {
+    "other": "选项或答案数量和题型不符"
+  },
+  "legacy.error.d62e4afa63a55b11": {
+    "other": "获取当前设备学习范围失败"
+  },
+  "legacy.error.d64bd2067574e3e4": {
+    "other": "查询共享题量与出题规则失败"
+  },
+  "legacy.error.d68361fb0e672644": {
+    "other": "保存作业草稿失败"
+  },
+  "legacy.error.db3bdaf8b644d019": {
+    "other": "当前不在允许的作答时段"
+  },
+  "legacy.error.db4b32b8ce1022b3": {
+    "other": "保存教材章节失败"
+  },
+  "legacy.error.dcdd29f93e03361c": {
+    "other": "请使用名单导入入口上传的文件"
+  },
+  "legacy.error.de085713e23c939f": {
+    "other": "批量登记纸质收取失败"
+  },
+  "legacy.error.de0f45c85cd5bd3b": {
+    "other": "解除本人家校关联失败"
+  },
+  "legacy.error.de9bd549e7cb0d92": {
+    "other": "确认导入名单失败"
+  },
+  "legacy.error.df54a50edcc3199d": {
+    "other": "保存教材失败"
+  },
+  "legacy.error.df6cd014f410a981": {
+    "other": "授予补考资格失败"
+  },
+  "legacy.error.df9943b981847c18": {
+    "other": "年级不存在"
+  },
+  "legacy.error.e188458b90e90311": {
+    "other": "补考时段或次数无效"
+  },
+  "legacy.error.e226be129b69d3e6": {
+    "other": "登录会话不可用"
+  },
+  "legacy.error.e2df513beaed1b0d": {
+    "other": "已有待审申请"
+  },
+  "legacy.error.e35e7ffcb7dc8900": {
+    "other": "发布考试并冻结试卷失败"
+  },
+  "legacy.error.e37e776e3e9a59cb": {
+    "other": "规则范围应在零到一万之间，且上限大于下限"
+  },
+  "legacy.error.e474e6fe584642f6": {
+    "other": "只有已收待批作业可以退回重交"
+  },
+  "legacy.error.e58915daa83dba2a": {
+    "other": "文件格式错误或数据行数不在 1 至 10000 范围内"
+  },
+  "legacy.error.e5c7dfb845a2b4f1": {
+    "other": "校区无效或已停用"
+  },
+  "legacy.error.e61a345d7d0f6100": {
+    "other": "查询班级详情失败"
+  },
+  "legacy.error.e630926a56e2b950": {
+    "other": "结束日期不能早于开始日期"
+  },
+  "legacy.error.e650e84eaefdb8f0": {
+    "other": "场次时段、时长或次数无效"
+  },
+  "legacy.error.e90c5928536382fb": {
+    "other": "邀请已失效，请重新扫码"
+  },
+  "legacy.error.e976e2ed42a719cf": {
+    "other": "不能重复提交同一图片"
+  },
+  "legacy.error.ea1260a16fa984e4": {
+    "other": "保存并试算出题规则失败"
+  },
+  "legacy.error.eb10df8293300600": {
+    "other": "版本已变化，请刷新后重试"
+  },
+  "legacy.error.eb5ee96ef5cb0ed7": {
+    "other": "撤回家庭申请失败"
+  },
+  "legacy.error.ebbe07b9f5910f08": {
+    "other": "学习日期错误"
+  },
+  "legacy.error.ed3a828eabaa3018": {
+    "other": "无权访问此任务"
+  },
+  "legacy.error.ee2c2eb32c92366c": {
+    "other": "创建家庭失败"
+  },
+  "legacy.error.f0111b00fae8c6fe": {
+    "other": "任务窗口已结束"
+  },
+  "legacy.error.f02ab3257fb658f3": {
+    "other": "调整受邀家长授权失败"
+  },
+  "legacy.error.f0bf6e960528b321": {
+    "other": "更新班级与班主任失败"
+  },
+  "legacy.error.f0e35570c3044534": {
+    "other": "尚有学生在线作答，请待交卷后停止收取"
+  },
+  "legacy.error.f16fd3d7820c29b8": {
+    "other": "孩子或该编号已有其他对应关系，请人工核对"
+  },
+  "legacy.error.f17ed7e89e3a1766": {
+    "other": "题量应在1到200之间"
+  },
+  "legacy.error.f329a58b5e09444e": {
+    "other": "请选择同学科有效且不重复的知识点"
+  },
+  "legacy.error.f440c40334fb5ac6": {
+    "other": "作业图片路径不合法"
+  },
+  "legacy.error.f52570b3d7474774": {
+    "other": "更新班内学生失败"
+  },
+  "legacy.error.f54e8d1c5fbba01d": {
+    "other": "查询教学目录失败"
+  },
+  "legacy.error.f6518b9a5529a06d": {
+    "other": "预览班级邀请失败"
+  },
+  "legacy.error.f692f171a8c3bd31": {
+    "other": "查询班级学情失败"
+  },
+  "legacy.error.f75dfbbccefba9a5": {
+    "other": "知识点编号无效"
+  },
+  "legacy.error.f7a26a29e9b0c372": {
+    "other": "解散班级失败"
+  },
+  "legacy.error.f7c6d45d01e3a8d5": {
+    "other": "学校设备需选择作业或考试"
+  },
+  "legacy.error.f9e1ae07e83798be": {
+    "other": "截止时间无效"
+  },
+  "legacy.error.fa53d4ad4c967464": {
+    "other": "查询获授权孩子失败"
+  },
+  "legacy.error.fac5190762c8a3f2": {
+    "other": "停用班级邀请失败"
+  },
+  "legacy.error.fc279acf3ab7b0ed": {
+    "other": "请填写解除原因"
+  },
+  "legacy.error.fd5e226e5f4cee4a": {
+    "other": "请补全题干、题型、难度、答案和知识点"
+  },
+  "legacy.error.fda04d39a59a12df": {
+    "other": "作业接收记录不合法"
+  },
+  "legacy.error.fe153c20ffe8127c": {
+    "other": "登记练习结果失败"
+  },
+  "legacy.error.fef85a5631b6f42c": {
+    "other": "分页查询家庭申请失败"
+  },
+  "legacy.error.ff5746d34b229484": {
+    "other": "无效的教育事件"
+  },
+  "legacy.error.ff85b58b088bc41d": {
+    "other": "保存题库失败"
+  },
+  "manager.catalog.openapi.created_at": {
+    "other": "创建时间"
+  },
+  "manager.catalog.openapi.created_by": {
+    "other": "创建者ID"
+  },
+  "manager.catalog.openapi.deleted_at": {
+    "other": "删除时间"
+  },
+  "manager.catalog.openapi.enabled": {
+    "other": "是否启用"
+  },
+  "manager.catalog.openapi.get": {
+    "other": "查询教学目录"
+  },
+  "manager.catalog.openapi.get_result": {
+    "other": "教学目录查询结果"
+  },
+  "manager.catalog.openapi.grade_form": {
+    "other": "年级表单，新增时不传 ID"
+  },
+  "manager.catalog.openapi.grade_id": {
+    "other": "年级ID"
+  },
+  "manager.catalog.openapi.grade_info": {
+    "other": "年级信息"
+  },
+  "manager.catalog.openapi.grade_result": {
+    "other": "年级保存结果"
+  },
+  "manager.catalog.openapi.grades": {
+    "other": "年级列表"
+  },
+  "manager.catalog.openapi.save_grade": {
+    "other": "保存年级"
+  },
+  "manager.catalog.openapi.save_subject": {
+    "other": "保存学科"
+  },
+  "manager.catalog.openapi.service": {
+    "other": "教学目录管理服务"
+  },
+  "manager.catalog.openapi.sort": {
+    "other": "显示顺序"
+  },
+  "manager.catalog.openapi.subject_form": {
+    "other": "学科表单，新增时不传 ID"
+  },
+  "manager.catalog.openapi.subject_id": {
+    "other": "学科ID"
+  },
+  "manager.catalog.openapi.subject_info": {
+    "other": "学科信息"
+  },
+  "manager.catalog.openapi.subject_result": {
+    "other": "学科保存结果"
+  },
+  "manager.catalog.openapi.subjects": {
+    "other": "学科列表"
+  },
+  "manager.catalog.openapi.tenant_id": {
+    "other": "租户ID"
+  },
+  "manager.catalog.openapi.updated_at": {
+    "other": "更新时间"
+  },
+  "manager.catalog.openapi.updated_by": {
+    "other": "更新者ID"
+  },
+  "manager.homework.error.followup_items": {
+    "other": "同类再练必须选择与原题共享知识点的新题"
+  },
+  "manager.homework.error.followup_source": {
+    "other": "同类再练来源无效"
+  },
+  "manager.practice.error.insufficient_questions": {
+    "other": "符合筛选条件的题目不足，还缺 {{.Count}} 道"
+  },
+  "manager.report.no_attempts": {
+    "other": "本期暂无已判定的普通首次作答。"
+  },
+  "manager.report.first_attempts": {
+    "other": "本期首次作答 {{.Total}} 题，正确 {{.Correct}} 题。"
+  },
+  "manager.report.review_first": {
+    "other": "建议优先复习{{.Point}}。"
+  },
+  "manager.report.week_dates": {
+    "other": "{{.Start}} 至 {{.End}}（UTC）"
+  },
+  "manager.report.week_empty": {
+    "other": "本班近七天暂无作业或测验，未生成 AI 建议。"
+  },
+  "manager.report.week_tasks": {
+    "other": "作业 {{.Homework}} 份，测验 {{.Exams}} 场。应交 {{.Assigned}} 人次，已交 {{.Submitted}} 人次，已评 {{.Graded}} 人次。"
+  },
+  "manager.report.week_minutes": {
+    "other": "按已填用时估算，日均作业约 {{.Minutes}} 分钟。"
+  },
+  "manager.report.week_unavailable": {
+    "other": "暂未生成 AI 建议，请参考以上统计。"
+  },
+  "manager.report.week_advice": {
+    "other": "AI 建议（仅供参考）　{{.Advice}}"
+  },
+  "manager.report.week_prompt": {
+    "other": "请用简体中文撰写建议。"
+  },
+  "manager.import.roster_header": {
+    "other": "班内编号,姓名"
+  },
+  "manager.import.question_header": {
+    "other": "题型,难度,题干,选项,答案,知识点ID,解析,评分标准"
+  },
+  "manager.import.question": {
+    "other": "题目"
+  },
+  "manager.import.header": {
+    "other": "表头"
+  },
+  "manager.import.row": {
+    "other": "整行"
+  },
+  "manager.import.roster_columns": {
+    "other": "首行应为班内编号、姓名"
+  },
+  "manager.import.two_columns": {
+    "other": "必须包含两列"
+  },
+  "manager.import.required": {
+    "other": "必填，最多64个字符"
+  },
+  "manager.import.duplicate_no": {
+    "other": "班内或文件中编号重复"
+  },
+  "manager.import.duplicate_name": {
+    "other": "存在同名学生，请核对编号"
+  },
+  "manager.report.csv_name": {
+    "other": "学情-{{.ID}}.csv"
+  },
+  "manager.report.csv_header": {
+    "other": "班内编号,姓名,样本,正确,未交,订正,应订正题数,订正通过题数,同类新题数,同类新题正确数"
+  }
+}

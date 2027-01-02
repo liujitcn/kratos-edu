@@ -1,0 +1,34 @@
+syntax = "proto3";
+
+package manager.app.v1;
+
+import "buf/validate/validate.proto";
+import "gnostic/openapi/v3/annotations.proto";
+import "google/api/annotations.proto";
+import "manager/common/v1/classroom_enum.proto";
+
+// 班级邀请服务
+service ClassroomInviteService {
+  // 预览班级邀请
+  rpc PreviewClassroomInvite(PreviewClassroomInviteRequest) returns (PreviewClassroomInviteResponse) {
+    option (google.api.http) = {
+      post: "/api/v1/app/classroom/invite/preview"
+      body: "*"
+    };
+  }
+}
+
+// 预览班级邀请请求
+message PreviewClassroomInviteRequest {
+  string token = 1 [(gnostic.openapi.v3.property) = {description: "邀请凭据"}, (buf.validate.field).string = {min_len: 1, max_len: 1024, pattern: ".*\\S.*"}]; // 邀请凭据
+}
+
+// 预览班级邀请结果
+message PreviewClassroomInviteResponse {
+  string classroom_name = 1 [(gnostic.openapi.v3.property) = {description: "班级名称"}]; // 班级名称
+  string issuer_name = 2 [(gnostic.openapi.v3.property) = {description: "邀请人昵称"}]; // 邀请人昵称
+  .manager.common.v1.ClassroomInvitePurpose purpose = 3 [(gnostic.openapi.v3.property) = {description: "邀请用途：枚举【ClassroomInvitePurpose】"}]; // 邀请用途：枚举【ClassroomInvitePurpose】
+  repeated int64 subject_ids = 4 [(gnostic.openapi.v3.property) = {description: "任教学科ID列表"}]; // 任教学科ID列表
+  repeated string subject_names = 5 [(gnostic.openapi.v3.property) = {description: "学科名称列表"}]; // 学科名称列表
+  string expires_at = 6 [(gnostic.openapi.v3.property) = {description: "到期时间"}]; // 到期时间
+}

@@ -1,0 +1,58 @@
+syntax = "proto3";
+
+package manager.admin.v1;
+
+import "buf/validate/validate.proto";
+import "gnostic/openapi/v3/annotations.proto";
+import "google/api/annotations.proto";
+
+// 家长关联服务
+service ClassroomGuardianService {
+  // 查询班内学生的家长授权
+  rpc ListClassroomGuardians(ListClassroomGuardiansRequest) returns (ListClassroomGuardiansResponse) {
+    option (google.api.http) = {
+      get: "/api/v1/admin/classroom/roster/{id}/guardians"
+    };
+  }
+
+  // 撤销指定家长的家校授权
+  rpc RevokeClassroomGuardian(RevokeClassroomGuardianRequest) returns (RevokeClassroomGuardianResponse) {
+    option (google.api.http) = {
+      post: "/api/v1/admin/classroom/guardians/{id}/revoke"
+      body: "*"
+    };
+  }
+}
+
+// 班内学生的家长授权
+message ClassroomGuardian {
+  int64 id = 1 [(gnostic.openapi.v3.property) = {description: "授权ID"}]; // 授权ID
+  int64 guardian_id = 2 [(gnostic.openapi.v3.property) = {description: "家长ID"}]; // 家长ID
+  int64 application_id = 3 [(gnostic.openapi.v3.property) = {description: "申请ID"}]; // 申请ID
+  string granted_at = 4 [(gnostic.openapi.v3.property) = {description: "授权时间"}]; // 授权时间
+  string revoked_at = 5 [(gnostic.openapi.v3.property) = {description: "撤销时间"}]; // 撤销时间
+  string revoke_reason = 6 [(gnostic.openapi.v3.property) = {description: "撤销原因"}]; // 撤销原因
+  bool active = 7 [(gnostic.openapi.v3.property) = {description: "是否有效"}]; // 是否有效
+  string nickname = 8 [(gnostic.openapi.v3.property) = {description: "家长昵称"}]; // 家长昵称
+}
+
+// 查询班内学生的家长授权请求
+message ListClassroomGuardiansRequest {
+  int64 id = 1 [(gnostic.openapi.v3.property) = {description: "班内学生ID"}, (buf.validate.field).int64.gt = 0]; // 班内学生ID
+}
+
+// 查询班内学生的家长授权结果
+message ListClassroomGuardiansResponse {
+  repeated ClassroomGuardian items = 1 [(gnostic.openapi.v3.property) = {description: "家长授权列表"}]; // 家长授权列表
+}
+
+// 撤销指定家长的家校授权请求
+message RevokeClassroomGuardianRequest {
+  int64 id = 1 [(gnostic.openapi.v3.property) = {description: "授权ID"}, (buf.validate.field).int64.gt = 0]; // 授权ID
+  string reason = 2 [(gnostic.openapi.v3.property) = {description: "处理原因"}, (buf.validate.field).string = {max_len: 255}]; // 处理原因
+}
+
+// 撤销指定家长的家校授权结果
+message RevokeClassroomGuardianResponse {
+  int32 revoked_count = 1 [(gnostic.openapi.v3.property) = {description: "撤销授权数量"}]; // 撤销授权数量
+}

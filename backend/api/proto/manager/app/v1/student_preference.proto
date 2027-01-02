@@ -1,0 +1,42 @@
+syntax = "proto3";
+
+package manager.app.v1;
+
+import "buf/validate/validate.proto";
+import "gnostic/openapi/v3/annotations.proto";
+import "google/api/annotations.proto";
+
+// 学习偏好服务
+service StudentPreferenceService {
+  // 保存孩子学科学习偏好
+  rpc SetStudyPreference(SetStudyPreferenceRequest) returns (SetStudyPreferenceResponse) {
+    option (google.api.http) = {
+      put: "/api/v1/app/student/{id}/preference"
+      body: "*"
+    };
+  }
+}
+
+// 分学科学习偏好
+message StudyPreference {
+  int64 subject_id = 1 [(gnostic.openapi.v3.property) = {description: "学科ID"}]; // 学科ID
+  int64 textbook_id = 2 [(gnostic.openapi.v3.property) = {description: "教材ID"}]; // 教材ID
+  int32 daily_goal = 3 [(gnostic.openapi.v3.property) = {description: "每日目标"}]; // 每日目标
+  string reminder_time = 4 [(gnostic.openapi.v3.property) = {description: "当地提醒时间"}]; // 当地提醒时间
+  int32 revision = 5 [(gnostic.openapi.v3.property) = {description: "当前版本"}]; // 当前版本
+}
+
+// 保存孩子学科学习偏好请求
+message SetStudyPreferenceRequest {
+  int64 id = 1 [(gnostic.openapi.v3.property) = {description: "孩子ID"}, (buf.validate.field).int64.gt = 0]; // 孩子ID
+  int64 subject_id = 2 [(gnostic.openapi.v3.property) = {description: "学科ID"}, (buf.validate.field).int64.gt = 0]; // 学科ID
+  optional int64 textbook_id = 3 [(gnostic.openapi.v3.property) = {description: "教材ID"}, (buf.validate.field).int64.gt = 0]; // 教材ID
+  optional int32 daily_goal = 4 [(gnostic.openapi.v3.property) = {description: "每日目标"}, (buf.validate.field).int32.gt = 0]; // 每日目标
+  optional string reminder_time = 5 [(gnostic.openapi.v3.property) = {description: "当地提醒时间"}, (buf.validate.field).string.pattern = "^([01][0-9]|2[0-3]):[0-5][0-9]$"]; // 当地提醒时间
+  optional int32 revision = 6 [(gnostic.openapi.v3.property) = {description: "修改前版本"}, (buf.validate.field).int32.gt = 0]; // 修改前版本
+}
+
+// 保存孩子学科学习偏好结果
+message SetStudyPreferenceResponse {
+  StudyPreference preference = 1 [(gnostic.openapi.v3.property) = {description: "学习偏好"}]; // 学习偏好
+}

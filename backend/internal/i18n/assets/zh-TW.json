@@ -1,1 +1,1016 @@
-{}
+{
+  "legacy.error.038cb44e0b64548d": {
+    "other": "解散家庭失敗"
+  },
+  "legacy.error.04cc37e0ffcc4de0": {
+    "other": "請透過已授權的教育業務檢視附件"
+  },
+  "legacy.error.097cbed7ec0c15e4": {
+    "other": "分頁查詢我的班級失敗"
+  },
+  "legacy.error.09b3ac20d7d5746e": {
+    "other": "查詢教學工作臺失敗"
+  },
+  "legacy.error.0a98acce0bef3113": {
+    "other": "已有待稽核的家庭申請"
+  },
+  "legacy.error.0ac64b21dd262846": {
+    "other": "請選擇本班在讀學生"
+  },
+  "legacy.error.0b1581f3cf1323ab": {
+    "other": "題目列數不正確"
+  },
+  "legacy.error.0b48490ef2445096": {
+    "other": "主觀題需填寫評分標準"
+  },
+  "legacy.error.0e721e7cd610c58c": {
+    "other": "分頁查詢試卷失敗"
+  },
+  "legacy.error.0fdb46af01d0b47a": {
+    "other": "無權使用該題庫"
+  },
+  "legacy.error.10600ca3d9bd8097": {
+    "other": "申請已過期，請重新掃碼"
+  },
+  "legacy.error.106423d625a3247a": {
+    "other": "請先完成批改與訂正複核"
+  },
+  "legacy.error.110ef2aec9c35d85": {
+    "other": "檔案儲存未配置"
+  },
+  "legacy.error.12a15ca9fe731fbb": {
+    "other": "查詢出題規則失敗"
+  },
+  "legacy.error.1347966abc5a8c51": {
+    "other": "儲存題目草稿失敗"
+  },
+  "legacy.error.135053b3564a369d": {
+    "other": "查詢當前家庭或本人待審申請失敗"
+  },
+  "legacy.error.14b117ffbaf84fea": {
+    "other": "授權已失效或無權訪問"
+  },
+  "legacy.error.15bdff28791bcd49": {
+    "other": "查詢孩子考試日曆失敗"
+  },
+  "legacy.error.1818bcf109087ea9": {
+    "other": "教材不適用當前年級和學科"
+  },
+  "legacy.error.18a62698aa551f0f": {
+    "other": "新增班內學生失敗"
+  },
+  "legacy.error.19100e445b53b3c6": {
+    "other": "儲存改判失敗"
+  },
+  "legacy.error.19ddcc3095112250": {
+    "other": "歸檔題目失敗"
+  },
+  "legacy.error.1a7b8507c3f45a94": {
+    "other": "查詢考試場次失敗"
+  },
+  "legacy.error.1b389add551f9aed": {
+    "other": "生成數量不符，請重新生成"
+  },
+  "legacy.error.1b886b1ecfe46b0e": {
+    "other": "同一租戶的學科編碼重複"
+  },
+  "legacy.error.1c198af4f5592bf1": {
+    "other": "開始時間無效"
+  },
+  "legacy.error.1cc022afb9c65190": {
+    "other": "提醒指定接收人失敗"
+  },
+  "legacy.error.1dbdad9f765bfd6e": {
+    "other": "撤回本人班級申請失敗"
+  },
+  "legacy.error.1f776275a857162b": {
+    "other": "本輪已收取，請重新整理檢視"
+  },
+  "legacy.error.1fcee31d94bfb538": {
+    "other": "輔助生成待審題目失敗"
+  },
+  "legacy.error.1ff9c1d77ef0fa02": {
+    "other": "模板應包含兩個運算數佔位符"
+  },
+  "legacy.error.208f38b33506887f": {
+    "other": "查詢任教班級與待辦彙總失敗"
+  },
+  "legacy.error.2107be3bad6d9ef3": {
+    "other": "判斷題答案無效"
+  },
+  "legacy.error.211d49725a8d7523": {
+    "other": "教材重複"
+  },
+  "legacy.error.21de992f0222aeff": {
+    "other": "收取結果無效"
+  },
+  "legacy.error.228936f604a9ea32": {
+    "other": "首行應為班內編號、姓名"
+  },
+  "legacy.error.22f72ed121e9aa06": {
+    "other": "檢視錯題與複習歷史失敗"
+  },
+  "legacy.error.23d632877267b2a6": {
+    "other": "申請加入家庭失敗"
+  },
+  "legacy.error.24e509b1bec87413": {
+    "other": "匯出班級學情失敗"
+  },
+  "legacy.error.25be8e00aa15e2fa": {
+    "other": "試卷年級與班級不符"
+  },
+  "legacy.error.2971856073efd1b9": {
+    "other": "作業照片僅支援 PNG、JPEG 和 WebP"
+  },
+  "legacy.error.2a22aaa7055bb8c6": {
+    "other": "查詢學生在校學情失敗"
+  },
+  "legacy.error.2a65ac2a521c0e59": {
+    "other": "列名與題目匯入模板不一致"
+  },
+  "legacy.error.2b7e93e49c865ea7": {
+    "other": "分頁查詢本人班級申請失敗"
+  },
+  "legacy.error.2c0bbf33eca6213d": {
+    "other": "判定無效、題序重複或超出範圍"
+  },
+  "legacy.error.2d5b4551fa78fc54": {
+    "other": "提交本輪作業照片失敗"
+  },
+  "legacy.error.2fc9d1b60a22970e": {
+    "other": "退出當前家庭失敗"
+  },
+  "legacy.error.32ab3bb5565e1f3e": {
+    "other": "查詢作業詳情失敗"
+  },
+  "legacy.error.32df88659d333397": {
+    "other": "每題應指定一個版本或一條規則"
+  },
+  "legacy.error.33774793b48ec09e": {
+    "other": "複習日期格式錯誤"
+  },
+  "legacy.error.3530a93539b0801a": {
+    "other": "請指定個人任務資格"
+  },
+  "legacy.error.36af12b2e92b6b99": {
+    "other": "複核訂正失敗"
+  },
+  "legacy.error.3744e819c4b36402": {
+    "other": "學校裝置需指定作業或考試"
+  },
+  "legacy.error.37b7f59fa6efb736": {
+    "other": "存在作答中或尚未評閱的答卷"
+  },
+  "legacy.error.38755c7346e0dc98": {
+    "other": "請提交1至15張作業圖片"
+  },
+  "legacy.error.3ade13d10f54f410": {
+    "other": "查詢孩子檔案和學習偏好失敗"
+  },
+  "legacy.error.3b12be466367803b": {
+    "other": "每題須填寫分值並且僅選擇一個題目版本或規則"
+  },
+  "legacy.error.3c0680c16875d7d6": {
+    "other": "邀請簽名服務不可用"
+  },
+  "legacy.error.3c164a579e4c3a18": {
+    "other": "儲存單題回答失敗"
+  },
+  "legacy.error.3d3197924ccf9bf2": {
+    "other": "家長邀請不應包含任教學科"
+  },
+  "legacy.error.3dae4c637c34b44e": {
+    "other": "沒有共享題庫維護許可權"
+  },
+  "legacy.error.3e53ec208d084f71": {
+    "other": "停止收取或歸檔失敗"
+  },
+  "legacy.error.3f817db5a9047033": {
+    "other": "難度應為一到五的整數"
+  },
+  "legacy.error.3fb4ca6238521a8f": {
+    "other": "孩子已關聯該班級"
+  },
+  "legacy.error.4069787b8bbdb0fe": {
+    "other": "查詢批改佇列失敗"
+  },
+  "legacy.error.412fb76e42a804ae": {
+    "other": "本題暫無解析，請稍後重試"
+  },
+  "legacy.error.4203263836d879c3": {
+    "other": "列印練習單或單獨核對頁失敗"
+  },
+  "legacy.error.42773eedc66fa203": {
+    "other": "轉出班內學生失敗"
+  },
+  "legacy.error.4359590b6f0f1761": {
+    "other": "收取名單不得附帶答案"
+  },
+  "legacy.error.45079cbebae9069d": {
+    "other": "校驗或匯入題目失敗"
+  },
+  "legacy.error.451e28e1f966a3e2": {
+    "other": "歸檔孩子並終止授權失敗"
+  },
+  "legacy.error.452ac25f0b779eb6": {
+    "other": "訂正交回後請單獨複核"
+  },
+  "legacy.error.452f476624ad97a2": {
+    "other": "獲取輔助批改建議失敗"
+  },
+  "legacy.error.46acf92d579b714f": {
+    "other": "篩選題目失敗"
+  },
+  "legacy.error.48121a47977de44c": {
+    "other": "結束學生模式並要求成人複驗失敗"
+  },
+  "legacy.error.482b84eff89f659e": {
+    "other": "停用家庭邀請失敗"
+  },
+  "legacy.error.49e2535e03f42221": {
+    "other": "僅接受本次作業的私有檔案"
+  },
+  "legacy.error.49f15a3c3a7e92af": {
+    "other": "稽核題目版本失敗"
+  },
+  "legacy.error.4b58923b760785f4": {
+    "other": "檔案或班內名單已變化，請重新檢查"
+  },
+  "legacy.error.4b9ab26b09ff0b3d": {
+    "other": "記錄已更新，請重新整理後重試"
+  },
+  "legacy.error.4dc49bb7bc7e2998": {
+    "other": "考試或補考尚未結束"
+  },
+  "legacy.error.4e5b890e2646ec2d": {
+    "other": "答卷來源無效"
+  },
+  "legacy.error.4e7eb13b4b0807d0": {
+    "other": "必須從已登入裝置進入學生模式"
+  },
+  "legacy.error.4eeaacd1a6f2ba8f": {
+    "other": "請選擇本家庭有效的孩子"
+  },
+  "legacy.error.4f808f14ac98fe3e": {
+    "other": "請選擇加減乘除運算"
+  },
+  "legacy.error.520c41db643a5fc8": {
+    "other": "審批家庭申請失敗"
+  },
+  "legacy.error.523b45b732007d2a": {
+    "other": "同一學段的年級編碼重複"
+  },
+  "legacy.error.53f2b2325884a792": {
+    "other": "排序和父節點不能為負數"
+  },
+  "legacy.error.53fedcb7fe93e922": {
+    "other": "查詢家長週報失敗"
+  },
+  "legacy.error.55b373a20cca2348": {
+    "other": "申請加入班級失敗"
+  },
+  "legacy.error.5603655ac9c506f4": {
+    "other": "當前裝置處於學生模式，請先結束學習並重新登入"
+  },
+  "legacy.error.56cbed4b1e8ea1a6": {
+    "other": "新建孩子檔案失敗"
+  },
+  "legacy.error.56ecc48cf49eeb0a": {
+    "other": "開放範圍無效"
+  },
+  "legacy.error.56ed25b67647d40b": {
+    "other": "查詢孩子學情失敗"
+  },
+  "legacy.error.56f5479c943f3e67": {
+    "other": "起止日期不正確"
+  },
+  "legacy.error.576282a19090e424": {
+    "other": "開始或恢復作答失敗"
+  },
+  "legacy.error.57a8e8961439934b": {
+    "other": "查詢可用學習目錄失敗"
+  },
+  "legacy.error.5b5b51036dac3acd": {
+    "other": "分頁查詢班級申請失敗"
+  },
+  "legacy.error.5c03a43967f4f0b2": {
+    "other": "知識點或引用的目錄不存在或已停用"
+  },
+  "legacy.error.5c53f0c0b1da07a2": {
+    "other": "單題分數與判定不一致"
+  },
+  "legacy.error.5ce4b08ed399a3c0": {
+    "other": "查詢到期複習失敗"
+  },
+  "legacy.error.5d4cbd94e20dad3f": {
+    "other": "設定作業開放範圍失敗"
+  },
+  "legacy.error.5dcb703b8246e25d": {
+    "other": "未指定訂正題目"
+  },
+  "legacy.error.5df3167de47929c7": {
+    "other": "未進入學生模式"
+  },
+  "legacy.error.5f47723465b0ead6": {
+    "other": "總分與題目分值不一致"
+  },
+  "legacy.error.608f3c95dab10c83": {
+    "other": "僅支援 CSV 和 XLSX 檔案"
+  },
+  "legacy.error.62064093b3d06393": {
+    "other": "設定老師任教學科失敗"
+  },
+  "legacy.error.62809db7391ee5d1": {
+    "other": "查詢可見錯題失敗"
+  },
+  "legacy.error.62c3aa0986dca6d9": {
+    "other": "無權修改該年級"
+  },
+  "legacy.error.63b1cbc809b42b31": {
+    "other": "部分正確須填寫得分"
+  },
+  "legacy.error.63ce83d4e85eaa84": {
+    "other": "章節或引用的目錄不存在或已停用"
+  },
+  "legacy.error.648750780b204aac": {
+    "other": "無效的教育資源"
+  },
+  "legacy.error.677cf5b08b9a36f0": {
+    "other": "設定考試開放範圍失敗"
+  },
+  "legacy.error.67910fdc950f1b07": {
+    "other": "截止日期不正確"
+  },
+  "legacy.error.67df4e4e46d3b5fc": {
+    "other": "收取失敗，請重新整理後重試"
+  },
+  "legacy.error.691d1b74d824a515": {
+    "other": "學科無效、重複或已停用"
+  },
+  "legacy.error.693394c601f265bd": {
+    "other": "複習記錄必須對應一道原題"
+  },
+  "legacy.error.6968b0f3c1fe1048": {
+    "other": "查詢考生及成績失敗"
+  },
+  "legacy.error.69aaf37867d73a40": {
+    "other": "獲取作業列印內容失敗"
+  },
+  "legacy.error.6ac6f9748db762db": {
+    "other": "安排家庭練習失敗"
+  },
+  "legacy.error.6bbec52076e2411a": {
+    "other": "線上考試不可紙質登記"
+  },
+  "legacy.error.6bd0656a1ed393a8": {
+    "other": "章節重複"
+  },
+  "legacy.error.6c51506a85db1f1f": {
+    "other": "答案重複或選項不存在"
+  },
+  "legacy.error.6d54ff7c68aa32bb": {
+    "other": "標註錯因失敗"
+  },
+  "legacy.error.6de1b37bbd105dda": {
+    "other": "查詢題庫失敗"
+  },
+  "legacy.error.6e3fd1fb75af29be": {
+    "other": "已加入該班級"
+  },
+  "legacy.error.704debf339a94aaf": {
+    "other": "講解已開放的題目失敗"
+  },
+  "legacy.error.72ee00a15551bb69": {
+    "other": "退回時需填寫原因"
+  },
+  "legacy.error.731103dfe3abbffd": {
+    "other": "儲存知識點失敗"
+  },
+  "legacy.error.735d041e8253d76f": {
+    "other": "預覽家庭邀請失敗"
+  },
+  "legacy.error.7443079e471065cd": {
+    "other": "請逐題完成主觀題評價"
+  },
+  "legacy.error.7484308515e5592c": {
+    "other": "查詢班內學生的家長授權失敗"
+  },
+  "legacy.error.75c7b9aeb68efc20": {
+    "other": "更新孩子檔案失敗"
+  },
+  "legacy.error.7688ef57c2d4b09e": {
+    "other": "選項需要唯一標識和內容"
+  },
+  "legacy.error.7969a16faa314f71": {
+    "other": "選項無效或重複"
+  },
+  "legacy.error.7986123a96427812": {
+    "other": "開放講評或分享前請先公佈成績"
+  },
+  "legacy.error.798784305d5a4905": {
+    "other": "必填，最多64個字元"
+  },
+  "legacy.error.7a47284880d2f8ec": {
+    "other": "學生模式已結束，請重新登入"
+  },
+  "legacy.error.7dffbf44fb028196": {
+    "other": "檢視作業詳情失敗"
+  },
+  "legacy.error.7e97e7a7a8fb0641": {
+    "other": "申請身份與邀請不一致"
+  },
+  "legacy.error.7ff2c52ac2d43bab": {
+    "other": "班內或檔案中編號重複"
+  },
+  "legacy.error.80d27376c4216306": {
+    "other": "分頁查詢作業失敗"
+  },
+  "legacy.error.81bbfa9b21e44351": {
+    "other": "查詢任教班級學習概況失敗"
+  },
+  "legacy.error.822dc0f76bde6fe2": {
+    "other": "本校尚未設定啟用的校區"
+  },
+  "legacy.error.8231582eea5b8c07": {
+    "other": "父節點不可用或會造成迴圈引用"
+  },
+  "legacy.error.82ae48b11fe83bb4": {
+    "other": "題序無效"
+  },
+  "legacy.error.83c5f54b0f5fbf76": {
+    "other": "確認終判失敗"
+  },
+  "legacy.error.8470ae597da01327": {
+    "other": "請只選擇作業或考試"
+  },
+  "legacy.error.889099ebd91745a9": {
+    "other": "檢視授權題目版本失敗"
+  },
+  "legacy.error.89d72ce0a09cbe11": {
+    "other": "指定訂正題序無效"
+  },
+  "legacy.error.8a01ee80b96e2ed4": {
+    "other": "僅可提醒待交、重交或訂正的學生"
+  },
+  "legacy.error.8ced8dfb71202911": {
+    "other": "僅錄入部分題目時須另填總分"
+  },
+  "legacy.error.8e7fda70ce2a3a30": {
+    "other": "教學模型本次未返回有效結果，請稍後重試"
+  },
+  "legacy.error.8ea8428854e9e022": {
+    "other": "教育附件必須使用私有方式上傳"
+  },
+  "legacy.error.90319061bad9a830": {
+    "other": "提交已儲存的答卷失敗"
+  },
+  "legacy.error.90a01acf3f8f6424": {
+    "other": "查詢作業接收名單失敗"
+  },
+  "legacy.error.92a63ad241f14085": {
+    "other": "建立班級失敗"
+  },
+  "legacy.error.92a75ca653d5689d": {
+    "other": "獲取試卷列印內容失敗"
+  },
+  "legacy.error.9329b89df32965e5": {
+    "other": "檔案內容已變化，請重新上傳"
+  },
+  "legacy.error.93c7fa5c13e89c62": {
+    "other": "無權修改該學科"
+  },
+  "legacy.error.9420033c247fde78": {
+    "other": "檢視個人考試反饋失敗"
+  },
+  "legacy.error.943ba8ec66c1698c": {
+    "other": "儲存年級失敗"
+  },
+  "legacy.error.945320efc462d4c6": {
+    "other": "進入學生模式失敗"
+  },
+  "legacy.error.951296abc4f75859": {
+    "other": "尚未配置教學模型，請繼續手動處理"
+  },
+  "legacy.error.956b1ee23394625e": {
+    "other": "儲存考試草稿失敗"
+  },
+  "legacy.error.95a91935cea0a508": {
+    "other": "請先撤銷或移交班主任職責"
+  },
+  "legacy.error.968b24bee5e5b0d2": {
+    "other": "開始日期不正確"
+  },
+  "legacy.error.96b0ee6e42512750": {
+    "other": "請選擇孩子或指定班內學生及單一任務"
+  },
+  "legacy.error.96ce8ccee7c706ae": {
+    "other": "移除受邀家長失敗"
+  },
+  "legacy.error.9849a314c0959766": {
+    "other": "查詢本人對孩子的家校關聯失敗"
+  },
+  "legacy.error.9a88bb495a683f47": {
+    "other": "查詢完整答卷及評分歷史失敗"
+  },
+  "legacy.error.9e5f7066ad82a236": {
+    "other": "請填寫改判依據並提供原判版本"
+  },
+  "legacy.error.9ef791c95565d426": {
+    "other": "學科不存在"
+  },
+  "legacy.error.a0b40c763b99d03d": {
+    "other": "檔案已變化，請重新預檢"
+  },
+  "legacy.error.a0f49b675c89e806": {
+    "other": "儲存孩子學科學習偏好失敗"
+  },
+  "legacy.error.a17483d4e9424db0": {
+    "other": "判斷題答案應為 true 或 false"
+  },
+  "legacy.error.a2a2c6314235a28c": {
+    "other": "缺少請求編號"
+  },
+  "legacy.error.a4d6b7d489b54246": {
+    "other": "儲存試卷草稿失敗"
+  },
+  "legacy.error.a56b98dee0e4b65f": {
+    "other": "讀取練習單失敗"
+  },
+  "legacy.error.a6bedfa4df273185": {
+    "other": "知識點重複"
+  },
+  "legacy.error.a6e670ac08993bad": {
+    "other": "操作未產生有效結果"
+  },
+  "legacy.error.a9a1e18f4b3e4e00": {
+    "other": "更新家庭資料失敗"
+  },
+  "legacy.error.abe0b76ccc6a18e9": {
+    "other": "撤銷指定家長的家校授權失敗"
+  },
+  "legacy.error.acdf06fd2b0b6765": {
+    "other": "日期格式無效"
+  },
+  "legacy.error.af29a7f0fba5f4b1": {
+    "other": "預檢名單檔案失敗"
+  },
+  "legacy.error.af40cb0c950212db": {
+    "other": "未交不得登記評分"
+  },
+  "legacy.error.af46943a502e2ac5": {
+    "other": "退回重交或指定訂正失敗"
+  },
+  "legacy.error.b080daa0e775c95d": {
+    "other": "分頁查詢班級花名冊失敗"
+  },
+  "legacy.error.b0ede5b0765bd2b0": {
+    "other": "查詢試卷詳情失敗"
+  },
+  "legacy.error.b3064663dc06bde2": {
+    "other": "退出協作班級失敗"
+  },
+  "legacy.error.b3fdae2444e427f4": {
+    "other": "須對已評作業指定訂正題目"
+  },
+  "legacy.error.b44713c50f584390": {
+    "other": "移除協作老師失敗"
+  },
+  "legacy.error.b5183983ef3a0838": {
+    "other": "請重新登入"
+  },
+  "legacy.error.b5335ad2fc527d77": {
+    "other": "查詢家庭詳情失敗"
+  },
+  "legacy.error.b692c93fc1358bf0": {
+    "other": "查詢答卷反饋失敗"
+  },
+  "legacy.error.b810e4f622ed34e9": {
+    "other": "未知的題單來源"
+  },
+  "legacy.error.b90279edfcbd2f66": {
+    "other": "存在同名學生，請核對編號"
+  },
+  "legacy.error.b9116dd673ea49ba": {
+    "other": "同一請求編號不能用於不同內容"
+  },
+  "legacy.error.b971e19ddbd042a1": {
+    "other": "釋出作業失敗"
+  },
+  "legacy.error.ba6f16c643b79c41": {
+    "other": "請人工核對並選擇班內學生"
+  },
+  "legacy.error.bb602e3a279af1f4": {
+    "other": "年級不存在或已停用"
+  },
+  "legacy.error.bb764d732310c541": {
+    "other": "檔案大小無效"
+  },
+  "legacy.error.bba1a5cf4ea47163": {
+    "other": "請選擇任教學科"
+  },
+  "legacy.error.be7bfc0fb4955ed6": {
+    "other": "請使用已上傳的私有檔案"
+  },
+  "legacy.error.bee5cc7361dd70a9": {
+    "other": "無權歸檔該題目"
+  },
+  "legacy.error.bfe0b4bbf0cd6ba2": {
+    "other": "簽發家庭邀請二維碼失敗"
+  },
+  "legacy.error.c0053e7f2a817b3c": {
+    "other": "請選擇有效時區"
+  },
+  "legacy.error.c083df152d68f82d": {
+    "other": "學習授權已失效，請重新登入"
+  },
+  "legacy.error.c0df20848fd98690": {
+    "other": "該複習計劃已結束"
+  },
+  "legacy.error.c0fdc073d4a41e13": {
+    "other": "查詢孩子的作業失敗"
+  },
+  "legacy.error.c2c9579fffd9948c": {
+    "other": "查詢今日任務失敗"
+  },
+  "legacy.error.c379f587f438cf9f": {
+    "other": "已加入家庭"
+  },
+  "legacy.error.c3e72ee624a372a2": {
+    "other": "截止時間應為時分"
+  },
+  "legacy.error.c4488815006c380f": {
+    "other": "必須包含兩列"
+  },
+  "legacy.error.c4a5b733a7263623": {
+    "other": "當前題型只能提交一個回答"
+  },
+  "legacy.error.c964a0423cd62f87": {
+    "other": "此申請不允許指定花名冊記錄"
+  },
+  "legacy.error.ca7777b58c5f3f29": {
+    "other": "儲存學科失敗"
+  },
+  "legacy.error.cc9ae89fdab76adb": {
+    "other": "簽發班級邀請二維碼失敗"
+  },
+  "legacy.error.ccf51ca5af4e715c": {
+    "other": "補考須在正常考試結束後且講評關閉時安排"
+  },
+  "legacy.error.cddd1bb96e636d95": {
+    "other": "調整未來練習失敗"
+  },
+  "legacy.error.cf55b06bd404c3f1": {
+    "other": "分頁查詢考試場次失敗"
+  },
+  "legacy.error.cfff579ab5d851b4": {
+    "other": "班內編號已使用"
+  },
+  "legacy.error.d18174953f73d5d4": {
+    "other": "任務不存在"
+  },
+  "legacy.error.d1b94fb9f5d8307b": {
+    "other": "逐項審批班級申請失敗"
+  },
+  "legacy.error.d1fb6a0a63ed66f9": {
+    "other": "週報開始日應為週一"
+  },
+  "legacy.error.d205dd99af552be3": {
+    "other": "原題尚未開放講評"
+  },
+  "legacy.error.d2957fdc0e92f422": {
+    "other": "無權操作該題庫"
+  },
+  "legacy.error.d2d38322de36b3ba": {
+    "other": "日期不正確"
+  },
+  "legacy.error.d409817c3a23bc1c": {
+    "other": "當前未開放講評"
+  },
+  "legacy.error.d4b762d5f1daf9a4": {
+    "other": "教材或引用的目錄不存在或已停用"
+  },
+  "legacy.error.d5c1785e4f00ade0": {
+    "other": "查詢練習與完成情況失敗"
+  },
+  "legacy.error.d5c5f61d1dd7022b": {
+    "other": "補考開始時間無效"
+  },
+  "legacy.error.d60fdd192d5035c7": {
+    "other": "請選擇班級所屬校區"
+  },
+  "legacy.error.d6258b5af6e10fcd": {
+    "other": "選項或答案數量和題型不符"
+  },
+  "legacy.error.d62e4afa63a55b11": {
+    "other": "獲取當前裝置學習範圍失敗"
+  },
+  "legacy.error.d64bd2067574e3e4": {
+    "other": "查詢共享題量與出題規則失敗"
+  },
+  "legacy.error.d68361fb0e672644": {
+    "other": "儲存作業草稿失敗"
+  },
+  "legacy.error.db3bdaf8b644d019": {
+    "other": "當前不在允許的作答時段"
+  },
+  "legacy.error.db4b32b8ce1022b3": {
+    "other": "儲存教材章節失敗"
+  },
+  "legacy.error.dcdd29f93e03361c": {
+    "other": "請使用名單匯入入口上傳的檔案"
+  },
+  "legacy.error.de085713e23c939f": {
+    "other": "批次登記紙質收取失敗"
+  },
+  "legacy.error.de0f45c85cd5bd3b": {
+    "other": "解除本人家校關聯失敗"
+  },
+  "legacy.error.de9bd549e7cb0d92": {
+    "other": "確認匯入名單失敗"
+  },
+  "legacy.error.df54a50edcc3199d": {
+    "other": "儲存教材失敗"
+  },
+  "legacy.error.df6cd014f410a981": {
+    "other": "授予補考資格失敗"
+  },
+  "legacy.error.df9943b981847c18": {
+    "other": "年級不存在"
+  },
+  "legacy.error.e188458b90e90311": {
+    "other": "補考時段或次數無效"
+  },
+  "legacy.error.e226be129b69d3e6": {
+    "other": "登入會話不可用"
+  },
+  "legacy.error.e2df513beaed1b0d": {
+    "other": "已有待審申請"
+  },
+  "legacy.error.e35e7ffcb7dc8900": {
+    "other": "釋出考試並凍結試卷失敗"
+  },
+  "legacy.error.e37e776e3e9a59cb": {
+    "other": "規則範圍應在零到一萬之間，且上限大於下限"
+  },
+  "legacy.error.e474e6fe584642f6": {
+    "other": "只有已收待批作業可以退回重交"
+  },
+  "legacy.error.e58915daa83dba2a": {
+    "other": "檔案格式錯誤或資料行數不在 1 至 10000 範圍內"
+  },
+  "legacy.error.e5c7dfb845a2b4f1": {
+    "other": "校區無效或已停用"
+  },
+  "legacy.error.e61a345d7d0f6100": {
+    "other": "查詢班級詳情失敗"
+  },
+  "legacy.error.e630926a56e2b950": {
+    "other": "結束日期不能早於開始日期"
+  },
+  "legacy.error.e650e84eaefdb8f0": {
+    "other": "場次時段、時長或次數無效"
+  },
+  "legacy.error.e90c5928536382fb": {
+    "other": "邀請已失效，請重新掃碼"
+  },
+  "legacy.error.e976e2ed42a719cf": {
+    "other": "不能重複提交同一圖片"
+  },
+  "legacy.error.ea1260a16fa984e4": {
+    "other": "儲存並試算出題規則失敗"
+  },
+  "legacy.error.eb10df8293300600": {
+    "other": "版本已變化，請重新整理後重試"
+  },
+  "legacy.error.eb5ee96ef5cb0ed7": {
+    "other": "撤回家庭申請失敗"
+  },
+  "legacy.error.ebbe07b9f5910f08": {
+    "other": "學習日期錯誤"
+  },
+  "legacy.error.ed3a828eabaa3018": {
+    "other": "無權訪問此任務"
+  },
+  "legacy.error.ee2c2eb32c92366c": {
+    "other": "建立家庭失敗"
+  },
+  "legacy.error.f0111b00fae8c6fe": {
+    "other": "任務視窗已結束"
+  },
+  "legacy.error.f02ab3257fb658f3": {
+    "other": "調整受邀家長授權失敗"
+  },
+  "legacy.error.f0bf6e960528b321": {
+    "other": "更新班級與班主任失敗"
+  },
+  "legacy.error.f0e35570c3044534": {
+    "other": "尚有學生線上作答，請待交卷後停止收取"
+  },
+  "legacy.error.f16fd3d7820c29b8": {
+    "other": "孩子或該編號已有其他對應關係，請人工核對"
+  },
+  "legacy.error.f17ed7e89e3a1766": {
+    "other": "題量應在1到200之間"
+  },
+  "legacy.error.f329a58b5e09444e": {
+    "other": "請選擇同學科有效且不重複的知識點"
+  },
+  "legacy.error.f440c40334fb5ac6": {
+    "other": "作業圖片路徑不合法"
+  },
+  "legacy.error.f52570b3d7474774": {
+    "other": "更新班內學生失敗"
+  },
+  "legacy.error.f54e8d1c5fbba01d": {
+    "other": "查詢教學目錄失敗"
+  },
+  "legacy.error.f6518b9a5529a06d": {
+    "other": "預覽班級邀請失敗"
+  },
+  "legacy.error.f692f171a8c3bd31": {
+    "other": "查詢班級學情失敗"
+  },
+  "legacy.error.f75dfbbccefba9a5": {
+    "other": "知識點編號無效"
+  },
+  "legacy.error.f7a26a29e9b0c372": {
+    "other": "解散班級失敗"
+  },
+  "legacy.error.f7c6d45d01e3a8d5": {
+    "other": "學校裝置需選擇作業或考試"
+  },
+  "legacy.error.f9e1ae07e83798be": {
+    "other": "截止時間無效"
+  },
+  "legacy.error.fa53d4ad4c967464": {
+    "other": "查詢獲授權孩子失敗"
+  },
+  "legacy.error.fac5190762c8a3f2": {
+    "other": "停用班級邀請失敗"
+  },
+  "legacy.error.fc279acf3ab7b0ed": {
+    "other": "請填寫解除原因"
+  },
+  "legacy.error.fd5e226e5f4cee4a": {
+    "other": "請補全題幹、題型、難度、答案和知識點"
+  },
+  "legacy.error.fda04d39a59a12df": {
+    "other": "作業接收記錄不合法"
+  },
+  "legacy.error.fe153c20ffe8127c": {
+    "other": "登記練習結果失敗"
+  },
+  "legacy.error.fef85a5631b6f42c": {
+    "other": "分頁查詢家庭申請失敗"
+  },
+  "legacy.error.ff5746d34b229484": {
+    "other": "無效的教育事件"
+  },
+  "legacy.error.ff85b58b088bc41d": {
+    "other": "儲存題庫失敗"
+  },
+  "manager.catalog.openapi.created_at": {
+    "other": "建立時間"
+  },
+  "manager.catalog.openapi.created_by": {
+    "other": "建立者ID"
+  },
+  "manager.catalog.openapi.deleted_at": {
+    "other": "刪除時間"
+  },
+  "manager.catalog.openapi.enabled": {
+    "other": "是否啟用"
+  },
+  "manager.catalog.openapi.get": {
+    "other": "查詢教學目錄"
+  },
+  "manager.catalog.openapi.get_result": {
+    "other": "教學目錄查詢結果"
+  },
+  "manager.catalog.openapi.grade_form": {
+    "other": "年級表單，新增時不傳 ID"
+  },
+  "manager.catalog.openapi.grade_id": {
+    "other": "年級ID"
+  },
+  "manager.catalog.openapi.grade_info": {
+    "other": "年級資訊"
+  },
+  "manager.catalog.openapi.grade_result": {
+    "other": "年級儲存結果"
+  },
+  "manager.catalog.openapi.grades": {
+    "other": "年級清單"
+  },
+  "manager.catalog.openapi.save_grade": {
+    "other": "儲存年級"
+  },
+  "manager.catalog.openapi.save_subject": {
+    "other": "儲存學科"
+  },
+  "manager.catalog.openapi.service": {
+    "other": "教學目錄管理服務"
+  },
+  "manager.catalog.openapi.sort": {
+    "other": "顯示順序"
+  },
+  "manager.catalog.openapi.subject_form": {
+    "other": "學科表單，新增時不傳 ID"
+  },
+  "manager.catalog.openapi.subject_id": {
+    "other": "學科ID"
+  },
+  "manager.catalog.openapi.subject_info": {
+    "other": "學科資訊"
+  },
+  "manager.catalog.openapi.subject_result": {
+    "other": "學科儲存結果"
+  },
+  "manager.catalog.openapi.subjects": {
+    "other": "學科清單"
+  },
+  "manager.catalog.openapi.tenant_id": {
+    "other": "租戶ID"
+  },
+  "manager.catalog.openapi.updated_at": {
+    "other": "更新時間"
+  },
+  "manager.catalog.openapi.updated_by": {
+    "other": "更新者ID"
+  },
+  "manager.homework.error.followup_items": {
+    "other": "同類再練必須選擇與原題共享知識點的新題"
+  },
+  "manager.homework.error.followup_source": {
+    "other": "同類再練來源無效"
+  },
+  "manager.practice.error.insufficient_questions": {
+    "other": "符合篩選條件的題目不足，還缺 {{.Count}} 道"
+  },
+  "manager.report.no_attempts": {
+    "other": "本期尚無已評分的一般首次作答。"
+  },
+  "manager.report.first_attempts": {
+    "other": "本期首次作答 {{.Total}} 題，答對 {{.Correct}} 題。"
+  },
+  "manager.report.review_first": {
+    "other": "建議優先複習{{.Point}}。"
+  },
+  "manager.report.week_dates": {
+    "other": "{{.Start}} 至 {{.End}}（UTC）"
+  },
+  "manager.report.week_empty": {
+    "other": "本班近七天沒有作業或測驗，未產生 AI 建議。"
+  },
+  "manager.report.week_tasks": {
+    "other": "作業 {{.Homework}} 份，測驗 {{.Exams}} 場。應繳 {{.Assigned}} 人次，已繳 {{.Submitted}} 人次，已評 {{.Graded}} 人次。"
+  },
+  "manager.report.week_minutes": {
+    "other": "依已填寫的預估時間，平均每天作業約需 {{.Minutes}} 分鐘。"
+  },
+  "manager.report.week_unavailable": {
+    "other": "暫時無法產生 AI 建議，請參考以上統計。"
+  },
+  "manager.report.week_advice": {
+    "other": "AI 建議（僅供參考）　{{.Advice}}"
+  },
+  "manager.report.week_prompt": {
+    "other": "請用繁體中文撰寫建議。"
+  },
+  "manager.import.roster_header": {
+    "other": "班內編號,姓名"
+  },
+  "manager.import.question_header": {
+    "other": "題型,難度,題幹,選項,答案,知識點ID,解析,評分標準"
+  },
+  "manager.import.question": {
+    "other": "題目"
+  },
+  "manager.import.header": {
+    "other": "表頭"
+  },
+  "manager.import.row": {
+    "other": "整列"
+  },
+  "manager.import.roster_columns": {
+    "other": "第一列應為班內編號、姓名"
+  },
+  "manager.import.two_columns": {
+    "other": "每列必須包含兩欄。"
+  },
+  "manager.import.required": {
+    "other": "必填，最多 64 個字元。"
+  },
+  "manager.import.duplicate_no": {
+    "other": "班級或檔案中已有相同編號。"
+  },
+  "manager.import.duplicate_name": {
+    "other": "有同名學生，請核對編號。"
+  },
+  "manager.report.csv_name": {
+    "other": "學情-{{.ID}}.csv"
+  },
+  "manager.report.csv_header": {
+    "other": "班內編號,姓名,樣本,正確,未繳,訂正,應訂正題數,訂正通過題數,同類新題數,同類新題答對數"
+  }
+}

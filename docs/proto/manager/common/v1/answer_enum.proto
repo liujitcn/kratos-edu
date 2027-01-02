@@ -1,0 +1,57 @@
+syntax = "proto3";
+
+package manager.common.v1;
+
+// 答卷用途。轮次只表示先后，不能代替用途。
+enum AttemptPurpose {
+  ATTEMPT_PURPOSE_UNSPECIFIED = 0; // 未指定
+  ATTEMPT_PURPOSE_INITIAL = 1; // 首次作答
+  ATTEMPT_PURPOSE_RESUBMISSION = 2; // 退回重交
+  ATTEMPT_PURPOSE_CORRECTION = 3; // 指定题目订正
+  ATTEMPT_PURPOSE_MAKEUP = 4; // 补考
+  ATTEMPT_PURPOSE_REVIEW = 5; // 错题复习
+}
+
+// 答卷提交渠道。
+enum SubmissionChannel {
+  SUBMISSION_CHANNEL_UNSPECIFIED = 0; // 未指定
+  SUBMISSION_CHANNEL_STUDENT_ONLINE = 1; // 学生在线作答
+  SUBMISSION_CHANNEL_GUARDIAN_PHOTO = 2; // 家长拍照代交
+  SUBMISSION_CHANNEL_GUARDIAN_PAPER = 3; // 家长登记纸质练习
+  SUBMISSION_CHANNEL_TEACHER_PAPER = 4; // 老师登记纸质作业或考试
+}
+
+// 答卷状态。纸质或照片代交可以直接进入已交待评状态。
+enum AttemptStatus {
+  ATTEMPT_STATUS_UNSPECIFIED = 0; // 未指定
+  ATTEMPT_STATUS_IN_PROGRESS = 1; // 作答中
+  ATTEMPT_STATUS_SUBMITTED = 2; // 已交待评
+  ATTEMPT_STATUS_GRADED = 3; // 已评
+  ATTEMPT_STATUS_VOIDED = 4; // 已作废
+}
+
+// 单题判定。未知结果留空，待评表示明确进入批改流程。
+enum AnswerVerdict {
+  ANSWER_VERDICT_UNSPECIFIED = 0; // 未指定
+  ANSWER_VERDICT_CORRECT = 1; // 正确
+  ANSWER_VERDICT_INCORRECT = 2; // 错误
+  ANSWER_VERDICT_PARTIAL = 3; // 部分正确
+  ANSWER_VERDICT_PENDING = 4; // 待评
+}
+
+// 评分方式。AI 建议不形成评分版本。
+enum GradingMethod {
+  GRADING_METHOD_UNSPECIFIED = 0; // 未指定
+  GRADING_METHOD_AUTOMATIC = 1; // 自动判分
+  GRADING_METHOD_TEACHER = 2; // 老师终判
+  GRADING_METHOD_REGRADE = 3; // 老师改判
+  GRADING_METHOD_SELF = 4; // 学生自评
+  GRADING_METHOD_GUARDIAN = 5; // 家长评价
+}
+
+// 纸质收取命令中的登记结果。未交时不生成答卷。
+enum PaperReceipt {
+  PAPER_RECEIPT_UNSPECIFIED = 0; // 未指定
+  PAPER_RECEIPT_MISSING = 1; // 未交
+  PAPER_RECEIPT_RECEIVED = 2; // 已收，分数和逐题结果可另填
+}

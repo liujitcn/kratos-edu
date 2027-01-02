@@ -13,7 +13,7 @@ import (
 	"github.com/liujitcn/kratos-admin/backend/adapter/kit"
 	"github.com/liujitcn/kratos-admin/backend/pkg/aiautomation"
 	"github.com/liujitcn/kratos-admin/backend/pkg/projectaccess"
-	"github.com/liujitcn/kratos-core"
+	kratoscore "github.com/liujitcn/kratos-core"
 	biz2 "github.com/liujitcn/kratos-core/biz"
 	"github.com/liujitcn/kratos-core/config"
 	"github.com/liujitcn/kratos-core/data"
@@ -29,19 +29,22 @@ import (
 	"github.com/liujitcn/kratos-core/resource/openapi"
 	"github.com/liujitcn/kratos-core/server"
 	"github.com/liujitcn/kratos-core/sse"
-	"github.com/liujitcn/kratos-edu/backend"
+	kratosedu "github.com/liujitcn/kratos-edu/backend"
+	data2 "github.com/liujitcn/kratos-edu/backend/internal/data/gen/data"
+	module2 "github.com/liujitcn/kratos-edu/backend/internal/module"
 	"github.com/liujitcn/kratos-kit/bootstrap"
 	"github.com/liujitcn/kratos-kit/cache"
 	"github.com/liujitcn/kratos-kit/oss"
 	"github.com/liujitcn/kratos-kit/pprof"
 	"github.com/liujitcn/kratos-kit/queue"
 	"github.com/liujitcn/kratos-kit/translator"
-)
 
-import (
 	_ "github.com/liujitcn/kratos-kit/database/gorm/driver/mysql"
+
 	_ "github.com/liujitcn/kratos-kit/database/gorm/driver/postgres"
+
 	_ "github.com/liujitcn/kratos-kit/logger/zap"
+
 	_ "github.com/liujitcn/kratos-kit/registry/consul"
 )
 
@@ -148,7 +151,13 @@ func NewApp(ctx *bootstrap.Context) (*kratos.App, func(), error) {
 		cleanup()
 		return nil, nil, err
 	}
-	httpMiddlewares := server.NewHTTPMiddleware(ctx, authenticator, engine, userToken, authentication_Jwt, cacheCache, i18nI18n, rateLimitPolicyResolver)
+	dataData, err := data2.NewData(v2)
+	if err != nil {
+		cleanup2()
+		cleanup()
+		return nil, nil, err
+	}
+	httpMiddlewares := module2.NewHTTPMiddleware(ctx, authenticator, engine, userToken, authentication_Jwt, cacheCache, i18nI18n, rateLimitPolicyResolver, dataData)
 	structuredModels := backend.NewStructuredModels()
 	dispatcher, cleanup3 := aiautomation.NewDispatcher()
 	configv1Pprof, err := config.ParsePprof(configv1Bootstrap)
@@ -266,7 +275,7 @@ func NewApp(ctx *bootstrap.Context) (*kratos.App, func(), error) {
 		cleanup()
 		return nil, nil, err
 	}
-	tasks := kratosedu.ProvideTasks(adminTasks)
+	tasks := kratosedu.ProvideTasks(adminTasks, dataData)
 	jobRegistry, err := job.NewRegistry(tasks)
 	if err != nil {
 		cleanup9()
@@ -322,7 +331,7 @@ func NewApp(ctx *bootstrap.Context) (*kratos.App, func(), error) {
 		cleanup()
 		return nil, nil, err
 	}
-	modules, cleanup11, err := kratosedu.ProvideModules(adminModules, baseCase, v2)
+	modules, cleanup11, err := kratosedu.ProvideModules(adminModules, baseCase, v2, dataData)
 	if err != nil {
 		cleanup10()
 		cleanup9()
@@ -367,7 +376,7 @@ func NewApp(ctx *bootstrap.Context) (*kratos.App, func(), error) {
 		cleanup()
 		return nil, nil, err
 	}
-	grpcMiddlewares := server.NewGRPCMiddleware(ctx, authenticator, engine, userToken, authentication_Jwt, cacheCache, i18nI18n, rateLimitPolicyResolver)
+	grpcMiddlewares := module2.NewGRPCMiddleware(ctx, authenticator, engine, userToken, authentication_Jwt, cacheCache, i18nI18n, rateLimitPolicyResolver, dataData)
 	grpcServer, err := server.NewGRPCServer(ctx, grpcMiddlewares, modules, redactPolicyResolver)
 	if err != nil {
 		cleanup12()

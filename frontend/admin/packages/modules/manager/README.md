@@ -3,6 +3,10 @@
 
 The Manager business module for the admin app in `admin`. APIs, RPCs, pages, and business components are maintained together in this package, which can be composed into different hosts locally.
 
+The 30 education pages cover the teaching desk, class management, curriculum, question banks, homework, grading, exams and reports. See the [service map](../../../../../docs/Proto服务设计.md) for the 25 admin services and the app services used for student mode. Each service belongs to one table within its endpoint package. Run `make -C frontend ts` at the repository root to regenerate the TypeScript contracts and request adapters.
+
+The host extends the notification resolver shared by the bell and inbox in kratos-admin 0.1.50. Only `EDU_DETAIL` actions for answer attempts and classroom applications have teacher routes. Both routes reload the authorized record. Verify these two actions when upgrading the system package.
+
 ## Files and directories
 
 ```text
@@ -13,8 +17,8 @@ packages/modules/manager
 │   │   └── README.md             # Proto-generated directory notes
 │   ├── components                # Optional components shared inside this module
 │   ├── views
-│   │   └── index
-│   │       └── index.vue
+│   │   ├── index/index.vue
+│   │   └── subject/catalog/index.vue
 │   ├── index.ts
 │   └── module.ts
 ├── package.json
@@ -30,6 +34,7 @@ packages/modules/manager
 | `src/api/<proto-path>/*.ts` | Request wrappers matching the full Proto path and service filename. |
 | `src/rpc/README.md` | Describes this module's RPC generation directory and public package subpath. |
 | `src/views/index/index.vue` | Starter page included in the template. |
+| `src/views/subject/catalog/index.vue` | Subjects and grades under Teaching content. The shared catalog uses separate write permissions for subjects and grades. |
 | `package.json` | Declares dependencies, module entry, API/RPC subpaths. |
 | `README.md` | Documents this business module's files and integration workflow. |
 | `tsconfig.json` | Development-time type-check configuration. |

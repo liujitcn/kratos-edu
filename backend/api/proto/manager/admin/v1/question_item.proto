@@ -1,0 +1,215 @@
+syntax = "proto3";
+
+package manager.admin.v1;
+
+import "buf/validate/validate.proto";
+import "gnostic/openapi/v3/annotations.proto";
+import "google/api/annotations.proto";
+import "manager/common/v1/question_enum.proto";
+
+// 题目服务
+service QuestionItemService {
+  // 筛选题目
+  rpc PageQuestions(PageQuestionsRequest) returns (PageQuestionsResponse) {
+    option (google.api.http) = {
+      get: "/api/v1/admin/question"
+    };
+  }
+
+  // 查看授权题目版本
+  rpc GetQuestion(GetQuestionRequest) returns (GetQuestionResponse) {
+    option (google.api.http) = {
+      get: "/api/v1/admin/question/{id}"
+    };
+  }
+
+  // 保存题目草稿
+  rpc SaveQuestionDraft(SaveQuestionDraftRequest) returns (SaveQuestionDraftResponse) {
+    option (google.api.http) = {
+      post: "/api/v1/admin/question/draft"
+      body: "*"
+    };
+  }
+
+  // 校验或导入题目
+  rpc ImportQuestions(ImportQuestionsRequest) returns (ImportQuestionsResponse) {
+    option (google.api.http) = {
+      post: "/api/v1/admin/question/import"
+      body: "*"
+    };
+  }
+
+  // 辅助生成待审题目
+  rpc GenerateQuestionDrafts(GenerateQuestionDraftsRequest) returns (GenerateQuestionDraftsResponse) {
+    option (google.api.http) = {
+      post: "/api/v1/admin/question/generate"
+      body: "*"
+    };
+  }
+
+  // 归档题目
+  rpc ArchiveQuestion(ArchiveQuestionRequest) returns (ArchiveQuestionResponse) {
+    option (google.api.http) = {
+      post: "/api/v1/admin/question/{id}/archive"
+      body: "*"
+    };
+  }
+}
+
+// 筛选题目请求
+message PageQuestionsRequest {
+  optional int64 bank_id = 1 [(gnostic.openapi.v3.property) = {description: "题库ID"}, (buf.validate.field).int64.gt = 0]; // 题库ID
+  optional int64 grade_id = 2 [(gnostic.openapi.v3.property) = {description: "年级ID"}, (buf.validate.field).int64.gt = 0]; // 年级ID
+  optional int64 point_id = 3 [(gnostic.openapi.v3.property) = {description: "知识点ID"}, (buf.validate.field).int64.gt = 0]; // 知识点ID
+  optional .manager.common.v1.QuestionKind kind = 4 [(gnostic.openapi.v3.property) = {description: "题型：枚举【QuestionKind】"}, (buf.validate.field).enum = {defined_only: true, not_in: [0]}]; // 题型：枚举【QuestionKind】
+  optional .manager.common.v1.QuestionDifficulty difficulty = 5 [(gnostic.openapi.v3.property) = {description: "难度：枚举【QuestionDifficulty】"}, (buf.validate.field).enum = {defined_only: true, not_in: [0]}]; // 难度：枚举【QuestionDifficulty】
+  optional .manager.common.v1.QuestionStatus status = 6 [(gnostic.openapi.v3.property) = {description: "题目状态：枚举【QuestionStatus】"}, (buf.validate.field).enum = {defined_only: true, not_in: [0]}]; // 题目状态：枚举【QuestionStatus】
+  optional .manager.common.v1.QuestionVersionStatus version_status = 7 [(gnostic.openapi.v3.property) = {description: "审核状态：枚举【QuestionVersionStatus】"}, (buf.validate.field).enum = {defined_only: true, not_in: [0]}]; // 审核状态：枚举【QuestionVersionStatus】
+  string keyword = 8 [(gnostic.openapi.v3.property) = {description: "关键词"}, (buf.validate.field).string.max_len = 128]; // 关键词
+  optional .manager.common.v1.QuestionSource source = 9 [(gnostic.openapi.v3.property) = {description: "来源：枚举【QuestionSource】"}, (buf.validate.field).enum = {defined_only: true, not_in: [0]}]; // 来源：枚举【QuestionSource】
+  optional int64 subject_id = 10 [(gnostic.openapi.v3.property) = {description: "学科ID"}, (buf.validate.field).int64.gt = 0]; // 学科ID
+  optional int32 page_num = 101 [(gnostic.openapi.v3.property) = {description: "页码"}, (buf.validate.field).int32 = {gte: 1, lte: 2147483647}]; // 页码
+  optional int32 page_size = 102 [(gnostic.openapi.v3.property) = {description: "每页数量"}, (buf.validate.field).int32 = {gte: 1, lte: 100}]; // 每页数量
+}
+
+// 筛选题目结果
+message PageQuestionsResponse {
+  repeated QuestionSummary items = 1 [(gnostic.openapi.v3.property) = {description: "题目列表"}]; // 题目列表
+  int32 total = 2 [(gnostic.openapi.v3.property) = {description: "总数"}]; // 总数
+}
+
+// 查看授权题目版本请求
+message GetQuestionRequest {
+  int64 id = 1 [(gnostic.openapi.v3.property) = {description: "题目ID"}, (buf.validate.field).int64.gt = 0]; // 题目ID
+  optional int64 version_id = 2 [(gnostic.openapi.v3.property) = {description: "版本ID"}, (buf.validate.field).int64.gt = 0]; // 版本ID
+}
+
+// 查看授权题目版本结果
+message GetQuestionResponse {
+  QuestionSummary question = 1 [(gnostic.openapi.v3.property) = {description: "题目"}]; // 题目
+  VersionDetail version = 2 [(gnostic.openapi.v3.property) = {description: "版本"}]; // 版本
+  repeated VersionDetail versions = 3 [(gnostic.openapi.v3.property) = {description: "历史版本"}]; // 历史版本
+  int32 references = 4 [(gnostic.openapi.v3.property) = {description: "引用数"}]; // 引用数
+}
+
+// 保存题目草稿请求
+message SaveQuestionDraftRequest {
+  optional int64 id = 1 [(gnostic.openapi.v3.property) = {description: "题目ID"}, (buf.validate.field).int64.gt = 0]; // 题目ID
+  int64 bank_id = 2 [(gnostic.openapi.v3.property) = {description: "题库ID"}, (buf.validate.field).int64.gt = 0]; // 题库ID
+  int64 grade_id = 3 [(gnostic.openapi.v3.property) = {description: "年级ID"}, (buf.validate.field).int64.gt = 0]; // 年级ID
+  .manager.common.v1.QuestionKind kind = 4 [(gnostic.openapi.v3.property) = {description: "题型：枚举【QuestionKind】"}, (buf.validate.field).enum = {defined_only: true, not_in: [0]}]; // 题型：枚举【QuestionKind】
+  .manager.common.v1.QuestionDifficulty difficulty = 5 [(gnostic.openapi.v3.property) = {description: "难度：枚举【QuestionDifficulty】"}, (buf.validate.field).enum = {defined_only: true, not_in: [0]}]; // 难度：枚举【QuestionDifficulty】
+  string stem = 6 [(gnostic.openapi.v3.property) = {description: "题干"}, (buf.validate.field).string = {min_len: 1, max_len: 12000}]; // 题干
+  string material = 7 [(gnostic.openapi.v3.property) = {description: "共用材料"}, (buf.validate.field).string.max_len = 12000]; // 共用材料
+  repeated QuestionOption options = 8 [(gnostic.openapi.v3.property) = {description: "选项"}, (buf.validate.field).repeated = {max_items: 26}]; // 选项
+  repeated string answer_key = 9 [(gnostic.openapi.v3.property) = {description: "答案"}, (buf.validate.field).repeated = {max_items: 50}]; // 答案
+  string rubric = 10 [(gnostic.openapi.v3.property) = {description: "评分标准"}, (buf.validate.field).string.max_len = 4096]; // 评分标准
+  string explanation = 11 [(gnostic.openapi.v3.property) = {description: "解析"}, (buf.validate.field).string.max_len = 12000]; // 解析
+  repeated int64 point_ids = 12 [(gnostic.openapi.v3.property) = {description: "知识点列表"}, (buf.validate.field).repeated = {max_items: 100, items: {int64: {gt: 0}}, unique: true}]; // 知识点列表
+  int32 revision = 13 [(gnostic.openapi.v3.property) = {description: "修订号"}]; // 修订号
+  bool submit_review = 14 [(gnostic.openapi.v3.property) = {description: "提交审核"}]; // 提交审核
+  string request_id = 15 [(gnostic.openapi.v3.property) = {description: "请求编号"}, (buf.validate.field).string = {min_len: 1, max_len: 64}]; // 请求编号
+}
+
+// 保存题目草稿结果
+message SaveQuestionDraftResponse {
+  QuestionSummary question = 1 [(gnostic.openapi.v3.property) = {description: "题目"}]; // 题目
+}
+
+// 校验或导入题目请求
+message ImportQuestionsRequest {
+  string file_url = 1 [(gnostic.openapi.v3.property) = {description: "已上传文件引用"}, (buf.validate.field).string = {min_len: 1, max_len: 1024}]; // 已上传文件引用
+  int64 bank_id = 2 [(gnostic.openapi.v3.property) = {description: "题库ID"}, (buf.validate.field).int64.gt = 0]; // 题库ID
+  int64 grade_id = 3 [(gnostic.openapi.v3.property) = {description: "年级ID"}, (buf.validate.field).int64.gt = 0]; // 年级ID
+  bool check_only = 4 [(gnostic.openapi.v3.property) = {description: "仅校验"}]; // 仅校验
+  string digest = 5 [(gnostic.openapi.v3.property) = {description: "校验摘要"}, (buf.validate.field).string.max_len = 64]; // 校验摘要
+  string request_id = 6 [(gnostic.openapi.v3.property) = {description: "请求编号"}, (buf.validate.field).string = {min_len: 1, max_len: 64}]; // 请求编号
+}
+
+// 校验或导入题目结果
+message ImportQuestionsResponse {
+  string digest = 1 [(gnostic.openapi.v3.property) = {description: "校验摘要"}]; // 校验摘要
+  repeated ImportIssue errors = 2 [(gnostic.openapi.v3.property) = {description: "错误行"}]; // 错误行
+  int32 count = 3 [(gnostic.openapi.v3.property) = {description: "有效行数"}]; // 有效行数
+  repeated QuestionSummary items = 4 [(gnostic.openapi.v3.property) = {description: "已导入草稿"}]; // 已导入草稿
+}
+
+// 辅助生成待审题目请求
+message GenerateQuestionDraftsRequest {
+  int64 bank_id = 1 [(gnostic.openapi.v3.property) = {description: "题库ID"}, (buf.validate.field).int64.gt = 0]; // 题库ID
+  int64 grade_id = 2 [(gnostic.openapi.v3.property) = {description: "年级ID"}, (buf.validate.field).int64.gt = 0]; // 年级ID
+  repeated int64 point_ids = 3 [(gnostic.openapi.v3.property) = {description: "知识点"}, (buf.validate.field).repeated = {max_items: 100, items: {int64: {gt: 0}}, unique: true}]; // 知识点
+  .manager.common.v1.QuestionKind kind = 4 [(gnostic.openapi.v3.property) = {description: "题型：枚举【QuestionKind】"}, (buf.validate.field).enum = {defined_only: true, not_in: [0]}]; // 题型：枚举【QuestionKind】
+  .manager.common.v1.QuestionDifficulty difficulty = 5 [(gnostic.openapi.v3.property) = {description: "难度：枚举【QuestionDifficulty】"}, (buf.validate.field).enum = {defined_only: true, not_in: [0]}]; // 难度：枚举【QuestionDifficulty】
+  int32 count = 6 [(gnostic.openapi.v3.property) = {description: "题量"}, (buf.validate.field).int32 = {gte: 1, lte: 20}]; // 题量
+  string instruction = 7 [(gnostic.openapi.v3.property) = {description: "出题要求"}, (buf.validate.field).string.max_len = 4096]; // 出题要求
+  string request_id = 8 [(gnostic.openapi.v3.property) = {description: "请求编号"}, (buf.validate.field).string = {min_len: 1, max_len: 64}]; // 请求编号
+}
+
+// 辅助生成待审题目结果
+message GenerateQuestionDraftsResponse {
+  repeated QuestionSummary items = 1 [(gnostic.openapi.v3.property) = {description: "草稿列表"}]; // 草稿列表
+}
+
+// 归档题目请求
+message ArchiveQuestionRequest {
+  int64 id = 1 [(gnostic.openapi.v3.property) = {description: "题目ID"}, (buf.validate.field).int64.gt = 0]; // 题目ID
+  int32 revision = 2 [(gnostic.openapi.v3.property) = {description: "修订号"}, (buf.validate.field).int32 = {gte: 1, lte: 2147483647}]; // 修订号
+}
+
+// 归档题目结果
+message ArchiveQuestionResponse {
+  QuestionSummary question = 1 [(gnostic.openapi.v3.property) = {description: "归档结果"}]; // 归档结果
+}
+
+// 题目与最新版本摘要
+message QuestionSummary {
+  int64 id = 1 [(gnostic.openapi.v3.property) = {description: "题目ID"}]; // 题目ID
+  int64 bank_id = 2 [(gnostic.openapi.v3.property) = {description: "题库ID"}]; // 题库ID
+  int64 grade_id = 3 [(gnostic.openapi.v3.property) = {description: "年级ID"}]; // 年级ID
+  .manager.common.v1.QuestionSource source = 4 [(gnostic.openapi.v3.property) = {description: "来源：枚举【QuestionSource】"}]; // 来源：枚举【QuestionSource】
+  int64 current_version_id = 5 [(gnostic.openapi.v3.property) = {description: "可用版本ID"}]; // 可用版本ID
+  .manager.common.v1.QuestionStatus status = 6 [(gnostic.openapi.v3.property) = {description: "题目状态：枚举【QuestionStatus】"}]; // 题目状态：枚举【QuestionStatus】
+  int32 revision = 7 [(gnostic.openapi.v3.property) = {description: "修订号"}]; // 修订号
+  int64 version_id = 8 [(gnostic.openapi.v3.property) = {description: "显示版本ID"}]; // 显示版本ID
+  int32 version_no = 9 [(gnostic.openapi.v3.property) = {description: "版本号"}]; // 版本号
+  .manager.common.v1.QuestionKind kind = 10 [(gnostic.openapi.v3.property) = {description: "题型：枚举【QuestionKind】"}]; // 题型：枚举【QuestionKind】
+  .manager.common.v1.QuestionDifficulty difficulty = 11 [(gnostic.openapi.v3.property) = {description: "难度：枚举【QuestionDifficulty】"}]; // 难度：枚举【QuestionDifficulty】
+  string stem = 12 [(gnostic.openapi.v3.property) = {description: "题干"}]; // 题干
+  .manager.common.v1.QuestionVersionStatus version_status = 13 [(gnostic.openapi.v3.property) = {description: "审核状态：枚举【QuestionVersionStatus】"}]; // 审核状态：枚举【QuestionVersionStatus】
+  repeated int64 point_ids = 14 [(gnostic.openapi.v3.property) = {description: "知识点"}]; // 知识点
+  bool writable = 15 [(gnostic.openapi.v3.property) = {description: "可编辑"}]; // 可编辑
+}
+
+// 题目选项
+message QuestionOption {
+  string id = 1 [(gnostic.openapi.v3.property) = {description: "选项标识"}]; // 选项标识
+  string content = 2 [(gnostic.openapi.v3.property) = {description: "选项内容"}]; // 选项内容
+}
+
+// 版本内容及审批记录
+message VersionDetail {
+  int64 id = 1 [(gnostic.openapi.v3.property) = {description: "版本ID"}]; // 版本ID
+  int64 question_id = 2 [(gnostic.openapi.v3.property) = {description: "题目ID"}]; // 题目ID
+  int32 version_no = 3 [(gnostic.openapi.v3.property) = {description: "版本号"}]; // 版本号
+  .manager.common.v1.QuestionKind kind = 4 [(gnostic.openapi.v3.property) = {description: "题型：枚举【QuestionKind】"}]; // 题型：枚举【QuestionKind】
+  .manager.common.v1.QuestionDifficulty difficulty = 5 [(gnostic.openapi.v3.property) = {description: "难度：枚举【QuestionDifficulty】"}]; // 难度：枚举【QuestionDifficulty】
+  string stem = 6 [(gnostic.openapi.v3.property) = {description: "题干"}]; // 题干
+  string material = 7 [(gnostic.openapi.v3.property) = {description: "共用材料"}]; // 共用材料
+  repeated QuestionOption options = 8 [(gnostic.openapi.v3.property) = {description: "选项"}]; // 选项
+  repeated string answer_key = 9 [(gnostic.openapi.v3.property) = {description: "答案"}]; // 答案
+  string rubric = 10 [(gnostic.openapi.v3.property) = {description: "评分标准"}]; // 评分标准
+  string explanation = 11 [(gnostic.openapi.v3.property) = {description: "解析"}]; // 解析
+  repeated int64 point_ids = 12 [(gnostic.openapi.v3.property) = {description: "知识点列表"}]; // 知识点列表
+  .manager.common.v1.QuestionVersionStatus status = 13 [(gnostic.openapi.v3.property) = {description: "审核状态：枚举【QuestionVersionStatus】"}]; // 审核状态：枚举【QuestionVersionStatus】
+  int64 reviewer_id = 14 [(gnostic.openapi.v3.property) = {description: "审核人ID"}]; // 审核人ID
+  string reviewed_at = 15 [(gnostic.openapi.v3.property) = {description: "审核时间"}]; // 审核时间
+  string reason = 16 [(gnostic.openapi.v3.property) = {description: "退回原因"}]; // 退回原因
+}
+
+// 导入错误
+message ImportIssue {
+  int32 row = 1 [(gnostic.openapi.v3.property) = {description: "行号"}]; // 行号
+  string field = 2 [(gnostic.openapi.v3.property) = {description: "错误列"}]; // 错误列
+  string reason = 3 [(gnostic.openapi.v3.property) = {description: "错误原因"}]; // 错误原因
+}

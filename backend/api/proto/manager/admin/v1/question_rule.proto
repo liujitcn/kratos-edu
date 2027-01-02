@@ -1,0 +1,87 @@
+syntax = "proto3";
+
+package manager.admin.v1;
+
+import "buf/validate/validate.proto";
+import "gnostic/openapi/v3/annotations.proto";
+import "google/api/annotations.proto";
+import "manager/admin/v1/question_item.proto";
+import "manager/common/v1/question_enum.proto";
+
+// 出题规则服务
+service QuestionRuleService {
+  // 查询出题规则
+  rpc PageQuestionRules(PageQuestionRulesRequest) returns (PageQuestionRulesResponse) {
+    option (google.api.http) = {
+      get: "/api/v1/admin/question/rules"
+    };
+  }
+
+  // 保存并试算出题规则
+  rpc SaveQuestionRule(SaveQuestionRuleRequest) returns (SaveQuestionRuleResponse) {
+    option (google.api.http) = {
+      put: "/api/v1/admin/question/rule"
+      body: "*"
+    };
+  }
+}
+
+// 查询出题规则请求
+message PageQuestionRulesRequest {
+  optional int64 bank_id = 1 [(gnostic.openapi.v3.property) = {description: "题库ID"}, (buf.validate.field).int64.gt = 0]; // 题库ID
+  optional int64 point_id = 2 [(gnostic.openapi.v3.property) = {description: "知识点ID"}, (buf.validate.field).int64.gt = 0]; // 知识点ID
+  optional bool enabled = 3 [(gnostic.openapi.v3.property) = {description: "启用状态"}]; // 启用状态
+  optional int64 grade_id = 4 [(gnostic.openapi.v3.property) = {description: "年级ID"}, (buf.validate.field).int64.gt = 0]; // 年级ID
+  optional int64 subject_id = 5 [(gnostic.openapi.v3.property) = {description: "学科ID"}, (buf.validate.field).int64.gt = 0]; // 学科ID
+  optional int32 page_num = 101 [(gnostic.openapi.v3.property) = {description: "页码"}, (buf.validate.field).int32 = {gte: 1, lte: 2147483647}]; // 页码
+  optional int32 page_size = 102 [(gnostic.openapi.v3.property) = {description: "每页数量"}, (buf.validate.field).int32 = {gte: 1, lte: 100}]; // 每页数量
+}
+
+// 查询出题规则结果
+message PageQuestionRulesResponse {
+  repeated QuestionRule items = 1 [(gnostic.openapi.v3.property) = {description: "规则列表"}]; // 规则列表
+  int32 total = 2 [(gnostic.openapi.v3.property) = {description: "总数"}]; // 总数
+}
+
+// 保存并试算出题规则请求
+message SaveQuestionRuleRequest {
+  optional int64 id = 1 [(gnostic.openapi.v3.property) = {description: "规则ID"}, (buf.validate.field).int64.gt = 0]; // 规则ID
+  int64 bank_id = 2 [(gnostic.openapi.v3.property) = {description: "题库ID"}, (buf.validate.field).int64.gt = 0]; // 题库ID
+  string name = 3 [(gnostic.openapi.v3.property) = {description: "名称"}, (buf.validate.field).string = {min_len: 1, max_len: 128}]; // 名称
+  int64 grade_id = 4 [(gnostic.openapi.v3.property) = {description: "年级ID"}, (buf.validate.field).int64.gt = 0]; // 年级ID
+  int64 point_id = 5 [(gnostic.openapi.v3.property) = {description: "知识点ID"}, (buf.validate.field).int64.gt = 0]; // 知识点ID
+  .manager.common.v1.QuestionKind kind = 6 [(gnostic.openapi.v3.property) = {description: "题型：枚举【QuestionKind】"}, (buf.validate.field).enum = {defined_only: true, not_in: [0]}]; // 题型：枚举【QuestionKind】
+  RuleParameters parameters = 7 [(gnostic.openapi.v3.property) = {description: "生成参数"}, (buf.validate.field).required = true]; // 生成参数
+  bool enabled = 8 [(gnostic.openapi.v3.property) = {description: "启用状态"}]; // 启用状态
+  int32 revision = 9 [(gnostic.openapi.v3.property) = {description: "修订号"}]; // 修订号
+  bool preview_only = 10 [(gnostic.openapi.v3.property) = {description: "仅试算"}]; // 仅试算
+}
+
+// 保存并试算出题规则结果
+message SaveQuestionRuleResponse {
+  QuestionRule rule = 1 [(gnostic.openapi.v3.property) = {description: "规则"}]; // 规则
+  VersionDetail example = 2 [(gnostic.openapi.v3.property) = {description: "样题"}]; // 样题
+}
+
+// 规则详情
+message QuestionRule {
+  int64 id = 1 [(gnostic.openapi.v3.property) = {description: "规则ID"}]; // 规则ID
+  int64 bank_id = 2 [(gnostic.openapi.v3.property) = {description: "题库ID"}]; // 题库ID
+  string name = 3 [(gnostic.openapi.v3.property) = {description: "名称"}]; // 名称
+  int64 grade_id = 4 [(gnostic.openapi.v3.property) = {description: "年级ID"}]; // 年级ID
+  int64 point_id = 5 [(gnostic.openapi.v3.property) = {description: "知识点ID"}]; // 知识点ID
+  .manager.common.v1.QuestionKind kind = 6 [(gnostic.openapi.v3.property) = {description: "题型：枚举【QuestionKind】"}]; // 题型：枚举【QuestionKind】
+  RuleParameters parameters = 7 [(gnostic.openapi.v3.property) = {description: "生成参数"}]; // 生成参数
+  bool enabled = 8 [(gnostic.openapi.v3.property) = {description: "启用状态"}]; // 启用状态
+  int32 revision = 9 [(gnostic.openapi.v3.property) = {description: "修订号"}]; // 修订号
+  bool writable = 10 [(gnostic.openapi.v3.property) = {description: "可编辑"}]; // 可编辑
+}
+
+// 声明式范围及模板
+message RuleParameters {
+  int32 minimum = 1 [(gnostic.openapi.v3.property) = {description: "下限"}]; // 下限
+  int32 maximum = 2 [(gnostic.openapi.v3.property) = {description: "上限"}]; // 上限
+  string operator = 3 [(gnostic.openapi.v3.property) = {description: "运算符"}]; // 运算符
+  string template = 4 [(gnostic.openapi.v3.property) = {description: "题干模板"}]; // 题干模板
+  .manager.common.v1.QuestionDifficulty difficulty = 5 [(gnostic.openapi.v3.property) = {description: "难度：枚举【QuestionDifficulty】"}]; // 难度：枚举【QuestionDifficulty】
+}

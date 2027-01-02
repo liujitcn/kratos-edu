@@ -1,0 +1,50 @@
+syntax = "proto3";
+
+package manager.admin.v1;
+
+import "buf/validate/validate.proto";
+import "gnostic/openapi/v3/annotations.proto";
+import "google/api/annotations.proto";
+import "manager/common/v1/enum.proto";
+
+// 班级成员服务
+service ClassroomMemberService {
+  // 移除协作老师
+  rpc RemoveTeacher(RemoveTeacherRequest) returns (RemoveTeacherResponse) {
+    option (google.api.http) = {
+      post: "/api/v1/admin/classroom/info/{id}/remove"
+      body: "*"
+    };
+  }
+
+  // 退出协作班级
+  rpc LeaveClassroomInfo(LeaveClassroomInfoRequest) returns (LeaveClassroomInfoResponse) {
+    option (google.api.http) = {
+      post: "/api/v1/admin/classroom/info/{id}/leave"
+      body: "*"
+    };
+  }
+}
+
+// 移除协作老师请求
+message RemoveTeacherRequest {
+  int64 id = 1 [(gnostic.openapi.v3.property) = {description: "班级ID"}, (buf.validate.field).int64.gt = 0]; // 班级ID
+  int64 member_id = 2 [(gnostic.openapi.v3.property) = {description: "成员ID"}, (buf.validate.field).int64.gt = 0]; // 成员ID
+}
+
+// 移除协作老师结果
+message RemoveTeacherResponse {
+  int64 member_id = 1 [(gnostic.openapi.v3.property) = {description: "成员ID"}]; // 成员ID
+  .manager.common.v1.MemberStatus status = 2 [(gnostic.openapi.v3.property) = {description: "成员状态：枚举【MemberStatus】"}]; // 成员状态：枚举【MemberStatus】
+}
+
+// 退出协作班级请求
+message LeaveClassroomInfoRequest {
+  int64 id = 1 [(gnostic.openapi.v3.property) = {description: "班级ID"}, (buf.validate.field).int64.gt = 0]; // 班级ID
+}
+
+// 退出协作班级结果
+message LeaveClassroomInfoResponse {
+  int64 member_id = 1 [(gnostic.openapi.v3.property) = {description: "成员ID"}]; // 成员ID
+  .manager.common.v1.MemberStatus status = 2 [(gnostic.openapi.v3.property) = {description: "成员状态：枚举【MemberStatus】"}]; // 成员状态：枚举【MemberStatus】
+}

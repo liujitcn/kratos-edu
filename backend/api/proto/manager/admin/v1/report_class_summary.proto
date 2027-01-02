@@ -1,0 +1,197 @@
+syntax = "proto3";
+
+package manager.admin.v1;
+
+import "buf/validate/validate.proto";
+import "gnostic/openapi/v3/annotations.proto";
+import "google/api/annotations.proto";
+import "manager/common/v1/report_enum.proto";
+
+// 班级学情服务
+service ReportClassSummaryService {
+  // 查询教学工作台
+  rpc GetTeachingDesk(GetTeachingDeskRequest) returns (GetTeachingDeskResponse) {
+    option (google.api.http) = {
+      get: "/api/v1/admin/report/desk"
+    };
+  }
+
+  // 查询班级学情
+  rpc GetClassReport(GetClassReportRequest) returns (GetClassReportResponse) {
+    option (google.api.http) = {
+      get: "/api/v1/admin/report/classrooms/{id}"
+    };
+  }
+
+  // 导出班级学情
+  rpc ExportClassReport(ExportClassReportRequest) returns (ExportClassReportResponse) {
+    option (google.api.http) = {
+      post: "/api/v1/admin/report/classrooms/{id}/export"
+      body: "*"
+    };
+  }
+}
+
+// 查询教学工作台请求
+message GetTeachingDeskRequest {
+  optional int64 classroom_id = 1 [(gnostic.openapi.v3.property) = {description: "班级ID"}, (buf.validate.field).int64.gt = 0]; // 班级ID
+  optional int64 subject_id = 2 [(gnostic.openapi.v3.property) = {description: "学科ID"}, (buf.validate.field).int64.gt = 0]; // 学科ID
+}
+
+// 查询教学工作台结果
+message GetTeachingDeskResponse {
+  repeated DeskClass classes = 1 [(gnostic.openapi.v3.property) = {description: "任教班级"}]; // 任教班级
+  int32 pending_count = 2 [(gnostic.openapi.v3.property) = {description: "待核对"}]; // 待核对
+  int32 missing_count = 3 [(gnostic.openapi.v3.property) = {description: "未交"}]; // 未交
+  int32 overdue_count = 4 [(gnostic.openapi.v3.property) = {description: "逾期"}]; // 逾期
+  int32 grading_count = 5 [(gnostic.openapi.v3.property) = {description: "待批"}]; // 待批
+  int32 correction_count = 6 [(gnostic.openapi.v3.property) = {description: "待订正"}]; // 待订正
+  int32 check_count = 7 [(gnostic.openapi.v3.property) = {description: "待复核"}]; // 待复核
+  repeated TaskSummary tasks = 8 [(gnostic.openapi.v3.property) = {description: "任务"}]; // 任务
+  repeated ErrorSummary high_frequency = 9 [(gnostic.openapi.v3.property) = {description: "高频错题"}]; // 高频错题
+}
+
+// 查询班级学情请求
+message GetClassReportRequest {
+  int64 id = 1 [(gnostic.openapi.v3.property) = {description: "记录ID"}, (buf.validate.field).int64.gt = 0]; // 记录ID
+  optional int64 subject_id = 2 [(gnostic.openapi.v3.property) = {description: "学科ID"}, (buf.validate.field).int64.gt = 0]; // 学科ID
+  string start_date = 3 [(gnostic.openapi.v3.property) = {description: "开始日期"}, (buf.validate.field).string.max_len = 10]; // 开始日期
+  string end_date = 4 [(gnostic.openapi.v3.property) = {description: "结束日期"}, (buf.validate.field).string.max_len = 10]; // 结束日期
+  optional .manager.common.v1.ReportTargetKind target_kind = 5 [(gnostic.openapi.v3.property) = {description: "统计对象类型：枚举【ReportTargetKind】"}, (buf.validate.field).enum = {defined_only: true, not_in: [0]}]; // 统计对象类型：枚举【ReportTargetKind】
+  optional int64 target_id = 6 [(gnostic.openapi.v3.property) = {description: "任务ID"}, (buf.validate.field).int64.gt = 0]; // 任务ID
+  optional bool ai_weekly = 7 [(gnostic.openapi.v3.property) = {description: "AI 综合周报"}]; // AI 综合周报
+}
+
+// 查询班级学情结果
+message GetClassReportResponse {
+  Metrics metrics = 1 [(gnostic.openapi.v3.property) = {description: "统计"}]; // 统计
+  repeated Mastery points = 2 [(gnostic.openapi.v3.property) = {description: "知识点分布"}]; // 知识点分布
+  repeated Trend trends = 3 [(gnostic.openapi.v3.property) = {description: "趋势"}]; // 趋势
+  string narrative = 4 [(gnostic.openapi.v3.property) = {description: "周报摘要"}]; // 周报摘要
+  repeated TaskSummary tasks = 5 [(gnostic.openapi.v3.property) = {description: "任务汇总"}]; // 任务汇总
+  repeated LearnerSummary learners = 6 [(gnostic.openapi.v3.property) = {description: "学生情况"}]; // 学生情况
+  int32 estimated_minutes = 7 [(gnostic.openapi.v3.property) = {description: "预计作业用时"}]; // 预计作业用时
+  repeated ErrorSummary high_frequency = 8 [(gnostic.openapi.v3.property) = {description: "高频错题"}]; // 高频错题
+  repeated ScoreBand distribution = 9 [(gnostic.openapi.v3.property) = {description: "成绩分布"}]; // 成绩分布
+  Workload workload = 10 [(gnostic.openapi.v3.property) = {description: "分科预计作业负担"}]; // 分科预计作业负担
+}
+
+// 导出班级学情请求
+message ExportClassReportRequest {
+  int64 id = 1 [(gnostic.openapi.v3.property) = {description: "记录ID"}, (buf.validate.field).int64.gt = 0]; // 记录ID
+  optional int64 subject_id = 2 [(gnostic.openapi.v3.property) = {description: "学科ID"}, (buf.validate.field).int64.gt = 0]; // 学科ID
+  string start_date = 3 [(gnostic.openapi.v3.property) = {description: "开始日期"}, (buf.validate.field).string.max_len = 10]; // 开始日期
+  string end_date = 4 [(gnostic.openapi.v3.property) = {description: "结束日期"}, (buf.validate.field).string.max_len = 10]; // 结束日期
+  optional .manager.common.v1.ReportTargetKind target_kind = 5 [(gnostic.openapi.v3.property) = {description: "统计对象类型：枚举【ReportTargetKind】"}, (buf.validate.field).enum = {defined_only: true, not_in: [0]}]; // 统计对象类型：枚举【ReportTargetKind】
+  optional int64 target_id = 6 [(gnostic.openapi.v3.property) = {description: "任务ID"}, (buf.validate.field).int64.gt = 0]; // 任务ID
+}
+
+// 导出班级学情结果
+message ExportClassReportResponse {
+  string file_name = 1 [(gnostic.openapi.v3.property) = {description: "文件名"}]; // 文件名
+  string content = 2 [(gnostic.openapi.v3.property) = {description: "本次授权的文件内容"}]; // 本次授权的文件内容
+  int32 count = 3 [(gnostic.openapi.v3.property) = {description: "记录数"}]; // 记录数
+}
+
+// 分母与统计口径
+message Metrics {
+  int32 sample_count = 1 [(gnostic.openapi.v3.property) = {description: "题目样本"}]; // 题目样本
+  int32 correct_count = 2 [(gnostic.openapi.v3.property) = {description: "正确数"}]; // 正确数
+  optional int32 rate_bp = 3 [(gnostic.openapi.v3.property) = {description: "正确率万分比"}]; // 正确率万分比
+  int32 correction_count = 4 [(gnostic.openapi.v3.property) = {description: "订正次数"}]; // 订正次数
+  int32 similar_count = 5 [(gnostic.openapi.v3.property) = {description: "同类新题数"}]; // 同类新题数
+  int32 self_count = 6 [(gnostic.openapi.v3.property) = {description: "自评题数"}]; // 自评题数
+  optional int32 total_score = 7 [(gnostic.openapi.v3.property) = {description: "总分"}]; // 总分
+  int32 correction_assigned_count = 8 [(gnostic.openapi.v3.property) = {description: "应订正题数"}]; // 应订正题数
+  int32 correction_completed_count = 9 [(gnostic.openapi.v3.property) = {description: "订正通过题数"}]; // 订正通过题数
+  optional int32 correction_rate_bp = 10 [(gnostic.openapi.v3.property) = {description: "订正完成率万分比"}]; // 订正完成率万分比
+  int32 similar_correct_count = 11 [(gnostic.openapi.v3.property) = {description: "同类新题正确数"}]; // 同类新题正确数
+  optional int32 similar_rate_bp = 12 [(gnostic.openapi.v3.property) = {description: "同类新题正确率万分比"}]; // 同类新题正确率万分比
+}
+
+// 知识点表现
+message Mastery {
+  int64 point_id = 1 [(gnostic.openapi.v3.property) = {description: "知识点ID"}]; // 知识点ID
+  string name = 2 [(gnostic.openapi.v3.property) = {description: "知识点"}]; // 知识点
+  int32 sample_count = 3 [(gnostic.openapi.v3.property) = {description: "样本"}]; // 样本
+  int32 correct_count = 4 [(gnostic.openapi.v3.property) = {description: "正确数"}]; // 正确数
+  optional int32 rate_bp = 5 [(gnostic.openapi.v3.property) = {description: "正确率万分比"}]; // 正确率万分比
+  int64 subject_id = 6 [(gnostic.openapi.v3.property) = {description: "学科ID"}]; // 学科ID
+}
+
+// 每期统计
+message Trend {
+  string date = 1 [(gnostic.openapi.v3.property) = {description: "日期"}]; // 日期
+  int64 subject_id = 2 [(gnostic.openapi.v3.property) = {description: "学科ID"}]; // 学科ID
+  Metrics metrics = 3 [(gnostic.openapi.v3.property) = {description: "本期统计"}]; // 本期统计
+}
+
+// 任教范围
+message DeskClass {
+  int64 id = 1 [(gnostic.openapi.v3.property) = {description: "班级ID"}]; // 班级ID
+  string name = 2 [(gnostic.openapi.v3.property) = {description: "班级名称"}]; // 班级名称
+  bool is_owner = 3 [(gnostic.openapi.v3.property) = {description: "创建人"}]; // 创建人
+  bool is_head_teacher = 4 [(gnostic.openapi.v3.property) = {description: "班主任"}]; // 班主任
+  repeated int64 subject_ids = 5 [(gnostic.openapi.v3.property) = {description: "任教学科"}]; // 任教学科
+}
+
+// 任务进度
+message TaskSummary {
+  .manager.common.v1.ReportTargetKind target_kind = 1 [(gnostic.openapi.v3.property) = {description: "统计对象类型：枚举【ReportTargetKind】"}]; // 统计对象类型：枚举【ReportTargetKind】
+  int64 target_id = 2 [(gnostic.openapi.v3.property) = {description: "任务ID"}]; // 任务ID
+  string title = 3 [(gnostic.openapi.v3.property) = {description: "标题"}]; // 标题
+  int64 subject_id = 4 [(gnostic.openapi.v3.property) = {description: "学科ID"}]; // 学科ID
+  int32 assigned_count = 5 [(gnostic.openapi.v3.property) = {description: "应交"}]; // 应交
+  int32 submitted_count = 6 [(gnostic.openapi.v3.property) = {description: "已交"}]; // 已交
+  int32 graded_count = 7 [(gnostic.openapi.v3.property) = {description: "已批"}]; // 已批
+  optional int32 average_score = 8 [(gnostic.openapi.v3.property) = {description: "平均分"}]; // 平均分
+  string due_at = 9 [(gnostic.openapi.v3.property) = {description: "截止时间"}]; // 截止时间
+}
+
+// 班内学习摘要
+message LearnerSummary {
+  int64 roster_id = 1 [(gnostic.openapi.v3.property) = {description: "花名册ID"}]; // 花名册ID
+  string display_name = 2 [(gnostic.openapi.v3.property) = {description: "姓名"}]; // 姓名
+  string roster_no = 3 [(gnostic.openapi.v3.property) = {description: "班内编号"}]; // 班内编号
+  Metrics metrics = 4 [(gnostic.openapi.v3.property) = {description: "统计"}]; // 统计
+  int32 missing_count = 5 [(gnostic.openapi.v3.property) = {description: "未交"}]; // 未交
+  repeated ScoreDecline declines = 6 [(gnostic.openapi.v3.property) = {description: "最近三次有效测验连续下降的学科"}]; // 最近三次有效测验连续下降的学科
+}
+
+// 题目错误统计
+message ErrorSummary {
+  .manager.common.v1.ReportTargetKind target_kind = 1 [(gnostic.openapi.v3.property) = {description: "统计对象类型：枚举【ReportTargetKind】"}]; // 统计对象类型：枚举【ReportTargetKind】
+  int64 target_id = 2 [(gnostic.openapi.v3.property) = {description: "任务ID"}]; // 任务ID
+  int32 seq = 3 [(gnostic.openapi.v3.property) = {description: "题序"}]; // 题序
+  string stem = 4 [(gnostic.openapi.v3.property) = {description: "题干"}]; // 题干
+  int32 incorrect_count = 5 [(gnostic.openapi.v3.property) = {description: "错误人数"}]; // 错误人数
+  int32 sample_count = 6 [(gnostic.openapi.v3.property) = {description: "样本量"}]; // 样本量
+  repeated int64 point_ids = 7 [(gnostic.openapi.v3.property) = {description: "原题知识点ID"}]; // 原题知识点ID
+}
+
+// 成绩区间
+message ScoreBand {
+  string name = 1 [(gnostic.openapi.v3.property) = {description: "分段"}]; // 分段
+  int32 count = 2 [(gnostic.openapi.v3.property) = {description: "人数"}]; // 人数
+}
+
+// 分科作业负担，按选定范围末尾最多七个自然日内截止的作业统计
+message Workload {
+  string start_date = 1 [(gnostic.openapi.v3.property) = {description: "开始日期"}]; // 开始日期
+  string end_date = 2 [(gnostic.openapi.v3.property) = {description: "结束日期"}]; // 结束日期
+  repeated SubjectWorkload subjects = 3 [(gnostic.openapi.v3.property) = {description: "各科作业负担"}]; // 各科作业负担
+}
+
+// 学科预计作业负担
+message SubjectWorkload {
+  int64 subject_id = 1 [(gnostic.openapi.v3.property) = {description: "学科ID"}]; // 学科ID
+  int32 task_count = 2 [(gnostic.openapi.v3.property) = {description: "作业份数"}]; // 作业份数
+  int32 estimated_count = 3 [(gnostic.openapi.v3.property) = {description: "已填预计用时的作业份数"}]; // 已填预计用时的作业份数
+  optional double daily_minutes = 4 [(gnostic.openapi.v3.property) = {description: "名单内学生日均预计用时"}]; // 名单内学生日均预计用时
+}
+
+// 学科最近三次有效测验的归一化成绩持续下降
+message ScoreDecline {
+  int64 subject_id = 1 [(gnostic.openapi.v3.property) = {description: "学科ID"}]; // 学科ID
+  repeated int32 scores = 2 [(gnostic.openapi.v3.property) = {description: "按时间升序排列的百分制成绩乘以一百"}]; // 按时间升序排列的百分制成绩乘以一百
+}

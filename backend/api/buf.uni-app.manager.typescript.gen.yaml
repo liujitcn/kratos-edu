@@ -46,6 +46,7 @@ plugins:
       - comments=true
       - exportCommonSymbols=false
       - esModuleInterop=true
+      - forceLong=string
       - oneof=unions
       - stringEnums=false
       - useJsonWireFormat=false

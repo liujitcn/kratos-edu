@@ -8,8 +8,13 @@ package module
 
 import (
 	"github.com/liujitcn/kratos-core/biz"
-	"github.com/liujitcn/kratos-edu/backend/internal/server/manager/admin/v1"
-	v1_2 "github.com/liujitcn/kratos-edu/backend/internal/server/manager/app/v1"
+	"github.com/liujitcn/kratos-edu/backend/internal/biz/manager/admin"
+	"github.com/liujitcn/kratos-edu/backend/internal/biz/manager/app"
+	"github.com/liujitcn/kratos-edu/backend/internal/data/gen/data"
+	v1_2 "github.com/liujitcn/kratos-edu/backend/internal/server/manager/admin/v1"
+	v1_4 "github.com/liujitcn/kratos-edu/backend/internal/server/manager/app/v1"
+	v1 "github.com/liujitcn/kratos-edu/backend/internal/service/manager/admin/v1"
+	v1_3 "github.com/liujitcn/kratos-edu/backend/internal/service/manager/app/v1"
 	"github.com/liujitcn/kratos-kit/database/gorm"
 )
 
@@ -17,8 +22,167 @@ import (
 
 // BuildModules 通过内部 Wire 装配当前项目的协议模块。
 func BuildModules(baseCase *biz.BaseCase, databases map[string]*gorm.Client) (ProjectModules, func(), error) {
-	services := &v1.Services{}
-	v1Services := &v1_2.Services{}
+	dataData, err := data.NewData(databases)
+	if err != nil {
+		return nil, nil, err
+	}
+	answerAttemptCase := admin.NewAnswerAttemptCase(baseCase, dataData)
+	answerAttemptService := v1.NewAnswerAttemptService(answerAttemptCase)
+	answerGradingCase := admin.NewAnswerGradingCase(baseCase, dataData)
+	answerGradingService := v1.NewAnswerGradingService(answerGradingCase)
+	classroomApplicationCase := admin.NewClassroomApplicationCase(baseCase, dataData)
+	classroomApplicationService := v1.NewClassroomApplicationService(classroomApplicationCase)
+	classroomGuardianCase := admin.NewClassroomGuardianCase(baseCase, dataData)
+	classroomGuardianService := v1.NewClassroomGuardianService(classroomGuardianCase)
+	classroomInfoCase := admin.NewClassroomInfoCase(baseCase, dataData)
+	classroomInfoService := v1.NewClassroomInfoService(classroomInfoCase)
+	classroomInviteCase := admin.NewClassroomInviteCase(baseCase, dataData)
+	classroomInviteService := v1.NewClassroomInviteService(classroomInviteCase)
+	classroomMemberCase := admin.NewClassroomMemberCase(baseCase, dataData)
+	classroomMemberService := v1.NewClassroomMemberService(classroomMemberCase)
+	classroomStudentCase := admin.NewClassroomStudentCase(baseCase, dataData)
+	classroomStudentService := v1.NewClassroomStudentService(classroomStudentCase)
+	classroomTeacherSubjectCase := admin.NewClassroomTeacherSubjectCase(baseCase, dataData)
+	classroomTeacherSubjectService := v1.NewClassroomTeacherSubjectService(classroomTeacherSubjectCase)
+	examCandidateCase := admin.NewExamCandidateCase(baseCase, dataData)
+	examCandidateService := v1.NewExamCandidateService(examCandidateCase)
+	examPaperCase := admin.NewExamPaperCase(baseCase, dataData)
+	examPaperService := v1.NewExamPaperService(examPaperCase)
+	examSessionCase := admin.NewExamSessionCase(baseCase, dataData)
+	examSessionService := v1.NewExamSessionService(examSessionCase)
+	homeworkRecipientCase := admin.NewHomeworkRecipientCase(baseCase, dataData)
+	homeworkRecipientService := v1.NewHomeworkRecipientService(homeworkRecipientCase)
+	homeworkTaskCase := admin.NewHomeworkTaskCase(baseCase, dataData)
+	homeworkTaskService := v1.NewHomeworkTaskService(homeworkTaskCase)
+	questionBankCase := admin.NewQuestionBankCase(baseCase, dataData)
+	questionBankService := v1.NewQuestionBankService(questionBankCase)
+	questionItemCase := admin.NewQuestionItemCase(baseCase, dataData)
+	questionItemService := v1.NewQuestionItemService(questionItemCase)
+	questionRuleCase := admin.NewQuestionRuleCase(baseCase, dataData)
+	questionRuleService := v1.NewQuestionRuleService(questionRuleCase)
+	questionVersionCase := admin.NewQuestionVersionCase(baseCase, dataData)
+	questionVersionService := v1.NewQuestionVersionService(questionVersionCase)
+	reportClassSummaryCase := admin.NewReportClassSummaryCase(baseCase, dataData)
+	reportClassSummaryService := v1.NewReportClassSummaryService(reportClassSummaryCase)
+	reportMasteryCase := admin.NewReportMasteryCase(baseCase, dataData)
+	reportMasteryService := v1.NewReportMasteryService(reportMasteryCase)
+	subjectChapterCase := admin.NewSubjectChapterCase(baseCase, dataData)
+	subjectChapterService := v1.NewSubjectChapterService(subjectChapterCase)
+	subjectGradeCase := admin.NewSubjectGradeCase(baseCase, dataData)
+	subjectGradeService := v1.NewSubjectGradeService(subjectGradeCase)
+	subjectInfoCase := admin.NewSubjectInfoCase(baseCase, dataData)
+	subjectInfoService := v1.NewSubjectInfoService(subjectInfoCase)
+	subjectKnowledgePointCase := admin.NewSubjectKnowledgePointCase(baseCase, dataData)
+	subjectKnowledgePointService := v1.NewSubjectKnowledgePointService(subjectKnowledgePointCase)
+	subjectTextbookCase := admin.NewSubjectTextbookCase(baseCase, dataData)
+	subjectTextbookService := v1.NewSubjectTextbookService(subjectTextbookCase)
+	services := &v1_2.Services{
+		AnswerAttempt:           answerAttemptService,
+		AnswerGrading:           answerGradingService,
+		ClassroomApplication:    classroomApplicationService,
+		ClassroomGuardian:       classroomGuardianService,
+		ClassroomInfo:           classroomInfoService,
+		ClassroomInvite:         classroomInviteService,
+		ClassroomMember:         classroomMemberService,
+		ClassroomStudent:        classroomStudentService,
+		ClassroomTeacherSubject: classroomTeacherSubjectService,
+		ExamCandidate:           examCandidateService,
+		ExamPaper:               examPaperService,
+		ExamSession:             examSessionService,
+		HomeworkRecipient:       homeworkRecipientService,
+		HomeworkTask:            homeworkTaskService,
+		QuestionBank:            questionBankService,
+		QuestionItem:            questionItemService,
+		QuestionRule:            questionRuleService,
+		QuestionVersion:         questionVersionService,
+		ReportClassSummary:      reportClassSummaryService,
+		ReportMastery:           reportMasteryService,
+		SubjectChapter:          subjectChapterService,
+		SubjectGrade:            subjectGradeService,
+		SubjectInfo:             subjectInfoService,
+		SubjectKnowledgePoint:   subjectKnowledgePointService,
+		SubjectTextbook:         subjectTextbookService,
+	}
+	answerAttachmentCase := app.NewAnswerAttachmentCase(baseCase, dataData)
+	answerAttachmentService := v1_3.NewAnswerAttachmentService(answerAttachmentCase)
+	appAnswerAttemptCase := app.NewAnswerAttemptCase(baseCase, dataData)
+	v1AnswerAttemptService := v1_3.NewAnswerAttemptService(appAnswerAttemptCase)
+	answerItemCase := app.NewAnswerItemCase(baseCase, dataData)
+	answerItemService := v1_3.NewAnswerItemService(answerItemCase)
+	appClassroomApplicationCase := app.NewClassroomApplicationCase(baseCase, dataData)
+	v1ClassroomApplicationService := v1_3.NewClassroomApplicationService(appClassroomApplicationCase)
+	appClassroomGuardianCase := app.NewClassroomGuardianCase(baseCase, dataData)
+	v1ClassroomGuardianService := v1_3.NewClassroomGuardianService(appClassroomGuardianCase)
+	appClassroomInviteCase := app.NewClassroomInviteCase(baseCase, dataData)
+	v1ClassroomInviteService := v1_3.NewClassroomInviteService(appClassroomInviteCase)
+	classroomStudentLinkCase := app.NewClassroomStudentLinkCase(baseCase, dataData)
+	classroomStudentLinkService := v1_3.NewClassroomStudentLinkService(classroomStudentLinkCase)
+	appExamCandidateCase := app.NewExamCandidateCase(baseCase, dataData)
+	v1ExamCandidateService := v1_3.NewExamCandidateService(appExamCandidateCase)
+	familyApplicationCase := app.NewFamilyApplicationCase(baseCase, dataData)
+	familyApplicationService := v1_3.NewFamilyApplicationService(familyApplicationCase)
+	familyGroupCase := app.NewFamilyGroupCase(baseCase, dataData)
+	familyGroupService := v1_3.NewFamilyGroupService(familyGroupCase)
+	familyGuardianCase := app.NewFamilyGuardianCase(baseCase, dataData)
+	familyGuardianService := v1_3.NewFamilyGuardianService(familyGuardianCase)
+	familyInviteCase := app.NewFamilyInviteCase(baseCase, dataData)
+	familyInviteService := v1_3.NewFamilyInviteService(familyInviteCase)
+	familyMemberCase := app.NewFamilyMemberCase(baseCase, dataData)
+	familyMemberService := v1_3.NewFamilyMemberService(familyMemberCase)
+	appHomeworkRecipientCase := app.NewHomeworkRecipientCase(baseCase, dataData)
+	v1HomeworkRecipientService := v1_3.NewHomeworkRecipientService(appHomeworkRecipientCase)
+	practicePlanCase := app.NewPracticePlanCase(baseCase, dataData)
+	practicePlanService := v1_3.NewPracticePlanService(practicePlanCase)
+	practiceSessionCase := app.NewPracticeSessionCase(baseCase, dataData)
+	practiceSessionService := v1_3.NewPracticeSessionService(practiceSessionCase)
+	appQuestionItemCase := app.NewQuestionItemCase(baseCase, dataData)
+	v1QuestionItemService := v1_3.NewQuestionItemService(appQuestionItemCase)
+	appReportClassSummaryCase := app.NewReportClassSummaryCase(baseCase, reportClassSummaryCase)
+	v1ReportClassSummaryService := v1_3.NewReportClassSummaryService(appReportClassSummaryCase)
+	reviewPlanCase := app.NewReviewPlanCase(baseCase, dataData)
+	appReportMasteryCase := app.NewReportMasteryCase(baseCase, dataData, practicePlanCase, reviewPlanCase)
+	v1ReportMasteryService := v1_3.NewReportMasteryService(appReportMasteryCase)
+	reportWeeklyCase := app.NewReportWeeklyCase(baseCase, dataData)
+	reportWeeklyService := v1_3.NewReportWeeklyService(reportWeeklyCase)
+	reviewMistakeCase := app.NewReviewMistakeCase(baseCase, dataData)
+	reviewMistakeService := v1_3.NewReviewMistakeService(reviewMistakeCase)
+	reviewPlanService := v1_3.NewReviewPlanService(reviewPlanCase)
+	studentModeSessionCase := app.NewStudentModeSessionCase(baseCase, dataData)
+	studentModeSessionService := v1_3.NewStudentModeSessionService(studentModeSessionCase)
+	studentPreferenceCase := app.NewStudentPreferenceCase(baseCase, dataData)
+	studentPreferenceService := v1_3.NewStudentPreferenceService(studentPreferenceCase)
+	studentProfileCase := app.NewStudentProfileCase(baseCase, dataData)
+	studentProfileService := v1_3.NewStudentProfileService(studentProfileCase)
+	appSubjectInfoCase := app.NewSubjectInfoCase(baseCase, dataData)
+	v1SubjectInfoService := v1_3.NewSubjectInfoService(appSubjectInfoCase)
+	v1Services := &v1_4.Services{
+		AnswerAttachment:     answerAttachmentService,
+		AnswerAttempt:        v1AnswerAttemptService,
+		AnswerItem:           answerItemService,
+		ClassroomApplication: v1ClassroomApplicationService,
+		ClassroomGuardian:    v1ClassroomGuardianService,
+		ClassroomInvite:      v1ClassroomInviteService,
+		ClassroomStudentLink: classroomStudentLinkService,
+		ExamCandidate:        v1ExamCandidateService,
+		FamilyApplication:    familyApplicationService,
+		FamilyGroup:          familyGroupService,
+		FamilyGuardian:       familyGuardianService,
+		FamilyInvite:         familyInviteService,
+		FamilyMember:         familyMemberService,
+		HomeworkRecipient:    v1HomeworkRecipientService,
+		PracticePlan:         practicePlanService,
+		PracticeSession:      practiceSessionService,
+		QuestionItem:         v1QuestionItemService,
+		ReportClassSummary:   v1ReportClassSummaryService,
+		ReportMastery:        v1ReportMasteryService,
+		ReportWeekly:         reportWeeklyService,
+		ReviewMistake:        reviewMistakeService,
+		ReviewPlan:           reviewPlanService,
+		StudentModeSession:   studentModeSessionService,
+		StudentPreference:    studentPreferenceService,
+		StudentProfile:       studentProfileService,
+		SubjectInfo:          v1SubjectInfoService,
+	}
 	projectModules := NewModules(services, v1Services)
 	return projectModules, func() {
 	}, nil

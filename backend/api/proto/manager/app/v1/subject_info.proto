@@ -1,0 +1,81 @@
+syntax = "proto3";
+
+package manager.app.v1;
+
+import "buf/validate/validate.proto";
+import "gnostic/openapi/v3/annotations.proto";
+import "google/api/annotations.proto";
+
+// 学习目录服务
+service SubjectInfoService {
+  // 查询可用学习目录
+  rpc GetStudyCatalog(GetStudyCatalogRequest) returns (GetStudyCatalogResponse) {
+    option (google.api.http) = {
+      get: "/api/v1/app/subject/catalog"
+    };
+  }
+}
+
+// 查询可用学习目录请求
+message GetStudyCatalogRequest {
+  optional int64 grade_id = 1 [(gnostic.openapi.v3.property) = {description: "年级ID"}, (buf.validate.field).int64.gt = 0]; // 年级ID
+  optional int64 subject_id = 2 [(gnostic.openapi.v3.property) = {description: "学科ID"}, (buf.validate.field).int64.gt = 0]; // 学科ID
+  optional int64 textbook_id = 3 [(gnostic.openapi.v3.property) = {description: "教材ID"}, (buf.validate.field).int64.gt = 0]; // 教材ID
+}
+
+// 查询可用学习目录结果
+message GetStudyCatalogResponse {
+  repeated CatalogGrade grades = 1 [(gnostic.openapi.v3.property) = {description: "年级"}]; // 年级
+  repeated CatalogSubject subjects = 2 [(gnostic.openapi.v3.property) = {description: "学科"}]; // 学科
+  repeated Textbook textbooks = 3 [(gnostic.openapi.v3.property) = {description: "教材"}]; // 教材
+  repeated Chapter chapters = 4 [(gnostic.openapi.v3.property) = {description: "章节"}]; // 章节
+  repeated KnowledgePoint points = 5 [(gnostic.openapi.v3.property) = {description: "知识点"}]; // 知识点
+}
+
+// 教材
+message Textbook {
+  int64 id = 1 [(gnostic.openapi.v3.property) = {description: "教材ID"}]; // 教材ID
+  int64 subject_id = 2 [(gnostic.openapi.v3.property) = {description: "学科ID"}]; // 学科ID
+  int64 grade_id = 3 [(gnostic.openapi.v3.property) = {description: "年级ID"}]; // 年级ID
+  string name = 4 [(gnostic.openapi.v3.property) = {description: "教材名称"}]; // 教材名称
+  string edition = 5 [(gnostic.openapi.v3.property) = {description: "版本"}]; // 版本
+  string volume = 6 [(gnostic.openapi.v3.property) = {description: "册次"}]; // 册次
+  bool enabled = 7 [(gnostic.openapi.v3.property) = {description: "是否启用"}]; // 是否启用
+}
+
+// 教材章节
+message Chapter {
+  int64 id = 1 [(gnostic.openapi.v3.property) = {description: "章节ID"}]; // 章节ID
+  int64 textbook_id = 2 [(gnostic.openapi.v3.property) = {description: "教材ID"}]; // 教材ID
+  int64 parent_id = 3 [(gnostic.openapi.v3.property) = {description: "父章节ID"}]; // 父章节ID
+  string name = 4 [(gnostic.openapi.v3.property) = {description: "章节名称"}]; // 章节名称
+  int32 sort_no = 5 [(gnostic.openapi.v3.property) = {description: "顺序"}]; // 顺序
+  bool enabled = 6 [(gnostic.openapi.v3.property) = {description: "是否启用"}]; // 是否启用
+  repeated int64 point_ids = 7 [(gnostic.openapi.v3.property) = {description: "知识点列表"}]; // 知识点列表
+}
+
+// 知识点
+message KnowledgePoint {
+  int64 id = 1 [(gnostic.openapi.v3.property) = {description: "知识点ID"}]; // 知识点ID
+  int64 subject_id = 2 [(gnostic.openapi.v3.property) = {description: "学科ID"}]; // 学科ID
+  int64 parent_id = 3 [(gnostic.openapi.v3.property) = {description: "父节点ID"}]; // 父节点ID
+  string code = 4 [(gnostic.openapi.v3.property) = {description: "知识点编码"}]; // 知识点编码
+  string name = 5 [(gnostic.openapi.v3.property) = {description: "名称"}]; // 名称
+  int32 sort_no = 6 [(gnostic.openapi.v3.property) = {description: "顺序"}]; // 顺序
+  bool enabled = 7 [(gnostic.openapi.v3.property) = {description: "是否启用"}]; // 是否启用
+}
+
+// 可用年级
+message CatalogGrade {
+  int64 id = 1 [(gnostic.openapi.v3.property) = {description: "年级ID"}]; // 年级ID
+  string stage_code = 2 [(gnostic.openapi.v3.property) = {description: "学段编码"}]; // 学段编码
+  string grade_code = 3 [(gnostic.openapi.v3.property) = {description: "年级编码"}]; // 年级编码
+  string name = 4 [(gnostic.openapi.v3.property) = {description: "年级名称"}]; // 年级名称
+}
+
+// 可用学科
+message CatalogSubject {
+  int64 id = 1 [(gnostic.openapi.v3.property) = {description: "学科ID"}]; // 学科ID
+  string code = 2 [(gnostic.openapi.v3.property) = {description: "学科编码"}]; // 学科编码
+  string name = 3 [(gnostic.openapi.v3.property) = {description: "名称"}]; // 名称
+}

@@ -1,10 +1,41 @@
 # kratos-edu
 
-Kratos Edu 面向老师、家长和学生。项目使用 `kratos-admin` CLI 创建，Go 后端、管理端、uni-app 和 Taro 共用一个本地业务模块 `manager`。[教育业务设计](docs/README.md)列出家庭、班级、题库、考试等 11 个业务领域。当前已接入项目骨架，教育业务接口和页面仍处于设计状态。
+Kratos Edu 面向老师、家长和学生。项目使用 `kratos-admin` CLI 创建，Go 后端提供教育业务接口，管理端和两个移动端在各自工程内装配 `manager` 模块。[教育业务设计](docs/README.md)列出家庭、班级、题库、考试等 11 个业务领域。
+
+| 使用者 | 入口与流程 |
+| --- | --- |
+| 老师 | 管理端教学工作台与移动教师入口。建班、导入花名册、邀请和审批、布置作业、组卷考试、批改订正和查看学情 |
+| 教学目录管理员 | 管理端教学内容与题库。维护学科、年级、教材、章节、知识点、共享题库和出题规则 |
+| 家长 | 移动端家庭与学习入口。建档、家庭邀请、关联班级、安排练习、代交照片、查看错题与周报 |
+| 学生 | 由成人在当前设备开启受限学习模式。选择指定任务，保存作答，交卷后按公开范围查看反馈 |
+
+接口按访问端和主表拆分。[服务清单](docs/Proto服务设计.md)包含 25 个管理端服务、26 个应用端服务，共 126 个 RPC。移动端独立维护和构建。[uni-app 教师端](frontend/uni-app)提供工作台、班级、收取与批改及学情，[Taro 家长端](frontend/taro-app)提供家庭和孩子档案、作业代交、练习及学习报告。教师端使用当前账号获授权的教学接口，家长端只装配应用端教育接口。
+
+[智能问数与 AI 快捷助手](docs/AI助手与知识库设计.md#三端问数与快捷入口)复用底座会话。管理端可按授权统计校区、班级、作业和考试，教师端查询任教待办与班级学情，家长端查询已授权孩子的任务和学习趋势。
 
 后端服务按端使用 `manager.admin.v1` 和 `manager.app.v1`，共用枚举使用 `manager.common.v1`。设计文档中的领域名保留为表名和 HTTP 资源前缀。例如，班级表使用 `classroom_info`，班级分页对应 `/manager.admin.v1.ClassroomInfoService/PageClassroomInfo` 和 `GET /api/v1/admin/classroom/info`。
 
 管理端通过官方 npm 包加载 RAG 知识库和 BI 分析，模块注册见 `frontend/admin/apps/admin/src/module-manifest.ts`。对应服务由 Admin Backend 提供，无需创建同名本地模块。
+
+## 学校与校区
+
+学校对应底座租户，校区对应该租户的项目。管理端沿用底座的学校、校区管理和授权入口。班级保存当前学校的 `tenant_id` 和所属校区的 `project_id`，年级继续在学校内统一维护。花名册、家校关联、作业和考试沿用已有的班级关系及访问规则。
+
+「我的班级」、花名册、家校协作和教学报表复用底座的学校／校区筛选。默认租户显示学校和校区两级，普通租户仅显示校区。可查询的班级由当前学校和任教关系决定。
+
+初始化脚本为尚无校区的启用学校创建「默认校区」。建班时若只有一个启用校区，系统会自动选中。历史班级可由创建人在管理端补录校区。已有环境的操作顺序见[迁移说明](backend/migration/assets/v0.0.1/mysql/README.md)。
+
+## 学科与年级
+
+[管理端页面](frontend/admin/packages/modules/manager/src/views/subject/catalog/index.vue)在同一菜单内切换学科和年级，可按名称、编码和启用状态筛选。新库的目录为空。学科编码在租户内唯一，年级编码在同一租户的同一学段内唯一。两类记录独立维护，不预设学科与年级的对应关系。
+
+| 服务与操作 | HTTP | 权限 |
+| --- | --- | --- |
+| `SubjectInfoService.GetTeachingCatalog` | `GET /api/v1/admin/subject/catalog` | 查看目录及详情，支持 `subject_id` 和 `grade_id` 分别筛选 |
+| `SubjectInfoService.SaveSubjectInfo` | `PUT /api/v1/admin/subject/info` | `subject:catalog:subject` 维护学科及启停状态 |
+| `SubjectGradeService.SaveGrade` | `PUT /api/v1/admin/subject/grade` | `subject:catalog:grade` 维护年级及启停状态 |
+
+保存时省略 `id` 表示新增。传入已有 ID 时更新当前租户的记录。租户与操作人由服务端读取。默认租户的「教师」角色只读，「教学目录管理员」可维护两类记录。其他角色可通过角色管理按需授权。已有开发库的菜单初始化见[迁移说明](backend/migration/assets/v0.0.1/mysql/README.md)。
 
 ## 目录
 
@@ -15,7 +46,7 @@ Kratos Edu 面向老师、家长和学生。项目使用 `kratos-admin` CLI 创�
 │   ├── api/proto
 │   ├── internal/{biz,data,service,server,task,module}
 │   ├── configs
-│   ├── migration/assets/v0.0.1/mysql
+│   ├── migration/assets/v0.0.1/{mysql,postgres}
 │   ├── scripts
 │   └── Makefile
 ├── docs
@@ -36,17 +67,16 @@ Kratos Edu 面向老师、家长和学生。项目使用 `kratos-admin` CLI 创�
 
 ## 启动与验证
 
-本地运行前，按 [后端配置说明](backend/README.md) 准备 MySQL 数据库 `kratos_edu`、Redis 和外部根密钥。只做静态检查和测试可直接安装依赖后执行 `make check`。
+本地运行前，按 [后端配置说明](backend/README.md) 准备 MySQL 或 PostgreSQL 数据库 `kratos_edu`、Redis 和外部根密钥。只做静态检查和测试可直接安装依赖后执行 `make check`。
 
 ```bash
 make -C backend init
 make -C frontend init
 make -C backend run-only
-make -C backend test
-make -C frontend check
+make check
 ```
 
-具体配置位于 `backend/configs`。部署时按实际环境设置数据库、缓存和密钥文件路径。
+具体配置位于 `backend/configs`。部署时按实际环境设置数据库、缓存和密钥文件路径。开发库表结构就绪后在仓库根目录运行 `make gen I18N_OFFLINE=1` 更新模型、协议、服务适配、依赖注入、三端 RPC 和多语言文档。管理端和移动端的运行命令见 [前端 Makefile](frontend/Makefile)。
 
 ## 微信小程序构建
 
@@ -54,10 +84,10 @@ make -C frontend check
 
 | 端 | 微信开发者工具导入目录 |
 | --- | --- |
-| uni-app | `frontend/uni-app/apps/uni-app/dist/build/mp-weixin` |
-| Taro | `frontend/taro-app/apps/taro-app/dist/build/mp-weixin` |
+| uni-app 教师端 | `frontend/uni-app/apps/uni-app/dist/build/mp-weixin` |
+| Taro 家长端 | `frontend/taro-app/apps/taro-app/dist/build/mp-weixin` |
 
-使用配套的移动端底座处理会员分包和默认图片，业务图片优先通过模块导入，不要在宿主重复注册打包插件。发布前在微信开发者工具「代码依赖分析」中检查主包大小和分包引用。
+使用配套的移动端底座处理会员分包和默认图片，业务图片优先通过模块导入，不要在宿主重复注册打包插件。发布时为教师端和家长端分别配置微信 AppID，并在微信开发者工具「代码依赖分析」中检查主包大小和分包引用。
 
 ## Docker 构建与运行
 

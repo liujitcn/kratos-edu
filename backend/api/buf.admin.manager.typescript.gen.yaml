@@ -26,7 +26,7 @@ plugins:
       - outputTypeRegistry=false # 生成类型注册表
       - outputTypeAnnotations=false # 生成类型注解 （static-only, true, optional, false）
       - outputServices=default # 生成服务代码 (default, definitions, grpc-js, nice-grpc, false, none)
-      - outputJsonMethods=false # 生成json方法：toJSON、fromJSON
+      - outputJsonMethods=from-only # 生成json方法：toJSON、fromJSON
       - outputEncodeMethods=false # 生成编码方法：encode、decode
       - outputPartialMethods=false # Message.fromPartial和Message.create方法生成
       - outputClientImpl=false # 生成客户端实现 （grpc-web, false）
@@ -40,13 +40,13 @@ plugins:
       - useMapType=true # 使用Map类型
       - useReadonlyTypes=false # 使用只读类型readonly
       - nestJs=false # 使用nestjs
-      - onlyTypes=false # 只生成类型，如果为true，等价于：outputJsonMethods=false,outputEncodeMethods=false,outputClientImpl=false,nestJs=false
+      - onlyTypes=false # 只生成类型，如果为true，等价于：outputJsonMethods=from-only,outputEncodeMethods=false,outputClientImpl=false,nestJs=false
       - fileSuffix= # 文件后缀
       - enumsAsLiterals=false # 枚举作为文字
       - comments=true # 注释输出
       - exportCommonSymbols=false # 导出公共符号，如果为true，则生成protobufPackage，否则不导出。
       - esModuleInterop=true
-      #      - forceLong=string # 强制long类型为string
+      - forceLong=string # 用十进制字符串保留 int64 标识符精度
       - oneof=unions # oneof生成的类型，如果为unions，则生成联合类型，否则生成交叉类型。
       - stringEnums=false # 枚举项生成的类型，如果为true，则生成字符串，否则生成为整型。
       - useJsonWireFormat=false # 禁用JSON线格式，避免枚举被强制生成字符串形式。

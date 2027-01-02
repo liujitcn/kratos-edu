@@ -1,0 +1,152 @@
+syntax = "proto3";
+
+package manager.admin.v1;
+
+import "buf/validate/validate.proto";
+import "gnostic/openapi/v3/annotations.proto";
+import "google/api/annotations.proto";
+import "manager/admin/v1/exam_candidate.proto";
+import "manager/common/v1/enum.proto";
+import "manager/common/v1/exam_enum.proto";
+
+// 考试场次服务
+service ExamSessionService {
+  // 分页查询考试场次
+  rpc PageExams(PageExamsRequest) returns (PageExamsResponse) {
+    option (google.api.http) = {
+      get: "/api/v1/admin/exam/sessions"
+    };
+  }
+
+  // 查询考试场次
+  rpc GetExam(GetExamRequest) returns (GetExamResponse) {
+    option (google.api.http) = {
+      get: "/api/v1/admin/exam/sessions/{id}"
+    };
+  }
+
+  // 保存考试草稿
+  rpc SaveExam(SaveExamRequest) returns (SaveExamResponse) {
+    option (google.api.http) = {
+      put: "/api/v1/admin/exam/session"
+      body: "*"
+    };
+  }
+
+  // 发布考试并冻结试卷
+  rpc PublishExam(PublishExamRequest) returns (PublishExamResponse) {
+    option (google.api.http) = {
+      post: "/api/v1/admin/exam/sessions/{id}/publish"
+      body: "*"
+    };
+  }
+
+  // 设置考试开放范围
+  rpc ReleaseExam(ReleaseExamRequest) returns (ReleaseExamResponse) {
+    option (google.api.http) = {
+      put: "/api/v1/admin/exam/sessions/{id}/release"
+      body: "*"
+    };
+  }
+}
+
+// 分页查询考试场次请求
+message PageExamsRequest {
+  optional int64 classroom_id = 1 [(gnostic.openapi.v3.property) = {description: "班级ID"}, (buf.validate.field).int64 = {gte: 1}]; // 班级ID
+  optional int64 subject_id = 2 [(gnostic.openapi.v3.property) = {description: "学科ID"}, (buf.validate.field).int64 = {gte: 1}]; // 学科ID
+  optional string date = 3 [(gnostic.openapi.v3.property) = {description: "日期"}, (buf.validate.field).string = {pattern: "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"}]; // 日期
+  optional .manager.common.v1.ExamMode mode = 4 [(gnostic.openapi.v3.property) = {description: "考试方式：枚举【ExamMode】"}, (buf.validate.field).enum = {defined_only: true, not_in: [0]}]; // 考试方式：枚举【ExamMode】
+  optional .manager.common.v1.ExamSessionStatus status = 5 [(gnostic.openapi.v3.property) = {description: "场次状态：枚举【ExamSessionStatus】"}, (buf.validate.field).enum = {defined_only: true, not_in: [0]}]; // 场次状态：枚举【ExamSessionStatus】
+  optional int32 page_num = 101 [(gnostic.openapi.v3.property) = {description: "页码"}, (buf.validate.field).int32 = {gte: 1, lte: 1000000}]; // 页码
+  optional int32 page_size = 102 [(gnostic.openapi.v3.property) = {description: "每页记录数"}, (buf.validate.field).int32 = {gte: 1, lte: 100}]; // 每页记录数
+}
+
+// 分页查询考试场次结果
+message PageExamsResponse {
+  repeated ExamSession items = 1 [(gnostic.openapi.v3.property) = {description: "考试列表"}]; // 考试列表
+  int64 total = 2 [(gnostic.openapi.v3.property) = {description: "总条数"}]; // 总条数
+}
+
+// 查询考试场次请求
+message GetExamRequest {
+  int64 id = 1 [(gnostic.openapi.v3.property) = {description: "记录ID"}, (buf.validate.field).int64 = {gte: 1}]; // 记录ID
+}
+
+// 查询考试场次结果
+message GetExamResponse {
+  ExamSession exam = 1 [(gnostic.openapi.v3.property) = {description: "场次信息"}]; // 场次信息
+  repeated ExamCandidate candidates = 2 [(gnostic.openapi.v3.property) = {description: "考生及补考窗口"}]; // 考生及补考窗口
+}
+
+// 保存考试草稿请求
+message SaveExamRequest {
+  optional int64 id = 1 [(gnostic.openapi.v3.property) = {description: "草稿ID"}, (buf.validate.field).int64 = {gte: 1}]; // 草稿ID
+  optional int32 revision = 2 [(gnostic.openapi.v3.property) = {description: "当前版本"}, (buf.validate.field).int32 = {gte: 1}]; // 当前版本
+  int64 paper_id = 3 [(gnostic.openapi.v3.property) = {description: "试卷ID"}, (buf.validate.field).int64 = {gte: 1}]; // 试卷ID
+  int64 classroom_id = 4 [(gnostic.openapi.v3.property) = {description: "班级ID"}, (buf.validate.field).int64 = {gte: 1}]; // 班级ID
+  string title = 5 [(gnostic.openapi.v3.property) = {description: "名称"}, (buf.validate.field).string = {min_len: 1, max_len: 128, pattern: "(?s).*\\S.*"}]; // 名称
+  .manager.common.v1.ExamMode mode = 6 [(gnostic.openapi.v3.property) = {description: "考试方式：枚举【ExamMode】"}, (buf.validate.field).enum = {defined_only: true, not_in: [0]}]; // 考试方式：枚举【ExamMode】
+  string starts_at = 7 [(gnostic.openapi.v3.property) = {description: "开始时间"}, (buf.validate.field).string = {min_len: 20, max_len: 40}]; // 开始时间
+  string ends_at = 8 [(gnostic.openapi.v3.property) = {description: "结束时间"}, (buf.validate.field).string = {min_len: 20, max_len: 40}]; // 结束时间
+  int32 duration_seconds = 9 [(gnostic.openapi.v3.property) = {description: "考试时长秒"}, (buf.validate.field).int32 = {gte: 0, lte: 86400}]; // 考试时长秒
+  int32 max_attempts = 10 [(gnostic.openapi.v3.property) = {description: "允许次数"}, (buf.validate.field).int32 = {gte: 1, lte: 100}]; // 允许次数
+  string request_id = 11 [(gnostic.openapi.v3.property) = {description: "幂等请求号"}, (buf.validate.field).string = {min_len: 1, max_len: 64, pattern: "(?s).*\\S.*"}]; // 幂等请求号
+}
+
+// 保存考试草稿结果
+message SaveExamResponse {
+  int64 id = 1 [(gnostic.openapi.v3.property) = {description: "记录ID"}]; // 记录ID
+  int32 revision = 2 [(gnostic.openapi.v3.property) = {description: "当前版本"}]; // 当前版本
+  .manager.common.v1.ExamSessionStatus status = 3 [(gnostic.openapi.v3.property) = {description: "场次状态：枚举【ExamSessionStatus】"}]; // 场次状态：枚举【ExamSessionStatus】
+}
+
+// 发布考试并冻结试卷请求
+message PublishExamRequest {
+  int64 id = 1 [(gnostic.openapi.v3.property) = {description: "记录ID"}, (buf.validate.field).int64 = {gte: 1}]; // 记录ID
+  int32 revision = 2 [(gnostic.openapi.v3.property) = {description: "当前版本"}, (buf.validate.field).int32 = {gte: 1}]; // 当前版本
+  repeated int64 roster_ids = 3 [(gnostic.openapi.v3.property) = {description: "指定花名册ID，空列表为全班"}, (buf.validate.field).repeated = {min_items: 0, max_items: 500, unique: true, items: {int64: {gt: 0}}}]; // 指定花名册ID，空列表为全班
+  string request_id = 4 [(gnostic.openapi.v3.property) = {description: "幂等请求号"}, (buf.validate.field).string = {min_len: 1, max_len: 64, pattern: "(?s).*\\S.*"}]; // 幂等请求号
+}
+
+// 发布考试并冻结试卷结果
+message PublishExamResponse {
+  int32 revision = 1 [(gnostic.openapi.v3.property) = {description: "当前版本"}]; // 当前版本
+  int32 count = 2 [(gnostic.openapi.v3.property) = {description: "学生数"}]; // 学生数
+  int32 notify_count = 3 [(gnostic.openapi.v3.property) = {description: "授权家长通知数"}]; // 授权家长通知数
+  int32 offline_count = 4 [(gnostic.openapi.v3.property) = {description: "需线下通知学生数"}]; // 需线下通知学生数
+  .manager.common.v1.ExamSessionStatus status = 5 [(gnostic.openapi.v3.property) = {description: "场次状态：枚举【ExamSessionStatus】"}]; // 场次状态：枚举【ExamSessionStatus】
+}
+
+// 设置考试开放范围请求
+message ReleaseExamRequest {
+  int64 id = 1 [(gnostic.openapi.v3.property) = {description: "记录ID"}, (buf.validate.field).int64 = {gte: 1}]; // 记录ID
+  int32 revision = 2 [(gnostic.openapi.v3.property) = {description: "当前版本"}, (buf.validate.field).int32 = {gte: 1}]; // 当前版本
+  repeated .manager.common.v1.ReleaseFlag release_flags = 3 [(gnostic.openapi.v3.property) = {description: "开放范围：枚举【ReleaseFlag】"}, (buf.validate.field).repeated = {max_items: 3, unique: true, items: {enum: {defined_only: true, not_in: [0]}}}]; // 开放范围：枚举【ReleaseFlag】
+  string request_id = 4 [(gnostic.openapi.v3.property) = {description: "幂等请求号"}, (buf.validate.field).string = {min_len: 1, max_len: 64, pattern: "(?s).*\\S.*"}]; // 幂等请求号
+}
+
+// 设置考试开放范围结果
+message ReleaseExamResponse {
+  int32 revision = 1 [(gnostic.openapi.v3.property) = {description: "当前版本"}]; // 当前版本
+  repeated .manager.common.v1.ReleaseFlag release_flags = 2 [(gnostic.openapi.v3.property) = {description: "生效范围：枚举【ReleaseFlag】"}]; // 生效范围：枚举【ReleaseFlag】
+}
+
+// 考试场次概要
+message ExamSession {
+  int64 id = 1 [(gnostic.openapi.v3.property) = {description: "场次ID"}]; // 场次ID
+  int64 paper_id = 2 [(gnostic.openapi.v3.property) = {description: "试卷ID"}]; // 试卷ID
+  int64 classroom_id = 3 [(gnostic.openapi.v3.property) = {description: "班级ID"}]; // 班级ID
+  int64 teacher_id = 4 [(gnostic.openapi.v3.property) = {description: "老师ID"}]; // 老师ID
+  string title = 5 [(gnostic.openapi.v3.property) = {description: "名称"}]; // 名称
+  .manager.common.v1.ExamMode mode = 6 [(gnostic.openapi.v3.property) = {description: "考试方式：枚举【ExamMode】"}]; // 考试方式：枚举【ExamMode】
+  string starts_at = 7 [(gnostic.openapi.v3.property) = {description: "开始时间"}]; // 开始时间
+  string ends_at = 8 [(gnostic.openapi.v3.property) = {description: "结束时间"}]; // 结束时间
+  int32 duration_seconds = 9 [(gnostic.openapi.v3.property) = {description: "考试时长秒"}]; // 考试时长秒
+  int32 max_attempts = 10 [(gnostic.openapi.v3.property) = {description: "允许次数"}]; // 允许次数
+  .manager.common.v1.ExamSessionStatus status = 11 [(gnostic.openapi.v3.property) = {description: "场次状态：枚举【ExamSessionStatus】"}]; // 场次状态：枚举【ExamSessionStatus】
+  string published_at = 12 [(gnostic.openapi.v3.property) = {description: "发布时间"}]; // 发布时间
+  repeated .manager.common.v1.ReleaseFlag release_flags = 13 [(gnostic.openapi.v3.property) = {description: "开放范围：枚举【ReleaseFlag】"}]; // 开放范围：枚举【ReleaseFlag】
+  int32 revision = 14 [(gnostic.openapi.v3.property) = {description: "当前版本"}]; // 当前版本
+  int64 subject_id = 15 [(gnostic.openapi.v3.property) = {description: "学科ID"}]; // 学科ID
+  int32 candidate_count = 16 [(gnostic.openapi.v3.property) = {description: "考生人数"}]; // 考生人数
+}

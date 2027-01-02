@@ -1,0 +1,37 @@
+syntax = "proto3";
+
+package manager.common.v1;
+
+// 试卷编辑状态。
+enum ExamPaperStatus {
+  EXAM_PAPER_STATUS_UNSPECIFIED = 0; // 未指定
+  EXAM_PAPER_STATUS_DRAFT = 1; // 可编辑
+  EXAM_PAPER_STATUS_FROZEN = 2; // 已冻结
+}
+
+// 考试方式。
+enum ExamMode {
+  EXAM_MODE_UNSPECIFIED = 0; // 未指定
+  EXAM_MODE_PAPER = 1; // 纸质考试
+  EXAM_MODE_ONLINE = 2; // 在线考试
+}
+
+// 考试场次状态。正常时窗结束后另验个人补考资格。
+enum ExamSessionStatus {
+  EXAM_SESSION_STATUS_UNSPECIFIED = 0; // 未指定
+  EXAM_SESSION_STATUS_DRAFT = 1; // 草稿
+  EXAM_SESSION_STATUS_PUBLISHED = 2; // 已发布，等待开考
+  EXAM_SESSION_STATUS_IN_PROGRESS = 3; // 考试中
+  EXAM_SESSION_STATUS_ENDED = 4; // 正常场次已结束
+}
+
+// 单个考生的考试状态。
+enum ExamCandidateStatus {
+  EXAM_CANDIDATE_STATUS_UNSPECIFIED = 0; // 未指定
+  EXAM_CANDIDATE_STATUS_PENDING = 1; // 待考
+  EXAM_CANDIDATE_STATUS_IN_PROGRESS = 2; // 作答中
+  EXAM_CANDIDATE_STATUS_SUBMITTED = 3; // 已交卷
+  EXAM_CANDIDATE_STATUS_GRADED = 4; // 已评
+  EXAM_CANDIDATE_STATUS_ABSENT = 5; // 缺考
+  EXAM_CANDIDATE_STATUS_CANCELLED = 6; // 已取消
+}

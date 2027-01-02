@@ -50,7 +50,7 @@ GORM_GEN_BIN ?= $(or \
 GORM_GEN_CONFIG ?= configs/data.yaml
 GORM_GEN_DATABASE ?=
 # 仅生成本仓库使用的表；新增业务表时同步补充此列表。
-GORM_TABLE ?=
+GORM_TABLE ?= answer_attachment,answer_attempt,answer_grading,answer_item,classroom_application,classroom_guardian,classroom_info,classroom_invite,classroom_member,classroom_student,classroom_student_link,classroom_teacher_subject,exam_candidate,exam_paper,exam_paper_item,exam_session,family_application,family_group,family_guardian,family_invite,family_member,homework_item,homework_recipient,homework_task,practice_item,practice_plan,practice_session,question_bank,question_item,question_rule,question_version,question_version_point,report_class_summary,report_mastery,report_weekly,review_mistake,review_plan,review_record,student_mode_session,student_preference,student_profile,subject_chapter,subject_chapter_point,subject_grade,subject_info,subject_knowledge_point,subject_textbook,task_event,task_request
 PROTO_FILES := $(shell find api/proto -type f -name '*.proto' 2>/dev/null)
 
 # ===== 环境初始化 =====
@@ -148,6 +148,7 @@ ifneq ($(strip $(PROTO_FILES)),)
 		PATH="$(GO_BIN_DIR):$$PATH" buf generate --template buf.gen.yaml
 	@PATH="$(GO_BIN_DIR):$$PATH" find api/gen/go -type f -name '*.go' -exec goimports -w {} +
 	@find api/gen/go -type f -name '*.go' -exec perl -pi -e 's/BaseI18N/BaseI18n/g; s/baseI18N/baseI18n/g; s/I18NTargetType/I18nTargetType/g; s/I18Ns/I18ns/g; s/\bI18N\b/I18n/g' {} +
+	@python3 ../scripts/manager_adapters.py go
 	@echo "==> protobuf Go 代码生成完成"
 else
 	@echo "未发现业务 Proto，跳过 Go 协议生成"

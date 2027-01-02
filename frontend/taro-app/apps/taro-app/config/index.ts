@@ -76,13 +76,17 @@ export default defineConfig<'webpack5'>(async (merge) => {
     ...packageNames.map((name) => [`${name}/static`, resolve(__dirname, '../src/static')]),
     ...Object.entries(packageRoots).map(([name, root]) => [name, resolve(root, 'src')]),
   ])
+  /** 两个平台共用工作区源码和底座弹窗文案适配。 */
   const configureWebpack = (chain: any) => {
     chain.resolve.plugin('tsconfig-paths').use(TsconfigPathsPlugin)
     chain.merge({ resolve: { fallback: { crypto: false } } })
     sourceRoots.forEach((root) => chain.module.rule('script').include.add(root))
+    const modal = chain.module.rule('account-modal').test(/[/\\](settings[/\\]settings|password[/\\]password)\.tsx$/)
+    modal.include.add(resolve(packageRoots['@liujitcn/kratos-taro-app-system'], 'src/views/pagesMember'))
+    modal.enforce('pre').use('account-modal').loader(resolve(__dirname, 'account-modal.cjs'))
   }
   const baseConfig: UserConfigExport<'webpack5'> = {
-    projectName: "taro-app",
+    projectName: "kratos-edu-parent",
     date: "2026-12-29",
     designWidth: 750,
     deviceRatio: { 375: 2, 640: 2.34 / 2, 750: 1, 828: 1.81 / 2 },
@@ -94,7 +98,8 @@ export default defineConfig<'webpack5'>(async (merge) => {
       prebundle: { enable: false },
     },
     compile: { include: sourceRoots },
-    cache: { enable: true },
+    // 生产构建从当前锁文件和环境重新打包，避免沿用旧依赖补丁或测试地址。
+    cache: { enable: mode === 'development' },
     copy: {
       patterns: [
         {
@@ -114,7 +119,11 @@ export default defineConfig<'webpack5'>(async (merge) => {
     },
     alias: aliases,
     mini: {
-      postcss: { pxtransform: { enable: true, config: {} }, cssModules: { enable: false } },
+      postcss: {
+        pxtransform: { enable: true, config: {} },
+        cssModules: { enable: false },
+        './config/weapp-profile.cjs': { enable: platform === 'weapp' },
+      },
       optimizeMainPackage: { enable: true },
       webpackChain(chain) {
         configureWebpack(chain)

@@ -1,0 +1,8 @@
+@use './page.scss' with (
+  $u: 1px
+);
+@use './styles.scss' with (
+  $u: 1px
+);
+
+@include styles.skeleton-motion;

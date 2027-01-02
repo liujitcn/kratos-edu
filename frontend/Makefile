@@ -91,9 +91,13 @@ ifneq ($(strip $(ADMIN_PROTO_FILES)),)
 	@test -n "$(TS_PROTO_BIN)" || (echo "未找到 protoc-gen-ts_proto，请先执行 make init，或全局安装 ts-proto" && exit 1)
 	@cd "$(API_DIR)" && \
 		set -e; for module in $(BUSINESS_MODULES); do \
-		if find "proto/$$module" ! -path "proto/$$module/app/*" -name '*.proto' -type f | grep -q .; then \
-		PATH="$(TS_PROTO_BIN_DIR):$(GO_BIN_DIR):$$PATH" buf generate --template "buf.admin.$$module.typescript.gen.yaml" --path "proto/$$module" --exclude-path "proto/$$module/app"; \
+		if find "proto/$$module" -name '*.proto' -type f | grep -q .; then \
+		( note="../../frontend/admin/packages/modules/$$module/src/rpc/README.md"; \
+		  if test -f "$$note"; then backup=$$(mktemp); cp "$$note" "$$backup"; \
+		    trap 'mkdir -p "$$(dirname "$$note")" && cp "$$backup" "$$note" && rm -f "$$backup"' EXIT; fi; \
+		  PATH="$(TS_PROTO_BIN_DIR):$(GO_BIN_DIR):$$PATH" buf generate --template "buf.admin.$$module.typescript.gen.yaml" --path "proto/$$module" ); \
 		fi; done
+	@python3 ../scripts/manager_adapters.py admin
 	@echo "==> 管理端 TypeScript RPC 代码生成完成"
 else
 	@echo "未发现业务 Proto，跳过 admin RPC 生成"
@@ -112,8 +116,8 @@ ifneq ($(strip $(APP_PROTO_FILES)),)
 	@test -n "$(TS_PROTO_BIN)" || (echo "未找到 protoc-gen-ts_proto，请先执行 make init，或全局安装 ts-proto" && exit 1)
 	@cd "$(API_DIR)" && \
 		set -e; for module in $(BUSINESS_MODULES); do \
-		if find "proto/$$module" ! -path "proto/$$module/admin/*" -name '*.proto' -type f | grep -q .; then \
-		PATH="$(TS_PROTO_BIN_DIR):$(GO_BIN_DIR):$$PATH" buf generate --template "buf.uni-app.$$module.typescript.gen.yaml" --path "proto/$$module" --exclude-path "proto/$$module/admin"; \
+		if find "proto/$$module" -name '*.proto' -type f | grep -q .; then \
+		PATH="$(TS_PROTO_BIN_DIR):$(GO_BIN_DIR):$$PATH" buf generate --template "buf.uni-app.$$module.typescript.gen.yaml" --path "proto/$$module"; \
 		fi; done
 	@echo "==> uni-app TypeScript RPC 代码生成完成"
 else
@@ -127,8 +131,8 @@ ifneq ($(strip $(APP_PROTO_FILES)),)
 	@test -n "$(TS_PROTO_BIN)" || (echo "未找到 protoc-gen-ts_proto，请先执行 make init，或全局安装 ts-proto" && exit 1)
 	@cd "$(API_DIR)" && \
 		set -e; for module in $(BUSINESS_MODULES); do \
-		if find "proto/$$module" ! -path "proto/$$module/admin/*" -name '*.proto' -type f | grep -q .; then \
-		PATH="$(TS_PROTO_BIN_DIR):$(GO_BIN_DIR):$$PATH" buf generate --template "buf.taro-app.$$module.typescript.gen.yaml" --path "proto/$$module" --exclude-path "proto/$$module/admin"; \
+		if find "proto/$$module" -name '*.proto' -type f | grep -q .; then \
+		PATH="$(TS_PROTO_BIN_DIR):$(GO_BIN_DIR):$$PATH" buf generate --template "buf.taro-app.$$module.typescript.gen.yaml" --path "proto/$$module"; \
 		fi; done
 	@echo "==> Taro React TypeScript RPC 代码生成完成"
 else

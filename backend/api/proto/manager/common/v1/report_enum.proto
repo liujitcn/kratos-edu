@@ -1,0 +1,10 @@
+syntax = "proto3";
+
+package manager.common.v1;
+
+// 班级汇总的统计对象。引用整份作业或场次，不引用个人资格。
+enum ReportTargetKind {
+  REPORT_TARGET_KIND_UNSPECIFIED = 0; // 未指定
+  REPORT_TARGET_KIND_HOMEWORK = 1; // 班级作业 homework_task
+  REPORT_TARGET_KIND_EXAM = 2; // 考试场次 exam_session
+}

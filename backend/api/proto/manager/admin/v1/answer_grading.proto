@@ -1,0 +1,82 @@
+syntax = "proto3";
+
+package manager.admin.v1;
+
+import "buf/validate/validate.proto";
+import "gnostic/openapi/v3/annotations.proto";
+import "google/api/annotations.proto";
+import "manager/admin/v1/answer_attempt.proto";
+
+// 答卷评分服务
+service AnswerGradingService {
+  // 获取辅助批改建议
+  rpc SuggestGrading(SuggestGradingRequest) returns (SuggestGradingResponse) {
+    option (google.api.http) = {
+      post: "/api/v1/admin/answer/grading/{id}/suggest"
+      body: "*"
+    };
+  }
+
+  // 确认终判
+  rpc GradeAttempt(GradeAttemptRequest) returns (GradeAttemptResponse) {
+    option (google.api.http) = {
+      post: "/api/v1/admin/answer/grading/{id}/grade"
+      body: "*"
+    };
+  }
+
+  // 保存改判
+  rpc RegradeAttempt(RegradeAttemptRequest) returns (RegradeAttemptResponse) {
+    option (google.api.http) = {
+      post: "/api/v1/admin/answer/grading/{id}/regrade"
+      body: "*"
+    };
+  }
+}
+
+// 获取辅助批改建议请求
+message SuggestGradingRequest {
+  int64 id = 1 [(gnostic.openapi.v3.property) = {description: "记录ID"}, (buf.validate.field).int64 = {gte: 1}]; // 记录ID
+}
+
+// 获取辅助批改建议结果
+message SuggestGradingResponse {
+  string comment = 1 [(gnostic.openapi.v3.property) = {description: "建议评语"}]; // 建议评语
+  repeated GradingResult items = 2 [(gnostic.openapi.v3.property) = {description: "建议判定"}]; // 建议判定
+  repeated int32 review_seqs = 3 [(gnostic.openapi.v3.property) = {description: "需要复核题序"}]; // 需要复核题序
+}
+
+// 确认终判请求
+message GradeAttemptRequest {
+  int64 id = 1 [(gnostic.openapi.v3.property) = {description: "记录ID"}, (buf.validate.field).int64 = {gte: 1}]; // 记录ID
+  int32 expected_grading_version = 2 [(gnostic.openapi.v3.property) = {description: "期望评分版本"}, (buf.validate.field).int32 = {gte: 0}]; // 期望评分版本
+  optional int32 total_score = 3 [(gnostic.openapi.v3.property) = {description: "总分"}, (buf.validate.field).int32 = {gte: 0}]; // 总分
+  repeated GradingResult item_results = 4 [(gnostic.openapi.v3.property) = {description: "逐题结果"}, (buf.validate.field).repeated = {min_items: 0, max_items: 200}]; // 逐题结果
+  string comment = 5 [(gnostic.openapi.v3.property) = {description: "评语"}, (buf.validate.field).string = {min_len: 0, max_len: 4096}]; // 评语
+  string request_id = 6 [(gnostic.openapi.v3.property) = {description: "幂等请求号"}, (buf.validate.field).string = {min_len: 1, max_len: 64, pattern: "(?s).*\\S.*"}]; // 幂等请求号
+}
+
+// 确认终判结果
+message GradeAttemptResponse {
+  int64 attempt_id = 1 [(gnostic.openapi.v3.property) = {description: "答卷ID"}]; // 答卷ID
+  int32 grading_version = 2 [(gnostic.openapi.v3.property) = {description: "评分版本"}]; // 评分版本
+  repeated int32 correction_seqs = 3 [(gnostic.openapi.v3.property) = {description: "建议订正题序"}]; // 建议订正题序
+}
+
+// 保存改判请求
+message RegradeAttemptRequest {
+  int64 id = 1 [(gnostic.openapi.v3.property) = {description: "记录ID"}, (buf.validate.field).int64 = {gte: 1}]; // 记录ID
+  int32 expected_grading_version = 2 [(gnostic.openapi.v3.property) = {description: "期望评分版本"}, (buf.validate.field).int32 = {gte: 0}]; // 期望评分版本
+  optional int32 total_score = 3 [(gnostic.openapi.v3.property) = {description: "总分"}, (buf.validate.field).int32 = {gte: 0}]; // 总分
+  repeated GradingResult item_results = 4 [(gnostic.openapi.v3.property) = {description: "逐题结果"}, (buf.validate.field).repeated = {min_items: 0, max_items: 200}]; // 逐题结果
+  string comment = 5 [(gnostic.openapi.v3.property) = {description: "评语"}, (buf.validate.field).string = {min_len: 0, max_len: 4096}]; // 评语
+  string request_id = 6 [(gnostic.openapi.v3.property) = {description: "幂等请求号"}, (buf.validate.field).string = {min_len: 1, max_len: 64, pattern: "(?s).*\\S.*"}]; // 幂等请求号
+  string change_reason = 7 [(gnostic.openapi.v3.property) = {description: "改判依据"}, (buf.validate.field).string = {min_len: 1, max_len: 255, pattern: "(?s).*\\S.*"}]; // 改判依据
+}
+
+// 保存改判结果
+message RegradeAttemptResponse {
+  int64 attempt_id = 1 [(gnostic.openapi.v3.property) = {description: "答卷ID"}]; // 答卷ID
+  int32 grading_version = 2 [(gnostic.openapi.v3.property) = {description: "评分版本"}]; // 评分版本
+  repeated int32 correction_seqs = 3 [(gnostic.openapi.v3.property) = {description: "建议订正题序"}]; // 建议订正题序
+}

@@ -1,0 +1,32 @@
+syntax = "proto3";
+
+package manager.app.v1;
+
+import "buf/validate/validate.proto";
+import "gnostic/openapi/v3/annotations.proto";
+import "google/api/annotations.proto";
+
+// 监护授权服务
+service FamilyGuardianService {
+  // 调整受邀家长授权
+  rpc SetGuardianChildren(SetGuardianChildrenRequest) returns (SetGuardianChildrenResponse) {
+    option (google.api.http) = {
+      put: "/api/v1/app/family/{id}/guardian"
+      body: "*"
+    };
+  }
+}
+
+// 调整受邀家长授权请求
+message SetGuardianChildrenRequest {
+  int64 id = 1 [(gnostic.openapi.v3.property) = {description: "家庭ID"}, (buf.validate.field).int64.gt = 0]; // 家庭ID
+  int64 member_id = 2 [(gnostic.openapi.v3.property) = {description: "成员ID"}, (buf.validate.field).int64.gt = 0]; // 成员ID
+  repeated int64 student_ids = 3 [(gnostic.openapi.v3.property) = {description: "孩子ID列表"}, (buf.validate.field).repeated = {max_items: 500, unique: true, items: {int64: {gt: 0}}}]; // 孩子ID列表
+}
+
+// 调整受邀家长授权结果
+message SetGuardianChildrenResponse {
+  int64 member_id = 1 [(gnostic.openapi.v3.property) = {description: "成员ID"}]; // 成员ID
+  repeated int64 student_ids = 2 [(gnostic.openapi.v3.property) = {description: "孩子ID列表"}]; // 孩子ID列表
+  int32 revoked_count = 3 [(gnostic.openapi.v3.property) = {description: "撤销授权数量"}]; // 撤销授权数量
+}

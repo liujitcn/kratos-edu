@@ -1,0 +1,69 @@
+syntax = "proto3";
+
+package manager.admin.v1;
+
+import "buf/validate/validate.proto";
+import "gnostic/openapi/v3/annotations.proto";
+import "google/api/annotations.proto";
+import "manager/common/v1/question_enum.proto";
+
+// 题库服务
+service QuestionBankService {
+  // 查询题库
+  rpc PageQuestionBanks(PageQuestionBanksRequest) returns (PageQuestionBanksResponse) {
+    option (google.api.http) = {
+      get: "/api/v1/admin/question/banks"
+    };
+  }
+
+  // 保存题库
+  rpc SaveQuestionBank(SaveQuestionBankRequest) returns (SaveQuestionBankResponse) {
+    option (google.api.http) = {
+      put: "/api/v1/admin/question/bank"
+      body: "*"
+    };
+  }
+}
+
+// 查询题库请求
+message PageQuestionBanksRequest {
+  optional int64 subject_id = 1 [(gnostic.openapi.v3.property) = {description: "学科ID"}, (buf.validate.field).int64.gt = 0]; // 学科ID
+  optional .manager.common.v1.QuestionBankVisibility visibility = 2 [(gnostic.openapi.v3.property) = {description: "可见范围：枚举【QuestionBankVisibility】"}, (buf.validate.field).enum = {defined_only: true, not_in: [0]}]; // 可见范围：枚举【QuestionBankVisibility】
+  optional .manager.common.v1.QuestionBankStatus status = 3 [(gnostic.openapi.v3.property) = {description: "题库状态：枚举【QuestionBankStatus】"}, (buf.validate.field).enum = {defined_only: true, not_in: [0]}]; // 题库状态：枚举【QuestionBankStatus】
+  string keyword = 4 [(gnostic.openapi.v3.property) = {description: "名称"}, (buf.validate.field).string.max_len = 128]; // 名称
+  optional int32 page_num = 101 [(gnostic.openapi.v3.property) = {description: "页码"}, (buf.validate.field).int32 = {gte: 1, lte: 2147483647}]; // 页码
+  optional int32 page_size = 102 [(gnostic.openapi.v3.property) = {description: "每页数量"}, (buf.validate.field).int32 = {gte: 1, lte: 100}]; // 每页数量
+}
+
+// 查询题库结果
+message PageQuestionBanksResponse {
+  repeated QuestionBank items = 1 [(gnostic.openapi.v3.property) = {description: "题库"}]; // 题库
+  int32 total = 2 [(gnostic.openapi.v3.property) = {description: "总数"}]; // 总数
+}
+
+// 保存题库请求
+message SaveQuestionBankRequest {
+  optional int64 id = 1 [(gnostic.openapi.v3.property) = {description: "题库ID"}, (buf.validate.field).int64.gt = 0]; // 题库ID
+  int64 subject_id = 2 [(gnostic.openapi.v3.property) = {description: "学科ID"}, (buf.validate.field).int64.gt = 0]; // 学科ID
+  string name = 3 [(gnostic.openapi.v3.property) = {description: "题库名称"}, (buf.validate.field).string = {min_len: 1, max_len: 128}]; // 题库名称
+  .manager.common.v1.QuestionBankVisibility visibility = 4 [(gnostic.openapi.v3.property) = {description: "可见范围：枚举【QuestionBankVisibility】"}, (buf.validate.field).enum = {defined_only: true, not_in: [0]}]; // 可见范围：枚举【QuestionBankVisibility】
+  .manager.common.v1.QuestionBankStatus status = 5 [(gnostic.openapi.v3.property) = {description: "题库状态：枚举【QuestionBankStatus】"}, (buf.validate.field).enum = {defined_only: true, not_in: [0]}]; // 题库状态：枚举【QuestionBankStatus】
+  int32 revision = 6 [(gnostic.openapi.v3.property) = {description: "修订号"}]; // 修订号
+}
+
+// 保存题库结果
+message SaveQuestionBankResponse {
+  QuestionBank bank = 1 [(gnostic.openapi.v3.property) = {description: "题库"}]; // 题库
+}
+
+// 题库摘要
+message QuestionBank {
+  int64 id = 1 [(gnostic.openapi.v3.property) = {description: "题库ID"}]; // 题库ID
+  int64 subject_id = 2 [(gnostic.openapi.v3.property) = {description: "学科ID"}]; // 学科ID
+  string name = 3 [(gnostic.openapi.v3.property) = {description: "题库名称"}]; // 题库名称
+  .manager.common.v1.QuestionBankVisibility visibility = 4 [(gnostic.openapi.v3.property) = {description: "可见范围：枚举【QuestionBankVisibility】"}]; // 可见范围：枚举【QuestionBankVisibility】
+  .manager.common.v1.QuestionBankStatus status = 5 [(gnostic.openapi.v3.property) = {description: "题库状态：枚举【QuestionBankStatus】"}]; // 题库状态：枚举【QuestionBankStatus】
+  int64 owner_id = 6 [(gnostic.openapi.v3.property) = {description: "所属教师ID"}]; // 所属教师ID
+  int32 revision = 7 [(gnostic.openapi.v3.property) = {description: "修订号"}]; // 修订号
+  bool writable = 8 [(gnostic.openapi.v3.property) = {description: "可写"}]; // 可写
+}

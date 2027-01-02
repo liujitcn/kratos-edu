@@ -1,0 +1,17 @@
+syntax = "proto3";
+
+package manager.common.v1;
+
+import "buf/validate/validate.proto";
+import "gnostic/openapi/v3/annotations.proto";
+
+// 指定唯一的学习任务，服务端从来源推导学习者。
+message TaskRef {
+  oneof target {
+    option (buf.validate.oneof).required = true;
+    int64 practice_session_id = 1 [(gnostic.openapi.v3.property) = {description: "练习记录ID"}, (buf.validate.field).int64.gt = 0]; // 练习记录ID
+    int64 homework_recipient_id = 2 [(gnostic.openapi.v3.property) = {description: "作业接收记录ID"}, (buf.validate.field).int64.gt = 0]; // 作业接收记录ID
+    int64 exam_candidate_id = 3 [(gnostic.openapi.v3.property) = {description: "考生资格ID"}, (buf.validate.field).int64.gt = 0]; // 考生资格ID
+    int64 review_plan_id = 4 [(gnostic.openapi.v3.property) = {description: "复习计划ID"}, (buf.validate.field).int64.gt = 0]; // 复习计划ID
+  }
+}

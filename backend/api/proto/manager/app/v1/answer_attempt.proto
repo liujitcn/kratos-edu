@@ -1,0 +1,119 @@
+syntax = "proto3";
+
+package manager.app.v1;
+
+import "buf/validate/validate.proto";
+import "gnostic/openapi/v3/annotations.proto";
+import "google/api/annotations.proto";
+import "manager/common/v1/answer_enum.proto";
+import "manager/common/v1/question_enum.proto";
+import "manager/common/v1/task_ref.proto";
+
+// 学生答卷服务
+service AnswerAttemptService {
+  // 开始或恢复作答
+  rpc StartAttempt(StartAttemptRequest) returns (StartAttemptResponse) {
+    option (google.api.http) = {
+      post: "/api/v1/app/answer/attempts"
+      body: "*"
+    };
+  }
+
+  // 提交已保存的答卷
+  rpc SubmitAttempt(SubmitAttemptRequest) returns (SubmitAttemptResponse) {
+    option (google.api.http) = {
+      post: "/api/v1/app/answer/attempts/{id}/submit"
+      body: "*"
+    };
+  }
+
+  // 查询答卷反馈
+  rpc GetAttemptFeedback(GetAttemptFeedbackRequest) returns (GetAttemptFeedbackResponse) {
+    option (google.api.http) = {
+      get: "/api/v1/app/answer/attempts/{id}/feedback"
+    };
+  }
+}
+
+// 开始或恢复作答请求
+message StartAttemptRequest {
+  .manager.common.v1.TaskRef task = 1 [(gnostic.openapi.v3.property) = {description: "个人任务资格"}, (buf.validate.field).required = true]; // 个人任务资格
+  string request_id = 2 [(gnostic.openapi.v3.property) = {description: "幂等请求号"}, (buf.validate.field).string = {min_len: 1, max_len: 64, pattern: "(?s).*\\S.*"}]; // 幂等请求号
+}
+
+// 开始或恢复作答结果
+message StartAttemptResponse {
+  int64 attempt_id = 1 [(gnostic.openapi.v3.property) = {description: "答卷ID"}]; // 答卷ID
+  int32 revision = 2 [(gnostic.openapi.v3.property) = {description: "答卷版本"}]; // 答卷版本
+  int32 round_no = 3 [(gnostic.openapi.v3.property) = {description: "轮次"}]; // 轮次
+  string server_time = 4 [(gnostic.openapi.v3.property) = {description: "服务器时间"}]; // 服务器时间
+  optional string deadline_at = 5 [(gnostic.openapi.v3.property) = {description: "截止时间"}]; // 截止时间
+  repeated StudyQuestion items = 6 [(gnostic.openapi.v3.property) = {description: "去答案题单"}]; // 去答案题单
+  bool pending_review = 7 [(gnostic.openapi.v3.property) = {description: "复习答卷是否待自评"}]; // 复习答卷是否待自评
+}
+
+// 提交已保存的答卷请求
+message SubmitAttemptRequest {
+  int64 id = 1 [(gnostic.openapi.v3.property) = {description: "记录ID"}, (buf.validate.field).int64 = {gte: 1}]; // 记录ID
+  int32 revision = 2 [(gnostic.openapi.v3.property) = {description: "当前版本"}, (buf.validate.field).int32 = {gte: 1}]; // 当前版本
+  string request_id = 3 [(gnostic.openapi.v3.property) = {description: "幂等请求号"}, (buf.validate.field).string = {min_len: 1, max_len: 64, pattern: "(?s).*\\S.*"}]; // 幂等请求号
+  optional .manager.common.v1.AnswerVerdict review_verdict = 4 [(gnostic.openapi.v3.property) = {description: "主观错题复习自评判定"}, (buf.validate.field).enum = {in: [1, 2, 3]}]; // 主观错题复习自评判定
+  optional int32 review_score = 5 [(gnostic.openapi.v3.property) = {description: "主观错题复习自评得分"}, (buf.validate.field).int32.gte = 0]; // 主观错题复习自评得分
+}
+
+// 提交已保存的答卷结果
+message SubmitAttemptResponse {
+  AttemptFeedback feedback = 1 [(gnostic.openapi.v3.property) = {description: "当前可见结果"}]; // 当前可见结果
+}
+
+// 查询答卷反馈请求
+message GetAttemptFeedbackRequest {
+  int64 id = 1 [(gnostic.openapi.v3.property) = {description: "记录ID"}, (buf.validate.field).int64 = {gte: 1}]; // 记录ID
+}
+
+// 查询答卷反馈结果
+message GetAttemptFeedbackResponse {
+  AttemptFeedback feedback = 1 [(gnostic.openapi.v3.property) = {description: "当前可见结果"}]; // 当前可见结果
+}
+
+// 答题选项
+message StudyOption {
+  string id = 1 [(gnostic.openapi.v3.property) = {description: "选项标识"}]; // 选项标识
+  string content = 2 [(gnostic.openapi.v3.property) = {description: "选项内容"}]; // 选项内容
+}
+
+// 题面和个人回答
+message StudyQuestion {
+  int32 seq = 1 [(gnostic.openapi.v3.property) = {description: "题序"}]; // 题序
+  .manager.common.v1.QuestionKind kind = 2 [(gnostic.openapi.v3.property) = {description: "题型：枚举【QuestionKind】"}]; // 题型：枚举【QuestionKind】
+  string stem = 3 [(gnostic.openapi.v3.property) = {description: "题干"}]; // 题干
+  repeated StudyOption options = 4 [(gnostic.openapi.v3.property) = {description: "选项"}]; // 选项
+  string material = 5 [(gnostic.openapi.v3.property) = {description: "材料"}]; // 材料
+  int32 max_score = 6 [(gnostic.openapi.v3.property) = {description: "满分"}]; // 满分
+  repeated string response = 7 [(gnostic.openapi.v3.property) = {description: "已保存回答"}]; // 已保存回答
+}
+
+// 已开放的逐题反馈
+message StudyResult {
+  int32 seq = 1 [(gnostic.openapi.v3.property) = {description: "题序"}]; // 题序
+  .manager.common.v1.AnswerVerdict verdict = 2 [(gnostic.openapi.v3.property) = {description: "单题判定：枚举【AnswerVerdict】"}]; // 单题判定：枚举【AnswerVerdict】
+  optional int32 score = 3 [(gnostic.openapi.v3.property) = {description: "得分"}]; // 得分
+  string feedback = 4 [(gnostic.openapi.v3.property) = {description: "教师反馈"}]; // 教师反馈
+  repeated string answer_key = 5 [(gnostic.openapi.v3.property) = {description: "标准答案"}]; // 标准答案
+  string explanation = 6 [(gnostic.openapi.v3.property) = {description: "解析"}]; // 解析
+  StudyQuestion question = 7 [(gnostic.openapi.v3.property) = {description: "原题及回答"}]; // 原题及回答
+}
+
+// 按当前授权筛选后的答卷反馈
+message AttemptFeedback {
+  int64 attempt_id = 1 [(gnostic.openapi.v3.property) = {description: "答卷ID"}]; // 答卷ID
+  .manager.common.v1.AttemptStatus status = 2 [(gnostic.openapi.v3.property) = {description: "答卷状态：枚举【AttemptStatus】"}]; // 答卷状态：枚举【AttemptStatus】
+  int32 round_no = 3 [(gnostic.openapi.v3.property) = {description: "答卷轮次"}]; // 答卷轮次
+  string submitted_at = 4 [(gnostic.openapi.v3.property) = {description: "交卷时间"}]; // 交卷时间
+  optional int32 total_score = 5 [(gnostic.openapi.v3.property) = {description: "已发布总分"}]; // 已发布总分
+  string comment = 6 [(gnostic.openapi.v3.property) = {description: "评语"}]; // 评语
+  repeated StudyResult items = 7 [(gnostic.openapi.v3.property) = {description: "已开放讲评"}]; // 已开放讲评
+  bool score_visible = 8 [(gnostic.openapi.v3.property) = {description: "允许查看成绩"}]; // 允许查看成绩
+  bool feedback_visible = 9 [(gnostic.openapi.v3.property) = {description: "允许查看讲评"}]; // 允许查看讲评
+  int32 revision = 10 [(gnostic.openapi.v3.property) = {description: "答卷版本"}]; // 答卷版本
+}

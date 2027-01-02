@@ -1,0 +1,38 @@
+diff --git a/src/views/pagesMember/profile/profile.tsx b/src/views/pagesMember/profile/profile.tsx
+index 6ec6d3fd29f1249762a8017ce439237579cd886b..8cbf16e9ccf6c8182d6f6ed5c5aafc25efb9a9e4 100644
+--- a/src/views/pagesMember/profile/profile.tsx
++++ b/src/views/pagesMember/profile/profile.tsx
+@@ -124,6 +124,7 @@ export default function ProfilePage() {
+     await uploadAvatar(filePath)
+   }
+ 
++  /** 保存成功并刷新资料后才返回上一页。 */
+   const onSubmit = async () => {
+     if (!requireAuth()) return
+     if (userInfo.email && !EMAIL_PATTERN.test(userInfo.email)) {
+@@ -134,13 +135,18 @@ export default function ProfilePage() {
+       await Taro.showToast({ icon: 'none', title: t('system.profile.id_code_invalid') })
+       return
+     }
+-    await defAuthService.UpdateUserProfile({
+-      user_profile: {
+-        ...userInfo,
+-        user_name: userInfo.user_name?.trim() ? userInfo.user_name : '',
+-      },
+-    })
+-    await useUserStore.getState().getUserProfile()
++    try {
++      await defAuthService.UpdateUserProfile({
++        user_profile: {
++          ...userInfo,
++          user_name: userInfo.user_name?.trim() ? userInfo.user_name : '',
++        },
++      })
++      await useUserStore.getState().getUserProfile()
++    } catch {
++      // 请求层已展示错误，保留资料表单，允许重试。
++      return
++    }
+     await Taro.showToast({ icon: 'success', title: t('system.profile.save_success') })
+     if (navigateBackTimerRef.current) clearTimeout(navigateBackTimerRef.current)
+     navigateBackTimerRef.current = setTimeout(() => void Taro.navigateBack(), 400)

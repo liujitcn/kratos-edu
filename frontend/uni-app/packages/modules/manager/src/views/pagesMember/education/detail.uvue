@@ -1,0 +1,197 @@
+<script setup lang="ts">
+import { onHide, onShow, onUnload } from '@dcloudio/uni-app'
+import { computed, markRaw, reactive } from 'vue'
+import KratosSubmitButton from '@liujitcn/kratos-uni-app-core/components/KratosSubmitButton.uvue'
+import KratosEmpty from '@liujitcn/kratos-uni-app-core/components/KratosEmpty.uvue'
+import KratosNavBar from '@liujitcn/kratos-uni-app-core/components/KratosNavBar.uvue'
+import { useThemeStore } from '@liujitcn/kratos-uni-app-core/stores'
+import { icon, Page, type Block, type Query } from '../../teacher'
+import { createDevice } from '../../../device'
+
+const theme = useThemeStore()
+const dark = computed(() => theme.theme !== 'light')
+// 页面与嵌套表单交给 Vue 跟踪，设备能力由宿主自行维护。
+const page = reactive(new Page(markRaw(createDevice()), 'detail', {}, () => {})) as Page
+
+onShow(() => {
+  const pages = getCurrentPages()
+  const current = pages[pages.length - 1] as { options?: Query }
+  Object.assign(page.query, current?.options ?? {})
+  void page.show()
+})
+onHide(() => page.hide())
+onUnload(() => {
+  page.hide()
+  page.clearPrivate()
+})
+
+/** 更新本页字段，不在输入时触发刷新。 */
+function update(item: Block, value: string) {
+  if (item.field) page.form[item.field] = value
+}
+</script>
+
+<template>
+  <view :class="['edu-page', theme.themeClass]">
+    <KratosNavBar :title="page.title" variant="page" />
+    <view class="edu-body">
+      <view
+        v-if="page.skeletonBlocks"
+        class="edu-skeleton"
+        role="status"
+        :aria-label="page.t('loading')"
+      >
+        <view
+          v-for="(item, index) in page.skeletonBlocks"
+          :key="index"
+          :class="'edu-skeleton-' + item.kind"
+          aria-hidden="true"
+        >
+          <template v-if="item.kind === 'row' || item.kind === 'progress'">
+            <view v-if="item.kind === 'row'" class="edu-skeleton-shape edu-skeleton-icon" />
+            <view class="edu-copy">
+              <view class="edu-skeleton-shape edu-skeleton-title" />
+              <view class="edu-skeleton-shape edu-skeleton-caption" />
+              <view v-if="item.kind === 'progress'" class="edu-skeleton-shape edu-skeleton-track" />
+            </view>
+            <view class="edu-skeleton-shape edu-skeleton-end" />
+          </template>
+          <template v-else-if="item.cells">
+            <view v-for="cell in item.cells" :key="cell" class="edu-skeleton-cell">
+              <view class="edu-skeleton-shape" />
+              <view
+                v-if="item.kind !== 'filters' && item.kind !== 'actions'"
+                class="edu-skeleton-shape"
+              />
+            </view>
+          </template>
+          <template v-else>
+            <view class="edu-skeleton-shape edu-skeleton-title" />
+            <view v-if="item.kind === 'field'" class="edu-skeleton-shape edu-skeleton-caption" />
+          </template>
+        </view>
+      </view>
+      <view v-else class="edu-stack">
+        <text v-if="page.busy && !page.blocks.length" class="edu-note">{{
+          page.t('loading')
+        }}</text>
+        <KratosEmpty v-if="page.failed" :title="page.error">
+          <button class="edu-button primary" @tap="page.show()">
+            {{ page.t('retry') }}
+          </button>
+        </KratosEmpty>
+        <template v-for="(item, index) in page.blocks" :key="index">
+          <KratosEmpty v-if="item.kind === 'empty'" :title="item.text" />
+          <view v-else-if="item.kind === 'field'" class="edu-field">
+            <text class="edu-label">{{ item.text }}</text>
+            <picker
+              v-if="item.input === 'time' || item.input === 'date'"
+              :mode="item.input"
+              :value="page.form[item.field || '']"
+              @change="update(item, String($event.detail.value))"
+            >
+              <view class="edu-input">{{ page.form[item.field || ''] || page.t('select') }}</view>
+            </picker>
+            <textarea
+              v-else-if="item.input === 'textarea'"
+              class="edu-input multi"
+              :maxlength="4096"
+              :value="page.form[item.field || '']"
+              @input="update(item, $event.detail.value)"
+            />
+            <input
+              v-else
+              class="edu-input"
+              :type="item.input === 'digit' ? 'digit' : item.input === 'number' ? 'number' : 'text'"
+              :value="page.form[item.field || '']"
+              @input="update(item, $event.detail.value)"
+            />
+          </view>
+          <view v-else-if="item.kind === 'controls'" class="edu-controls" :class="item.tone">
+            <template v-for="(button, i) in item.controls" :key="i">
+              <KratosSubmitButton
+                v-if="button.submit"
+                :button-class="
+                  'edu-button ' + (button.tone || '') + (button.icon ? ' with-icon' : '')
+                "
+                :disabled="page.busy"
+                :on-submit="() => page.run(button.run)"
+              >
+                <image v-if="button.icon" class="edu-icon" :src="icon(button.icon, dark)" />
+                <text class="edu-caption">{{ button.label }}</text>
+              </KratosSubmitButton>
+              <button
+                v-else
+                class="edu-button"
+                :class="[button.tone, button.icon ? 'with-icon' : '']"
+                :disabled="page.busy"
+                @tap="page.run(button.run)"
+              >
+                <image v-if="button.icon" class="edu-icon" :src="icon(button.icon, dark)" />
+                <text class="edu-caption">{{ button.label }}</text>
+                <text v-if="item.tone === 'days' || item.tone === 'stats'" class="edu-bold">{{
+                  button.value
+                }}</text>
+              </button>
+            </template>
+          </view>
+          <image
+            v-else-if="item.kind === 'image'"
+            class="edu-image"
+            :class="item.tone"
+            mode="aspectFit"
+            :src="dark && item.darkSrc ? item.darkSrc : item.text"
+            :aria-label="item.alt"
+            @tap="page.run(item.run)"
+          />
+          <view v-else-if="item.kind === 'metrics'" class="edu-metrics">
+            <view v-for="metric in item.reportMetrics" :key="metric.label" class="edu-metric">
+              <view class="edu-metric-chart">
+                <image
+                  v-if="metric.chart"
+                  class="edu-metric-ring"
+                  :src="metric.chart"
+                  mode="aspectFit"
+                  aria-hidden="true"
+                />
+                <text class="edu-metric-value">{{ metric.value }}</text>
+              </view>
+              <text class="edu-metric-label">{{ metric.label }}</text>
+              <text class="edu-metric-count">{{ metric.count }}</text>
+              <text class="edu-metric-basis">{{ metric.basis }}</text>
+            </view>
+          </view>
+          <view v-else :class="['edu-' + item.kind, item.tone]" @tap="page.run(item.run)">
+            <image v-if="item.icon" class="edu-icon" :src="icon(item.icon, dark)" />
+            <view class="edu-copy">
+              <text class="edu-text">{{ item.text }}</text>
+              <text v-if="item.detail" class="edu-hint">{{ item.detail }}</text>
+              <view v-if="item.kind === 'meter'" class="edu-track"
+                ><view class="edu-fill" :style="{ width: item.hint + '%' }"
+              /></view>
+              <text v-else-if="item.kind !== 'timer' && item.hint" class="edu-hint">{{
+                item.hint
+              }}</text>
+            </view>
+            <text v-if="item.badge" class="edu-badge">{{ item.badge }}</text>
+            <button
+              v-if="item.action"
+              class="edu-button edu-inline"
+              :disabled="page.busy"
+              @tap.stop="page.run(item.action.run)"
+            >
+              <image v-if="item.action.icon" class="edu-icon" :src="icon(item.action.icon, dark)" />
+              <text class="edu-caption">{{ item.action.label }}</text>
+            </button>
+          </view>
+        </template>
+      </view>
+    </view>
+  </view>
+</template>
+
+<style lang="scss">
+@use '../../teacher/page.scss' with (
+  $u: 1rpx
+);
+</style>

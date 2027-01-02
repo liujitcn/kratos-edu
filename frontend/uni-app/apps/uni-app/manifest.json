@@ -1,9 +1,12 @@
 {
-  "name": "uni-app",
+  "name": "Kratos 教师端",
   "appid": "__UNI__KRATOS_APP",
   "versionName": "1.0.0",
   "versionCode": "100",
   "transformPx": false,
+  "uniStatistics": {
+    "enable": false
+  },
   "uni-app-x": {
     "styleIsolationVersion": 2
   },

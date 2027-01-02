@@ -1,0 +1,46 @@
+syntax = "proto3";
+
+package manager.admin.v1;
+
+import "buf/validate/validate.proto";
+import "gnostic/openapi/v3/annotations.proto";
+import "google/api/annotations.proto";
+
+// 教材章节服务
+service SubjectChapterService {
+  // 保存教材章节
+  rpc SaveChapter(SaveChapterRequest) returns (SaveChapterResponse) {
+    option (google.api.http) = {
+      put: "/api/v1/admin/subject/chapter"
+      body: "*"
+    };
+  }
+}
+
+// 保存教材章节请求
+message SaveChapterRequest {
+  optional int64 id = 1 [(gnostic.openapi.v3.property) = {description: "章节ID"}, (buf.validate.field).int64.gt = 0]; // 章节ID
+  int64 textbook_id = 2 [(gnostic.openapi.v3.property) = {description: "教材ID"}, (buf.validate.field).int64.gt = 0]; // 教材ID
+  int64 parent_id = 3 [(gnostic.openapi.v3.property) = {description: "父章节ID"}]; // 父章节ID
+  string name = 4 [(gnostic.openapi.v3.property) = {description: "章节名称"}, (buf.validate.field).string = {min_len: 1, max_len: 128}]; // 章节名称
+  int32 sort_no = 5 [(gnostic.openapi.v3.property) = {description: "顺序"}]; // 顺序
+  bool enabled = 6 [(gnostic.openapi.v3.property) = {description: "是否启用"}]; // 是否启用
+  repeated int64 point_ids = 7 [(gnostic.openapi.v3.property) = {description: "知识点列表"}, (buf.validate.field).repeated = {max_items: 100, items: {int64: {gt: 0}}, unique: true}]; // 知识点列表
+}
+
+// 保存教材章节结果
+message SaveChapterResponse {
+  Chapter chapter = 1 [(gnostic.openapi.v3.property) = {description: "教材章节"}]; // 教材章节
+}
+
+// 教材章节
+message Chapter {
+  int64 id = 1 [(gnostic.openapi.v3.property) = {description: "章节ID"}]; // 章节ID
+  int64 textbook_id = 2 [(gnostic.openapi.v3.property) = {description: "教材ID"}]; // 教材ID
+  int64 parent_id = 3 [(gnostic.openapi.v3.property) = {description: "父章节ID"}]; // 父章节ID
+  string name = 4 [(gnostic.openapi.v3.property) = {description: "章节名称"}]; // 章节名称
+  int32 sort_no = 5 [(gnostic.openapi.v3.property) = {description: "顺序"}]; // 顺序
+  bool enabled = 6 [(gnostic.openapi.v3.property) = {description: "是否启用"}]; // 是否启用
+  repeated int64 point_ids = 7 [(gnostic.openapi.v3.property) = {description: "知识点列表"}]; // 知识点列表
+  string updated_at = 8 [(gnostic.openapi.v3.property) = {description: "更新时间"}]; // 更新时间
+}

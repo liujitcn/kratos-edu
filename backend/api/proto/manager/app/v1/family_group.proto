@@ -1,0 +1,140 @@
+syntax = "proto3";
+
+package manager.app.v1;
+
+import "buf/validate/validate.proto";
+import "gnostic/openapi/v3/annotations.proto";
+import "google/api/annotations.proto";
+import "manager/app/v1/family_application.proto";
+import "manager/app/v1/student_profile.proto";
+import "manager/common/v1/enum.proto";
+import "manager/common/v1/family_enum.proto";
+
+// 家庭服务
+service FamilyGroupService {
+  // 查询当前家庭或本人待审申请
+  rpc GetCurrentFamily(GetCurrentFamilyRequest) returns (GetCurrentFamilyResponse) {
+    option (google.api.http) = {
+      get: "/api/v1/app/family"
+    };
+  }
+
+  // 创建家庭
+  rpc CreateFamily(CreateFamilyRequest) returns (CreateFamilyResponse) {
+    option (google.api.http) = {
+      post: "/api/v1/app/family"
+      body: "*"
+    };
+  }
+
+  // 查询家庭详情
+  rpc GetFamily(GetFamilyRequest) returns (GetFamilyResponse) {
+    option (google.api.http) = {
+      get: "/api/v1/app/family/{id}"
+    };
+  }
+
+  // 更新家庭资料
+  rpc UpdateFamily(UpdateFamilyRequest) returns (UpdateFamilyResponse) {
+    option (google.api.http) = {
+      put: "/api/v1/app/family/{id}"
+      body: "*"
+    };
+  }
+
+  // 解散家庭
+  rpc DissolveFamily(DissolveFamilyRequest) returns (DissolveFamilyResponse) {
+    option (google.api.http) = {
+      post: "/api/v1/app/family/{id}/dissolve"
+      body: "*"
+    };
+  }
+}
+
+// 当前家庭及本人获准的孩子
+message FamilySummary {
+  int64 id = 1 [(gnostic.openapi.v3.property) = {description: "家庭ID"}]; // 家庭ID
+  string name = 2 [(gnostic.openapi.v3.property) = {description: "名称"}]; // 名称
+  int64 owner_id = 3 [(gnostic.openapi.v3.property) = {description: "创建人ID"}]; // 创建人ID
+  string timezone = 4 [(gnostic.openapi.v3.property) = {description: "时区"}]; // 时区
+  .manager.common.v1.Status status = 5 [(gnostic.openapi.v3.property) = {description: "家庭状态：枚举【Status】"}]; // 家庭状态：枚举【Status】
+  int32 revision = 6 [(gnostic.openapi.v3.property) = {description: "当前版本"}]; // 当前版本
+  int64 member_id = 7 [(gnostic.openapi.v3.property) = {description: "成员ID"}]; // 成员ID
+  .manager.common.v1.FamilyMemberRole role = 8 [(gnostic.openapi.v3.property) = {description: "本人角色：枚举【FamilyMemberRole】"}]; // 本人角色：枚举【FamilyMemberRole】
+  repeated ChildSummary children = 9 [(gnostic.openapi.v3.property) = {description: "孩子列表"}]; // 孩子列表
+  string owner_name = 10 [(gnostic.openapi.v3.property) = {description: "创建人昵称"}]; // 创建人昵称
+}
+
+// 有效家庭成员摘要
+message FamilyMember {
+  int64 member_id = 1 [(gnostic.openapi.v3.property) = {description: "成员ID"}]; // 成员ID
+  int64 user_id = 2 [(gnostic.openapi.v3.property) = {description: "家长ID"}]; // 家长ID
+  .manager.common.v1.FamilyMemberRole role = 3 [(gnostic.openapi.v3.property) = {description: "成员角色：枚举【FamilyMemberRole】"}]; // 成员角色：枚举【FamilyMemberRole】
+  string joined_at = 4 [(gnostic.openapi.v3.property) = {description: "加入时间"}]; // 加入时间
+  string nickname = 5 [(gnostic.openapi.v3.property) = {description: "昵称"}]; // 昵称
+  repeated int64 student_ids = 6 [(gnostic.openapi.v3.property) = {description: "孩子ID列表"}]; // 孩子ID列表
+}
+
+// 查询当前家庭或本人待审申请请求
+message GetCurrentFamilyRequest {}
+
+// 查询当前家庭或本人待审申请结果
+message GetCurrentFamilyResponse {
+  oneof result {
+    FamilySummary family = 1 [(gnostic.openapi.v3.property) = {description: "当前家庭"}]; // 当前家庭
+    FamilyApplication pending_application = 2 [(gnostic.openapi.v3.property) = {description: "本人待审申请"}]; // 本人待审申请
+  }
+  bool is_teacher = 3 [(gnostic.openapi.v3.property) = {description: "是否具有老师身份"}]; // 是否具有老师身份
+}
+
+// 创建家庭请求
+message CreateFamilyRequest {
+  string name = 1 [(gnostic.openapi.v3.property) = {description: "名称"}, (buf.validate.field).string = {min_len: 1, max_len: 128, pattern: ".*\\S.*"}]; // 名称
+  string timezone = 2 [(gnostic.openapi.v3.property) = {description: "时区"}, (buf.validate.field).string = {min_len: 1, max_len: 64, pattern: ".*\\S.*"}]; // 时区
+  string request_id = 3 [(gnostic.openapi.v3.property) = {description: "请求号"}, (buf.validate.field).string = {min_len: 1, max_len: 64, pattern: ".*\\S.*"}]; // 请求号
+}
+
+// 创建家庭结果
+message CreateFamilyResponse {
+  FamilySummary family = 1 [(gnostic.openapi.v3.property) = {description: "新建家庭"}]; // 新建家庭
+  int64 member_id = 2 [(gnostic.openapi.v3.property) = {description: "成员ID"}]; // 成员ID
+}
+
+// 查询家庭详情请求
+message GetFamilyRequest {
+  int64 id = 1 [(gnostic.openapi.v3.property) = {description: "家庭ID"}, (buf.validate.field).int64.gt = 0]; // 家庭ID
+}
+
+// 查询家庭详情结果
+message GetFamilyResponse {
+  FamilySummary family = 1 [(gnostic.openapi.v3.property) = {description: "家庭信息"}]; // 家庭信息
+  repeated FamilyMember members = 2 [(gnostic.openapi.v3.property) = {description: "成员列表"}]; // 成员列表
+  int32 pending_count = 3 [(gnostic.openapi.v3.property) = {description: "待审数量"}]; // 待审数量
+}
+
+// 更新家庭资料请求
+message UpdateFamilyRequest {
+  int64 id = 1 [(gnostic.openapi.v3.property) = {description: "家庭ID"}, (buf.validate.field).int64.gt = 0]; // 家庭ID
+  string name = 2 [(gnostic.openapi.v3.property) = {description: "名称"}, (buf.validate.field).string = {min_len: 1, max_len: 128, pattern: ".*\\S.*"}]; // 名称
+  string timezone = 3 [(gnostic.openapi.v3.property) = {description: "时区"}, (buf.validate.field).string = {min_len: 1, max_len: 64, pattern: ".*\\S.*"}]; // 时区
+  int32 revision = 4 [(gnostic.openapi.v3.property) = {description: "当前版本"}, (buf.validate.field).int32.gt = 0]; // 当前版本
+}
+
+// 更新家庭资料结果
+message UpdateFamilyResponse {
+  FamilySummary family = 1 [(gnostic.openapi.v3.property) = {description: "家庭信息"}]; // 家庭信息
+}
+
+// 解散家庭请求
+message DissolveFamilyRequest {
+  int64 id = 1 [(gnostic.openapi.v3.property) = {description: "家庭ID"}, (buf.validate.field).int64.gt = 0]; // 家庭ID
+  string name = 2 [(gnostic.openapi.v3.property) = {description: "名称"}, (buf.validate.field).string = {min_len: 1, max_len: 128, pattern: ".*\\S.*"}]; // 名称
+  int32 revision = 3 [(gnostic.openapi.v3.property) = {description: "当前版本"}, (buf.validate.field).int32.gt = 0]; // 当前版本
+}
+
+// 解散家庭结果
+message DissolveFamilyResponse {
+  int64 id = 1 [(gnostic.openapi.v3.property) = {description: "记录ID"}]; // 记录ID
+  int32 revision = 2 [(gnostic.openapi.v3.property) = {description: "当前版本"}]; // 当前版本
+  int32 revoked_count = 3 [(gnostic.openapi.v3.property) = {description: "撤销授权数量"}]; // 撤销授权数量
+}

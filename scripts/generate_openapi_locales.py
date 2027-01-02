@@ -219,6 +219,9 @@ def build_i18ns(
         if source in source_values:
             register_i18n(i18ns, source, target)
     for source in sorted(source_values):
+        # 已有业务译文优先，避免通用分词把“创建者ID”等术语拆开重译。
+        if source in i18ns:
+            continue
         target = target_messages.get(source)
         local = local_translate(source, target_locale) if target_locale in {"en-US", "ja-JP"} else source
         local_is_complete = local != source and (

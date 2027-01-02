@@ -1,0 +1,24 @@
+syntax = "proto3";
+
+package manager.common.v1;
+
+// 班级作业状态。成绩和讲评开放范围单独记录。
+enum HomeworkStatus {
+  HOMEWORK_STATUS_UNSPECIFIED = 0; // 未指定
+  HOMEWORK_STATUS_DRAFT = 1; // 草稿
+  HOMEWORK_STATUS_PUBLISHED = 2; // 已发布
+  HOMEWORK_STATUS_CLOSED = 3; // 已停止收取
+  HOMEWORK_STATUS_ARCHIVED = 4; // 已归档
+}
+
+// 每名学生的作业接收状态。沿用照片代交响应的待批和待复核编号。
+enum ReceiptStatus {
+  RECEIPT_STATUS_UNSPECIFIED = 0; // 未指定
+  RECEIPT_STATUS_WAITING_GRADE = 1; // 已收待批
+  RECEIPT_STATUS_WAITING_RECHECK = 2; // 订正已交，待复核
+  RECEIPT_STATUS_PENDING = 3; // 待交
+  RECEIPT_STATUS_RESUBMISSION_REQUIRED = 4; // 待重交
+  RECEIPT_STATUS_CORRECTION_REQUIRED = 5; // 待订正
+  RECEIPT_STATUS_COMPLETED = 6; // 已完成
+  RECEIPT_STATUS_CANCELLED = 7; // 已取消
+}

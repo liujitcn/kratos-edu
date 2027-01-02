@@ -14,7 +14,7 @@ SCRIPT_DIR = Path(__file__).resolve().parent
 ROOT = SCRIPT_DIR.parent
 sys.path.insert(0, str(SCRIPT_DIR))
 
-from generate_locale_drafts import parse_primary_i18n_sources  # noqa: E402
+from generate_locale_drafts import parse_primary_i18n_sources, postgres_i18n  # noqa: E402
 from sync_locales import (  # noqa: E402
     DEFAULT_LOCALE,
     LOCALE_DIRECTORIES,
@@ -24,6 +24,7 @@ from sync_locales import (  # noqa: E402
 
 
 LOCALE_PATTERN = re.compile(r"^[A-Za-z]{2,3}(?:-[A-Za-z0-9]{2,8})*$")
+TARGET_KEY_PATTERN = re.compile(r"^[a-z][a-z0-9_]*(?:\.[a-z][a-z0-9_]*)+$")
 SQL_FILE_PATTERN = re.compile(r"^i18n\.(?P<locale>[^.]+)\.up\.sql$")
 SQL_INSERT_PREFIX = "INSERT IGNORE INTO `base_i18n`"
 OPENAPI_LOCALIZED_FIELD_PATTERN = re.compile(
@@ -101,9 +102,9 @@ def parse_sql_values(line: str) -> list[str | None] | None:
     return values
 
 
-def parse_sql_records(path: Path) -> list[tuple[int, int, str, str]]:
+def parse_sql_records(path: Path) -> list[tuple[str, int, str, str]]:
     """读取一个 i18n SQL 文件中的翻译记录。"""
-    records: list[tuple[int, int, str, str]] = []
+    records: list[tuple[str, int, str, str]] = []
     for line_number, line in enumerate(path.read_text(encoding="utf-8").splitlines(), start=1):
         if SQL_INSERT_PREFIX not in line:
             continue
@@ -111,15 +112,17 @@ def parse_sql_records(path: Path) -> list[tuple[int, int, str, str]]:
         if values is None or len(values) != 4:
             raise VerificationError(f"{path}:{line_number} 的 base_i18n INSERT 格式无效")
         try:
-            target_type = int(values[0] or "")
+            target_key = str(values[0] or "")
             target_id = int(values[1] or "")
         except ValueError as error:
             raise VerificationError(f"{path}:{line_number} 的翻译目标编号无效") from error
+        if not TARGET_KEY_PATTERN.fullmatch(target_key):
+            raise VerificationError(f"{path}:{line_number} 的翻译目标键格式无效")
         locale = str(values[2] or "")
         name = str(values[3] or "")
         if not locale:
             raise VerificationError(f"{path}:{line_number} 的翻译语言为空")
-        records.append((target_type, target_id, locale, name))
+        records.append((target_key, target_id, locale, name))
     if not records:
         raise VerificationError(f"SQL 文件没有 base_i18n 翻译记录: {path}")
     return records
@@ -148,17 +151,26 @@ def verify_sql(locales: list[str], source_locale: str) -> None:
             raise VerificationError(f"SQL 文件名不是 i18n.<locale>.up.sql: {path}")
         groups.setdefault(path.parent, {})[match.group("locale")] = path
 
-    if not groups:
-        return
+    initial = migration_root / "v0.0.1/mysql"
+    if expected_locales and initial not in groups:
+        raise VerificationError(f"{initial} 缺少初始化翻译 SQL")
 
-    covered_locales: set[str] = set()
-    covered_keys: set[tuple[int, int]] = set()
+    covered_keys: set[tuple[str, int]] = set()
     for directory, files in sorted(groups.items(), key=lambda item: str(item[0])):
+        postgres = directory.parent / "postgres"
+        if postgres.is_dir() or directory.parent.name == "v0.0.1":
+            if {path.name for path in postgres.glob("i18n.*.up.sql")} != {path.name for path in files.values()}:
+                raise VerificationError(f"{directory} 与 {postgres} 的语言 SQL 文件集合不一致")
+            for path in files.values():
+                expected = postgres_i18n(path.read_text(encoding="utf-8").splitlines())
+                if (postgres / path.name).read_text(encoding="utf-8") != expected:
+                    raise VerificationError(f"{postgres / path.name} 与 MySQL 翻译内容或顺序不一致")
         actual_locales = set(files)
         extra = sorted(actual_locales - expected_locales)
         if extra:
             raise VerificationError(f"{directory} 包含未注册语言 SQL: {', '.join(extra)}")
-        covered_locales.update(actual_locales)
+        if directory == initial and expected_locales - actual_locales:
+            raise VerificationError(f"{directory} 缺少翻译 SQL: {sorted(expected_locales - actual_locales)}")
 
         reference_locale = SQL_SOURCE_LOCALE if SQL_SOURCE_LOCALE in files else sorted(files)[0]
         reference_records = parse_sql_records(files[reference_locale])
@@ -178,26 +190,24 @@ def verify_sql(locales: list[str], source_locale: str) -> None:
                     f"{path} 与 {files[reference_locale]} 的翻译目标集合不一致: "
                     f"缺少 {missing_keys[:5]}，多出 {extra_keys[:5]}"
                 )
+            if [row[:2] for row in records] != [row[:2] for row in reference_records]:
+                raise VerificationError(f"{path} 与 {files[reference_locale]} 的翻译目标顺序不一致")
             invalid_locales = sorted({item[2] for item in records if item[2] != locale})
             if invalid_locales:
                 raise VerificationError(f"{path} 包含错误的 locale: {', '.join(invalid_locales)}")
 
-    missing_locales = sorted(expected_locales - covered_locales)
-    if missing_locales:
-        raise VerificationError(f"迁移目录缺少当前语言的 SQL 翻译: {', '.join(missing_locales)}")
-
-    default_translatable_keys: set[tuple[int, int]] = set()
+    default_translatable_keys: set[tuple[str, int]] = set()
     for default_data in migration_root.glob("*/mysql/default_data.up.sql"):
         default_translatable_keys.update(
-            (target_type, target_id)
-            for (target_type, target_id), value in parse_primary_i18n_sources(default_data).items()
-            if target_type in {2, 3, 4, 5, 6} and value
+            (target_key, target_id)
+            for (target_key, target_id), value in parse_primary_i18n_sources(default_data).items()
+            if target_key != "base_config.value" and value
         )
     missing_translations = sorted(default_translatable_keys - covered_keys)
     if missing_translations:
         raise VerificationError(
             "默认数据缺少国际化 SQL 翻译: "
-            + ", ".join(f"({target_type}, {target_id})" for target_type, target_id in missing_translations)
+            + ", ".join(f"({target_key}, {target_id})" for target_key, target_id in missing_translations)
         )
 
 

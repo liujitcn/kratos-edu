@@ -1,0 +1,119 @@
+<script setup lang="ts">
+import { onHide, onShow, onUnload } from '@dcloudio/uni-app'
+import { computed, markRaw, reactive } from 'vue'
+import KratosEmpty from '@liujitcn/kratos-uni-app-core/components/KratosEmpty.uvue'
+import KratosNavBar from '@liujitcn/kratos-uni-app-core/components/KratosNavBar.uvue'
+import { useThemeStore } from '@liujitcn/kratos-uni-app-core/stores'
+import { icon, Page, type Block, type Query } from '../../teacher'
+import { createDevice } from '../../../device'
+
+const theme = useThemeStore()
+const dark = computed(() => theme.theme !== 'light')
+// 页面与嵌套表单交给 Vue 跟踪，设备能力由宿主自行维护。
+const page = reactive(new Page(markRaw(createDevice()), 'learn', {}, () => {})) as Page
+
+onShow(() => {
+  const pages = getCurrentPages()
+  const current = pages[pages.length - 1] as { options?: Query }
+  Object.assign(page.query, current?.options ?? {})
+  void page.show()
+})
+onHide(() => page.hide())
+onUnload(() => {
+  page.hide()
+  page.clearPrivate()
+})
+
+/** 更新本页字段，不在输入时触发刷新。 */
+function update(item: Block, value: string) {
+  if (item.field) page.form[item.field] = value
+}
+</script>
+
+<template>
+  <view :class="['edu-page', theme.themeClass]">
+    <KratosNavBar :title="page.title" variant="tab" />
+    <view class="edu-body edu-root">
+      <view class="edu-stack">
+        <text v-if="page.busy && !page.blocks.length" class="edu-note">{{
+          page.t('loading')
+        }}</text>
+        <KratosEmpty v-if="page.failed" :title="page.error">
+          <button class="edu-button primary" @tap="page.show()">
+            {{ page.t('retry') }}
+          </button>
+        </KratosEmpty>
+        <template v-for="(item, index) in page.blocks" :key="index">
+          <KratosEmpty v-if="item.kind === 'empty'" :title="item.text" />
+          <view v-else-if="item.kind === 'field'" class="edu-field">
+            <text class="edu-label">{{ item.text }}</text>
+            <picker
+              mode="date"
+              :value="page.form[item.field || '']"
+              @change="update(item, String($event.detail.value))"
+            >
+              <view class="edu-input">{{ page.form[item.field || ''] || page.t('select') }}</view>
+            </picker>
+          </view>
+          <view v-else-if="item.kind === 'controls'" class="edu-controls" :class="item.tone">
+            <template v-for="(button, i) in item.controls" :key="i">
+              <button
+                class="edu-button"
+                :class="[button.tone, button.icon ? 'with-icon' : '']"
+                :disabled="page.busy"
+                @tap="page.run(button.run)"
+              >
+                <image v-if="button.icon" class="edu-icon" :src="icon(button.icon, dark)" />
+                <text class="edu-caption">{{ button.label }}</text>
+              </button>
+            </template>
+          </view>
+          <image
+            v-else-if="item.kind === 'image'"
+            class="edu-image"
+            :class="item.tone"
+            mode="aspectFit"
+            :src="dark && item.darkSrc ? item.darkSrc : item.text"
+            :aria-label="item.alt"
+            @tap="page.run(item.run)"
+          />
+          <view v-else-if="item.kind === 'metrics'" class="edu-metrics">
+            <view v-for="metric in item.reportMetrics" :key="metric.label" class="edu-metric">
+              <view class="edu-metric-chart">
+                <image
+                  v-if="metric.chart"
+                  class="edu-metric-ring"
+                  :src="metric.chart"
+                  mode="aspectFit"
+                  aria-hidden="true"
+                />
+                <text class="edu-metric-value">{{ metric.value }}</text>
+              </view>
+              <text class="edu-metric-label">{{ metric.label }}</text>
+              <text class="edu-metric-count">{{ metric.count }}</text>
+              <text class="edu-metric-basis">{{ metric.basis }}</text>
+            </view>
+          </view>
+          <view v-else :class="['edu-' + item.kind, item.tone]" @tap="page.run(item.run)">
+            <image v-if="item.icon" class="edu-icon" :src="icon(item.icon, dark)" />
+            <view class="edu-copy">
+              <text class="edu-text">{{ item.text }}</text>
+              <text v-if="item.detail" class="edu-hint">{{ item.detail }}</text>
+              <view v-if="item.kind === 'meter'" class="edu-track"
+                ><view class="edu-fill" :style="{ width: item.hint + '%' }"
+              /></view>
+              <text v-else-if="item.hint" class="edu-hint">{{ item.hint }}</text>
+            </view>
+            <text v-if="item.badge" class="edu-badge">{{ item.badge }}</text>
+          </view>
+        </template>
+      </view>
+    </view>
+  </view>
+</template>
+
+<style lang="scss">
+@use '../../teacher/page.scss' with (
+  $u: 1rpx
+);
+</style>

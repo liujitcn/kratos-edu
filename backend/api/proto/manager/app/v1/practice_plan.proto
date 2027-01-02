@@ -1,0 +1,119 @@
+syntax = "proto3";
+
+package manager.app.v1;
+
+import "buf/validate/validate.proto";
+import "gnostic/openapi/v3/annotations.proto";
+import "google/api/annotations.proto";
+import "manager/common/v1/practice_enum.proto";
+import "manager/common/v1/question_enum.proto";
+
+// 练习计划服务
+service PracticePlanService {
+  // 安排家庭练习
+  rpc CreatePracticePlan(CreatePracticePlanRequest) returns (CreatePracticePlanResponse) {
+    option (google.api.http) = {
+      post: "/api/v1/app/practice/plans"
+      body: "*"
+    };
+  }
+
+  // 查询练习与完成情况
+  rpc PagePracticePlans(PagePracticePlansRequest) returns (PagePracticePlansResponse) {
+    option (google.api.http) = {
+      get: "/api/v1/app/practice/plans"
+    };
+  }
+
+  // 调整未来练习
+  rpc UpdatePracticePlan(UpdatePracticePlanRequest) returns (UpdatePracticePlanResponse) {
+    option (google.api.http) = {
+      put: "/api/v1/app/practice/plans/{id}"
+      body: "*"
+    };
+  }
+}
+
+// 安排家庭练习请求
+message CreatePracticePlanRequest {
+  int64 student_id = 1 [(gnostic.openapi.v3.property) = {description: "孩子ID"}, (buf.validate.field).int64.gt = 0]; // 孩子ID
+  int64 subject_id = 2 [(gnostic.openapi.v3.property) = {description: "学科ID"}, (buf.validate.field).int64.gt = 0]; // 学科ID
+  repeated int64 point_ids = 3 [(gnostic.openapi.v3.property) = {description: "知识点"}, (buf.validate.field).repeated = {max_items: 100, items: {int64: {gt: 0}}, unique: true}]; // 知识点
+  int32 item_count = 4 [(gnostic.openapi.v3.property) = {description: "题量"}, (buf.validate.field).int32 = {gte: 1, lte: 100}]; // 题量
+  .manager.common.v1.PracticeRecurrence recurrence = 5 [(gnostic.openapi.v3.property) = {description: "重复周期：枚举【PracticeRecurrence】"}, (buf.validate.field).enum = {defined_only: true, not_in: [0]}]; // 重复周期：枚举【PracticeRecurrence】
+  string end_date = 6 [(gnostic.openapi.v3.property) = {description: "结束日期"}, (buf.validate.field).string.max_len = 10]; // 结束日期
+  string due_time = 7 [(gnostic.openapi.v3.property) = {description: "截止时刻"}, (buf.validate.field).string.max_len = 5]; // 截止时刻
+  string start_date = 8 [(gnostic.openapi.v3.property) = {description: "开始日期"}, (buf.validate.field).string = {min_len: 1, max_len: 10}]; // 开始日期
+  .manager.common.v1.PracticeSource source = 9 [(gnostic.openapi.v3.property) = {description: "练习来源：枚举【PracticeSource】"}, (buf.validate.field).enum = {defined_only: true, not_in: [0]}]; // 练习来源：枚举【PracticeSource】
+  optional .manager.common.v1.QuestionKind kind = 10 [(gnostic.openapi.v3.property) = {description: "题型：枚举【QuestionKind】"}, (buf.validate.field).enum = {defined_only: true, not_in: [0]}]; // 题型：枚举【QuestionKind】
+  optional .manager.common.v1.QuestionDifficulty difficulty = 11 [(gnostic.openapi.v3.property) = {description: "难度：枚举【QuestionDifficulty】"}, (buf.validate.field).enum = {defined_only: true, not_in: [0]}]; // 难度：枚举【QuestionDifficulty】
+  optional int64 rule_id = 12 [(gnostic.openapi.v3.property) = {description: "规则ID"}, (buf.validate.field).int64.gt = 0]; // 规则ID
+  string request_id = 13 [(gnostic.openapi.v3.property) = {description: "请求编号"}, (buf.validate.field).string = {min_len: 1, max_len: 64}]; // 请求编号
+}
+
+// 安排家庭练习结果
+message CreatePracticePlanResponse {
+  PracticePlan plan = 1 [(gnostic.openapi.v3.property) = {description: "计划"}]; // 计划
+  int64 session_id = 2 [(gnostic.openapi.v3.property) = {description: "首份练习ID"}]; // 首份练习ID
+}
+
+// 查询练习与完成情况请求
+message PagePracticePlansRequest {
+  int64 student_id = 1 [(gnostic.openapi.v3.property) = {description: "孩子ID"}, (buf.validate.field).int64.gt = 0]; // 孩子ID
+  string date = 2 [(gnostic.openapi.v3.property) = {description: "日期"}, (buf.validate.field).string.max_len = 10]; // 日期
+  optional .manager.common.v1.PracticePlanStatus status = 3 [(gnostic.openapi.v3.property) = {description: "计划状态：枚举【PracticePlanStatus】"}, (buf.validate.field).enum = {defined_only: true, not_in: [0]}]; // 计划状态：枚举【PracticePlanStatus】
+  optional int64 subject_id = 4 [(gnostic.openapi.v3.property) = {description: "学科ID"}, (buf.validate.field).int64.gt = 0]; // 学科ID
+  optional int32 page_num = 101 [(gnostic.openapi.v3.property) = {description: "页码"}, (buf.validate.field).int32 = {gte: 1, lte: 2147483647}]; // 页码
+  optional int32 page_size = 102 [(gnostic.openapi.v3.property) = {description: "每页数量"}, (buf.validate.field).int32 = {gte: 1, lte: 100}]; // 每页数量
+}
+
+// 查询练习与完成情况结果
+message PagePracticePlansResponse {
+  repeated PracticePlan items = 1 [(gnostic.openapi.v3.property) = {description: "计划"}]; // 计划
+  int32 total = 2 [(gnostic.openapi.v3.property) = {description: "总数"}]; // 总数
+}
+
+// 调整未来练习请求
+message UpdatePracticePlanRequest {
+  int64 id = 1 [(gnostic.openapi.v3.property) = {description: "计划ID"}, (buf.validate.field).int64.gt = 0]; // 计划ID
+  int32 revision = 2 [(gnostic.openapi.v3.property) = {description: "修订号"}, (buf.validate.field).int32 = {gte: 1, lte: 2147483647}]; // 修订号
+  int32 item_count = 3 [(gnostic.openapi.v3.property) = {description: "题量"}, (buf.validate.field).int32 = {gte: 1, lte: 100}]; // 题量
+  .manager.common.v1.PracticeRecurrence recurrence = 4 [(gnostic.openapi.v3.property) = {description: "重复周期：枚举【PracticeRecurrence】"}, (buf.validate.field).enum = {defined_only: true, not_in: [0]}]; // 重复周期：枚举【PracticeRecurrence】
+  string end_date = 5 [(gnostic.openapi.v3.property) = {description: "结束日期"}, (buf.validate.field).string.max_len = 10]; // 结束日期
+  string due_time = 6 [(gnostic.openapi.v3.property) = {description: "截止时刻"}, (buf.validate.field).string.max_len = 5]; // 截止时刻
+  bool stop = 7 [(gnostic.openapi.v3.property) = {description: "停止后续练习"}]; // 停止后续练习
+}
+
+// 调整未来练习结果
+message UpdatePracticePlanResponse {
+  PracticePlan plan = 1 [(gnostic.openapi.v3.property) = {description: "计划"}]; // 计划
+}
+
+// 练习计划与进度
+message PracticePlan {
+  int64 id = 1 [(gnostic.openapi.v3.property) = {description: "计划ID"}]; // 计划ID
+  int64 student_id = 2 [(gnostic.openapi.v3.property) = {description: "孩子ID"}]; // 孩子ID
+  int64 subject_id = 3 [(gnostic.openapi.v3.property) = {description: "学科ID"}]; // 学科ID
+  .manager.common.v1.PracticeSource source = 4 [(gnostic.openapi.v3.property) = {description: "来源：枚举【PracticeSource】"}]; // 来源：枚举【PracticeSource】
+  repeated int64 point_ids = 5 [(gnostic.openapi.v3.property) = {description: "知识点"}]; // 知识点
+  int32 item_count = 6 [(gnostic.openapi.v3.property) = {description: "题量"}]; // 题量
+  .manager.common.v1.PracticeRecurrence recurrence = 7 [(gnostic.openapi.v3.property) = {description: "重复周期：枚举【PracticeRecurrence】"}]; // 重复周期：枚举【PracticeRecurrence】
+  string end_date = 8 [(gnostic.openapi.v3.property) = {description: "结束日期"}]; // 结束日期
+  string due_time = 9 [(gnostic.openapi.v3.property) = {description: "截止时刻"}]; // 截止时刻
+  string start_date = 10 [(gnostic.openapi.v3.property) = {description: "开始日期"}]; // 开始日期
+  .manager.common.v1.PracticePlanStatus status = 11 [(gnostic.openapi.v3.property) = {description: "状态：枚举【PracticePlanStatus】"}]; // 状态：枚举【PracticePlanStatus】
+  int32 revision = 12 [(gnostic.openapi.v3.property) = {description: "修订号"}]; // 修订号
+  repeated PracticeSession sessions = 13 [(gnostic.openapi.v3.property) = {description: "练习列表"}]; // 练习列表
+  bool insufficient_questions = 14 [(gnostic.openapi.v3.property) = {description: "当日题量不足"}]; // 当日题量不足
+}
+
+// 练习单摘要
+message PracticeSession {
+  int64 id = 1 [(gnostic.openapi.v3.property) = {description: "练习ID"}]; // 练习ID
+  int64 plan_id = 2 [(gnostic.openapi.v3.property) = {description: "计划ID"}]; // 计划ID
+  string study_date = 3 [(gnostic.openapi.v3.property) = {description: "学习日期"}]; // 学习日期
+  string due_at = 4 [(gnostic.openapi.v3.property) = {description: "截止时间"}]; // 截止时间
+  .manager.common.v1.PracticeSessionStatus status = 5 [(gnostic.openapi.v3.property) = {description: "状态：枚举【PracticeSessionStatus】"}]; // 状态：枚举【PracticeSessionStatus】
+  string completed_at = 6 [(gnostic.openapi.v3.property) = {description: "完成时间"}]; // 完成时间
+  int32 revision = 7 [(gnostic.openapi.v3.property) = {description: "修订号"}]; // 修订号
+}

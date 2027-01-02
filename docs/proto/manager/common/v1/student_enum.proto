@@ -1,0 +1,20 @@
+syntax = "proto3";
+
+package manager.common.v1;
+
+// 学生模式下的可访问范围。
+enum StudyScope {
+  STUDY_SCOPE_UNSPECIFIED = 0; // 未指定
+  STUDY_SCOPE_FAMILY_CHILD = 1; // 家长选定的孩子及该家长有权开放的任务
+  STUDY_SCOPE_SCHOOL_TASK = 2; // 老师指定的班内学生和单个任务
+}
+
+// 学生模式结束原因。会话有效期间不填。
+enum StudyEndReason {
+  STUDY_END_REASON_UNSPECIFIED = 0; // 未指定
+  STUDY_END_REASON_MANUAL = 1; // 主动结束
+  STUDY_END_REASON_SUBMITTED = 2; // 已交卷
+  STUDY_END_REASON_EXPIRED = 3; // 会话超时
+  STUDY_END_REASON_REVOKED = 4; // 授权失效
+  STUDY_END_REASON_SWITCHED = 5; // 切换学习者或身份
+}

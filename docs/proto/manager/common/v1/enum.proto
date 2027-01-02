@@ -1,0 +1,54 @@
+syntax = "proto3";
+
+package manager.common.v1;
+
+// 通用状态。孩子归档、家庭解散或班级解散后进入归档状态。
+enum Status {
+  STATUS_UNSPECIFIED = 0; // 未指定
+  STATUS_ACTIVE = 1; // 正常使用
+  STATUS_ARCHIVED = 2; // 已归档
+}
+
+// 家庭与班级的成人成员状态。申请获批后才创建成员记录。
+enum MemberStatus {
+  MEMBER_STATUS_UNSPECIFIED = 0; // 未指定
+  MEMBER_STATUS_ACTIVE = 1; // 有效
+  MEMBER_STATUS_LEFT = 2; // 主动退出
+  MEMBER_STATUS_REMOVED = 3; // 被移除
+  MEMBER_STATUS_DISSOLVED = 4; // 所属家庭或班级已解散
+}
+
+// 家庭与班级的申请状态。申请有效期独立于二维码。
+enum ApplicationStatus {
+  APPLICATION_STATUS_UNSPECIFIED = 0; // 未指定
+  APPLICATION_STATUS_PENDING = 1; // 待审
+  APPLICATION_STATUS_APPROVED = 2; // 已通过
+  APPLICATION_STATUS_REJECTED = 3; // 已拒绝
+  APPLICATION_STATUS_WITHDRAWN = 4; // 申请人已撤回
+  APPLICATION_STATUS_EXPIRED = 5; // 申请已到期
+  APPLICATION_STATUS_CLOSED = 6; // 目标或授权范围失效，申请关闭
+}
+
+// 学习者类型。标识学习记录归属，与登录账号无关。
+enum LearnerKind {
+  LEARNER_KIND_UNSPECIFIED = 0; // 未指定
+  LEARNER_KIND_FAMILY_CHILD = 1; // 家庭孩子档案 student_profile
+  LEARNER_KIND_ROSTER_STUDENT = 2; // 班内学生 classroom_student
+}
+
+// 学习任务类型。学生模式和答卷引用同一份个人任务资格。
+enum TaskKind {
+  TASK_KIND_UNSPECIFIED = 0; // 未指定
+  TASK_KIND_PRACTICE = 1; // 练习记录 practice_session
+  TASK_KIND_HOMEWORK = 2; // 作业接收记录 homework_recipient
+  TASK_KIND_EXAM = 3; // 考生资格 exam_candidate
+  TASK_KIND_REVIEW = 4; // 复习计划 review_plan
+}
+
+// 作业和考试的单项开放权限。数据库按位合并，接口传多项。
+enum ReleaseFlag {
+  RELEASE_FLAG_UNSPECIFIED = 0; // 未指定，不可作为列表项
+  RELEASE_FLAG_SCORE = 1; // 公布成绩
+  RELEASE_FLAG_FEEDBACK = 2; // 开放讲评
+  RELEASE_FLAG_GUARDIAN = 4; // 允许获授权家长查看已开放部分
+}

@@ -1,0 +1,7 @@
+import type { FamilyGroupService } from '../../../../rpc/manager/app/v1/family_group'
+import { service } from '../../../request'
+
+/** 家庭移动端接口。 */
+export const defFamilyGroupService = service<FamilyGroupService>()({
+  GetCurrentFamily: 'GET /v1/app/family',
+})

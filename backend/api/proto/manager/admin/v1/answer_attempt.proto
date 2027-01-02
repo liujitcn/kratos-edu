@@ -1,0 +1,157 @@
+syntax = "proto3";
+
+package manager.admin.v1;
+
+import "buf/validate/validate.proto";
+import "gnostic/openapi/v3/annotations.proto";
+import "google/api/annotations.proto";
+import "manager/admin/v1/homework_task.proto";
+import "manager/common/v1/answer_enum.proto";
+import "manager/common/v1/enum.proto";
+import "manager/common/v1/task_ref.proto";
+
+// 答卷登记服务
+service AnswerAttemptService {
+  // 批量登记纸质收取
+  rpc RecordPaperBatch(RecordPaperBatchRequest) returns (RecordPaperBatchResponse) {
+    option (google.api.http) = {
+      post: "/api/v1/admin/answer/paper"
+      body: "*"
+    };
+  }
+
+  // 查询批改队列
+  rpc PageGradingQueue(PageGradingQueueRequest) returns (PageGradingQueueResponse) {
+    option (google.api.http) = {
+      get: "/api/v1/admin/answer/grading"
+    };
+  }
+
+  // 查询完整答卷及评分历史
+  rpc GetGradingSheet(GetGradingSheetRequest) returns (GetGradingSheetResponse) {
+    option (google.api.http) = {
+      get: "/api/v1/admin/answer/grading/{id}"
+    };
+  }
+}
+
+// 批量登记纸质收取请求
+message RecordPaperBatchRequest {
+  repeated PaperRecord items = 1 [(gnostic.openapi.v3.property) = {description: "逐人收取结果"}, (buf.validate.field).repeated = {min_items: 1, max_items: 500}]; // 逐人收取结果
+}
+
+// 批量登记纸质收取结果
+message RecordPaperBatchResponse {
+  repeated PaperRecordResult items = 1 [(gnostic.openapi.v3.property) = {description: "逐人处理结果"}]; // 逐人处理结果
+}
+
+// 查询批改队列请求
+message PageGradingQueueRequest {
+  optional int64 classroom_id = 1 [(gnostic.openapi.v3.property) = {description: "班级ID"}, (buf.validate.field).int64 = {gte: 1}]; // 班级ID
+  optional int64 subject_id = 2 [(gnostic.openapi.v3.property) = {description: "学科ID"}, (buf.validate.field).int64 = {gte: 1}]; // 学科ID
+  optional int64 homework_id = 3 [(gnostic.openapi.v3.property) = {description: "作业ID"}, (buf.validate.field).int64 = {gte: 1}]; // 作业ID
+  optional int64 session_id = 4 [(gnostic.openapi.v3.property) = {description: "考试场次ID"}, (buf.validate.field).int64 = {gte: 1}]; // 考试场次ID
+  optional .manager.common.v1.AttemptStatus status = 5 [(gnostic.openapi.v3.property) = {description: "答卷状态：枚举【AttemptStatus】"}, (buf.validate.field).enum = {defined_only: true, not_in: [0]}]; // 答卷状态：枚举【AttemptStatus】
+  optional .manager.common.v1.SubmissionChannel channel = 6 [(gnostic.openapi.v3.property) = {description: "提交渠道：枚举【SubmissionChannel】"}, (buf.validate.field).enum = {defined_only: true, not_in: [0]}]; // 提交渠道：枚举【SubmissionChannel】
+  string name = 7 [(gnostic.openapi.v3.property) = {description: "学生姓名"}, (buf.validate.field).string = {min_len: 0, max_len: 64}]; // 学生姓名
+  optional int32 page_num = 101 [(gnostic.openapi.v3.property) = {description: "页码"}, (buf.validate.field).int32 = {gte: 1, lte: 1000000}]; // 页码
+  optional int32 page_size = 102 [(gnostic.openapi.v3.property) = {description: "每页记录数"}, (buf.validate.field).int32 = {gte: 1, lte: 100}]; // 每页记录数
+}
+
+// 查询批改队列结果
+message PageGradingQueueResponse {
+  repeated GradingAttempt items = 1 [(gnostic.openapi.v3.property) = {description: "答卷列表"}]; // 答卷列表
+  int64 total = 2 [(gnostic.openapi.v3.property) = {description: "总条数"}]; // 总条数
+}
+
+// 查询完整答卷及评分历史请求
+message GetGradingSheetRequest {
+  int64 id = 1 [(gnostic.openapi.v3.property) = {description: "记录ID"}, (buf.validate.field).int64 = {gte: 1}]; // 记录ID
+}
+
+// 查询完整答卷及评分历史结果
+message GetGradingSheetResponse {
+  GradingAttempt attempt = 1 [(gnostic.openapi.v3.property) = {description: "答卷"}]; // 答卷
+  repeated GradingQuestion items = 2 [(gnostic.openapi.v3.property) = {description: "题面与作答"}]; // 题面与作答
+  repeated GradingAttachment attachments = 3 [(gnostic.openapi.v3.property) = {description: "私有附件"}]; // 私有附件
+  repeated GradingHistory history = 4 [(gnostic.openapi.v3.property) = {description: "历史评分"}]; // 历史评分
+}
+
+// 纸质收取明细
+message PaperRecord {
+  .manager.common.v1.TaskRef task = 1 [(gnostic.openapi.v3.property) = {description: "作业接收或考生资格"}, (buf.validate.field).required = true]; // 作业接收或考生资格
+  int32 round_no = 2 [(gnostic.openapi.v3.property) = {description: "轮次"}, (buf.validate.field).int32 = {gte: 1}]; // 轮次
+  int32 revision = 3 [(gnostic.openapi.v3.property) = {description: "当前版本"}, (buf.validate.field).int32 = {gte: 1}]; // 当前版本
+  .manager.common.v1.PaperReceipt receipt = 4 [(gnostic.openapi.v3.property) = {description: "收取结果：枚举【PaperReceipt】"}, (buf.validate.field).enum = {defined_only: true, not_in: [0]}]; // 收取结果：枚举【PaperReceipt】
+  optional int32 total_score = 5 [(gnostic.openapi.v3.property) = {description: "总分"}, (buf.validate.field).int32 = {gte: 0}]; // 总分
+  repeated GradingResult item_results = 6 [(gnostic.openapi.v3.property) = {description: "逐题结果"}, (buf.validate.field).repeated = {min_items: 0, max_items: 200}]; // 逐题结果
+  string comment = 7 [(gnostic.openapi.v3.property) = {description: "评语"}, (buf.validate.field).string = {min_len: 0, max_len: 4096}]; // 评语
+  string request_id = 8 [(gnostic.openapi.v3.property) = {description: "幂等请求号"}, (buf.validate.field).string = {min_len: 1, max_len: 64, pattern: "(?s).*\\S.*"}]; // 幂等请求号
+}
+
+// 纸质收取明细处理结果
+message PaperRecordResult {
+  .manager.common.v1.TaskRef task = 1 [(gnostic.openapi.v3.property) = {description: "原任务"}]; // 原任务
+  string request_id = 2 [(gnostic.openapi.v3.property) = {description: "原请求号"}]; // 原请求号
+  bool success = 3 [(gnostic.openapi.v3.property) = {description: "是否成功"}]; // 是否成功
+  string reason = 4 [(gnostic.openapi.v3.property) = {description: "失败原因"}]; // 失败原因
+  int32 revision = 5 [(gnostic.openapi.v3.property) = {description: "当前版本"}]; // 当前版本
+  int64 attempt_id = 6 [(gnostic.openapi.v3.property) = {description: "答卷ID"}]; // 答卷ID
+  .manager.common.v1.SubmissionChannel channel = 7 [(gnostic.openapi.v3.property) = {description: "收取渠道：枚举【SubmissionChannel】"}]; // 收取渠道：枚举【SubmissionChannel】
+  string submitted_at = 8 [(gnostic.openapi.v3.property) = {description: "交卷时间"}]; // 交卷时间
+}
+
+// 单题判定及反馈
+message GradingResult {
+  int32 seq = 1 [(gnostic.openapi.v3.property) = {description: "题序"}, (buf.validate.field).int32 = {gte: 1}]; // 题序
+  .manager.common.v1.AnswerVerdict verdict = 2 [(gnostic.openapi.v3.property) = {description: "单题判定：枚举【AnswerVerdict】"}, (buf.validate.field).enum = {defined_only: true, not_in: [0]}]; // 单题判定：枚举【AnswerVerdict】
+  optional int32 score = 3 [(gnostic.openapi.v3.property) = {description: "得分"}, (buf.validate.field).int32 = {gte: 0}]; // 得分
+  string feedback = 4 [(gnostic.openapi.v3.property) = {description: "判定依据"}, (buf.validate.field).string = {min_len: 0, max_len: 4096}]; // 判定依据
+}
+
+// 授权范围内的待批和已评答卷
+message GradingAttempt {
+  int64 id = 1 [(gnostic.openapi.v3.property) = {description: "答卷ID"}]; // 答卷ID
+  .manager.common.v1.TaskKind source_kind = 2 [(gnostic.openapi.v3.property) = {description: "任务类型：枚举【TaskKind】"}]; // 任务类型：枚举【TaskKind】
+  int64 source_id = 3 [(gnostic.openapi.v3.property) = {description: "个人任务ID"}]; // 个人任务ID
+  int32 round_no = 4 [(gnostic.openapi.v3.property) = {description: "轮次"}]; // 轮次
+  .manager.common.v1.AttemptPurpose purpose = 5 [(gnostic.openapi.v3.property) = {description: "答卷用途：枚举【AttemptPurpose】"}]; // 答卷用途：枚举【AttemptPurpose】
+  .manager.common.v1.SubmissionChannel channel = 6 [(gnostic.openapi.v3.property) = {description: "提交渠道：枚举【SubmissionChannel】"}]; // 提交渠道：枚举【SubmissionChannel】
+  .manager.common.v1.AttemptStatus status = 7 [(gnostic.openapi.v3.property) = {description: "答卷状态：枚举【AttemptStatus】"}]; // 答卷状态：枚举【AttemptStatus】
+  string submitted_at = 8 [(gnostic.openapi.v3.property) = {description: "提交时间"}]; // 提交时间
+  optional int32 total_score = 9 [(gnostic.openapi.v3.property) = {description: "总分"}]; // 总分
+  int32 grading_version = 10 [(gnostic.openapi.v3.property) = {description: "评分版本"}]; // 评分版本
+  int32 revision = 11 [(gnostic.openapi.v3.property) = {description: "答卷版本"}]; // 答卷版本
+  int64 classroom_id = 12 [(gnostic.openapi.v3.property) = {description: "班级ID"}]; // 班级ID
+  int64 subject_id = 13 [(gnostic.openapi.v3.property) = {description: "学科ID"}]; // 学科ID
+  string title = 14 [(gnostic.openapi.v3.property) = {description: "任务名称"}]; // 任务名称
+  string name = 15 [(gnostic.openapi.v3.property) = {description: "学生姓名"}]; // 学生姓名
+  int64 task_id = 16 [(gnostic.openapi.v3.property) = {description: "作业或场次ID"}]; // 作业或场次ID
+  int32 source_revision = 17 [(gnostic.openapi.v3.property) = {description: "接收或考生版本"}]; // 接收或考生版本
+}
+
+// 题目评分标准与作答
+message GradingQuestion {
+  TeachingQuestion question = 1 [(gnostic.openapi.v3.property) = {description: "题目及评分依据"}]; // 题目及评分依据
+  repeated string response = 2 [(gnostic.openapi.v3.property) = {description: "学生回答"}]; // 学生回答
+  GradingResult result = 3 [(gnostic.openapi.v3.property) = {description: "当前判定"}]; // 当前判定
+}
+
+// 已校验权限的答卷附件
+message GradingAttachment {
+  int64 file_id = 1 [(gnostic.openapi.v3.property) = {description: "底座文件ID"}]; // 底座文件ID
+  int32 sort_no = 2 [(gnostic.openapi.v3.property) = {description: "页序"}]; // 页序
+  string url = 3 [(gnostic.openapi.v3.property) = {description: "私有文件访问地址"}]; // 私有文件访问地址
+}
+
+// 只读评分版本
+message GradingHistory {
+  int32 version_no = 1 [(gnostic.openapi.v3.property) = {description: "评分版本"}]; // 评分版本
+  .manager.common.v1.GradingMethod method = 2 [(gnostic.openapi.v3.property) = {description: "评分方式：枚举【GradingMethod】"}]; // 评分方式：枚举【GradingMethod】
+  int64 grader_id = 3 [(gnostic.openapi.v3.property) = {description: "评分者ID"}]; // 评分者ID
+  optional int32 total_score = 4 [(gnostic.openapi.v3.property) = {description: "总分"}]; // 总分
+  repeated GradingResult item_results = 5 [(gnostic.openapi.v3.property) = {description: "逐题结果"}]; // 逐题结果
+  string comment = 6 [(gnostic.openapi.v3.property) = {description: "评语"}]; // 评语
+  string change_reason = 7 [(gnostic.openapi.v3.property) = {description: "改判原因"}]; // 改判原因
+  string graded_at = 8 [(gnostic.openapi.v3.property) = {description: "评分时间"}]; // 评分时间
+}

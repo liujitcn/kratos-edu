@@ -1,0 +1,838 @@
+/* 移动端遵循 Kratos 移动主题与 375 逻辑宽度的控件比例。 */
+body.hand {
+  --p: #039e8c;
+  --soft: #e9f7f5;
+  --canvas: #eef3f8;
+  --line: #e3eaf2;
+  --ink: #102232;
+  --text: #344d62;
+  --muted: #5a7083;
+  --wash: #eef4fa;
+  --blue: #1a93d8;
+  --orange: #d9880f;
+  --red: #e0324f;
+  --violet: #5f4fe0;
+  --shadow: none;
+  --page: linear-gradient(180deg, #f4f9fd 0%, #e9f1f8 60%);
+}
+body.hand.dark {
+  --p: #28f0d4;
+  --soft: #0b2c30;
+  --canvas: #060a12;
+  --bg: #101924;
+  --ink: #e9f4f6;
+  --text: #c0d1df;
+  --muted: #8aa0b4;
+  --wash: #17232f;
+  --line: #202f3d;
+  --edge: #304556;
+  --blue: #45c2ff;
+  --orange: #ffb648;
+  --red: #ff4d6d;
+  --violet: #9b8cff;
+  --page: linear-gradient(180deg, #081120, #060a12 40%);
+}
+.stage {
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 15px;
+  background: color-mix(in srgb, var(--line) 70%, var(--canvas));
+}
+.previewTools {
+  justify-content: space-between;
+  width: min(400px, 90vw);
+  font-size: 13px;
+  color: var(--text);
+}
+.mobile {
+  width: 402px;
+  height: min(860px, calc(100dvh - 92px));
+  background: var(--page);
+  display: flex;
+  flex-direction: column;
+  border-radius: 22px;
+  overflow: hidden;
+  box-shadow: 0 12px 50px #1a405226;
+  border: 1px solid var(--line);
+}
+/* HTML 中只模拟系统胶囊的占位。小程序由底座 KratosNavBar 读取实际位置。 */
+.navBar {
+  --capsule-width: 86px;
+  --nav-side: calc(var(--capsule-width) + 20px);
+  display: grid;
+  grid-template-columns: var(--nav-side) minmax(0, 1fr) var(--nav-side);
+  align-items: center;
+  height: calc(44px + env(safe-area-inset-top, 0px));
+  padding-top: env(safe-area-inset-top, 0px);
+  border-bottom: 1px solid var(--line);
+  background: var(--bg);
+  flex: none;
+}
+.navBar > div {
+  display: flex;
+  padding-left: 14px;
+}
+.navBar > b {
+  font-size: 16px;
+  font-weight: 500;
+  white-space: nowrap;
+  text-align: center;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.navBar .ib {
+  height: 28px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  color: var(--p);
+}
+.navBar .text {
+  font-size: 14px;
+  min-height: 40px;
+  min-width: 40px;
+}
+.mpCapsule {
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  justify-self: end;
+  justify-content: space-evenly;
+  width: var(--capsule-width);
+  margin-right: 8px;
+  height: 32px;
+  border: 1px solid color-mix(in srgb, currentColor 15%, transparent);
+  border-radius: 18px;
+  color: var(--ink);
+  background: color-mix(in srgb, var(--bg) 90%, transparent);
+}
+.mpCapsule::before {
+  content: '';
+  width: 1px;
+  height: 18px;
+  order: 1;
+  background: color-mix(in srgb, currentColor 18%, transparent);
+}
+.mpCapsule i:first-child {
+  width: 4px;
+  height: 4px;
+  margin: 0 7px;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow:
+    -7px 0 currentColor,
+    7px 0 currentColor;
+}
+.mpCapsule i:last-child {
+  order: 2;
+  width: 17px;
+  height: 17px;
+  border: 2px solid;
+  border-radius: 50%;
+  background: radial-gradient(circle, currentColor 3px, transparent 3.5px);
+}
+.studyTime {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 7px;
+  font-size: 13px;
+  color: var(--p);
+  background: var(--soft);
+}
+.studyTime b {
+  font-variant-numeric: tabular-nums;
+}
+.mobile main {
+  gap: 12px;
+  scrollbar-width: none;
+  padding: 14px 14px 22px;
+}
+.mobile .cap {
+  padding: 13px 15px;
+  min-height: 48px;
+}
+.mobile .pad {
+  padding: 14px 15px;
+}
+.hand .btn:not(.text) {
+  height: 36px;
+  border-radius: 6px;
+}
+.hand .wide {
+  width: 100%;
+  height: 43px !important;
+  font-size: 15px;
+}
+.pad .wide {
+  margin-top: 12px;
+}
+.hand .field {
+  margin-bottom: 14px;
+  align-items: center;
+  gap: 7px;
+}
+.hand .field > span {
+  width: 70px;
+  text-align: left;
+}
+.hand .field:last-child {
+  margin: 0;
+}
+.hand input:not([type='radio']):not([type='checkbox']),
+.hand select {
+  height: 37px;
+  border-radius: 6px;
+}
+.hand textarea {
+  height: 96px;
+}
+.hand .notice {
+  margin: 8px 0;
+}
+.hand main > .notice {
+  margin: 0;
+  background: color-mix(in srgb, var(--p) 7%, var(--bg));
+}
+.hand .segment {
+  width: 100%;
+  border: 0;
+  background: var(--wash);
+  padding: 3px;
+  border-radius: 7px;
+}
+.hand .segment .btn {
+  flex: 1;
+  background: none;
+  color: var(--muted);
+  padding: 0 7px;
+  height: 31px;
+}
+.hand .segment .on {
+  background: var(--bg);
+  color: var(--p);
+  box-shadow: 0 1px 5px #01172b0e;
+}
+.hand .segment + .field {
+  margin-top: 12px;
+}
+.hand .markRow {
+  gap: 8px;
+  font-size: 13px;
+}
+.hand .markRow input {
+  width: 54px;
+}
+.hand .sheet {
+  padding: 14px;
+  font-size: 13px;
+}
+.hand .sheet h3 {
+  font-size: 16px;
+}
+.dock {
+  height: calc(60px + env(safe-area-inset-bottom));
+  padding-bottom: env(safe-area-inset-bottom);
+  background: var(--bg);
+  border-top: 1px solid var(--line);
+  display: flex;
+  align-items: stretch;
+  flex-shrink: 0;
+}
+.dock button {
+  flex: 1;
+  flex-direction: column;
+  font-size: 11px;
+  color: var(--muted);
+  gap: 4px;
+}
+.dock .dot::after {
+  top: -1px;
+  right: -3px;
+}
+.summary {
+  padding: 16px 14px 12px;
+}
+.initial {
+  font-size: 19px;
+  font-weight: 600;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  color: var(--p);
+  border: 1px solid var(--soft);
+  background: linear-gradient(145deg, var(--soft), color-mix(in srgb, var(--p) 18%, var(--bg)));
+}
+.child {
+  text-align: left;
+  justify-content: flex-start;
+  gap: 10px;
+}
+.child h3 {
+  margin-bottom: 2px;
+}
+.child small {
+  display: block;
+}
+.days {
+  margin-top: 16px;
+  gap: 4px;
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+}
+.days button {
+  height: 51px;
+  flex: 1;
+  flex-direction: column;
+  gap: 3px;
+  border-radius: 6px;
+}
+.days .chosen {
+  background: var(--p);
+}
+.days .chosen * {
+  color: var(--on);
+}
+.shortcuts {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  padding: 14px 5px;
+  gap: 3px;
+}
+.shortcuts button {
+  display: flex;
+  flex-direction: column;
+  font-size: 12px;
+  gap: 7px;
+  font-weight: 500;
+}
+.shortcuts .tile {
+  width: 38px;
+  height: 38px;
+}
+.block {
+  padding: 3px 2px 0;
+}
+.block h3:before {
+  content: '';
+  display: inline-block;
+  width: 3px;
+  height: 14px;
+  border-radius: 3px;
+  margin-right: 7px;
+  background: var(--p);
+  vertical-align: -1px;
+}
+.taskCard {
+  display: flex;
+  width: 100%;
+  text-align: left;
+  justify-content: flex-start;
+  align-items: flex-start;
+  padding: 14px 13px;
+  gap: 11px;
+}
+.taskCard > div {
+  flex: 1;
+}
+.taskCard b {
+  font-size: 15px;
+  font-weight: 600;
+}
+.taskCard small {
+  display: block;
+  margin-top: 5px;
+}
+.taskCard small svg {
+  vertical-align: -2px;
+}
+.hand .graph {
+  height: auto;
+}
+.hand .graph text {
+  font-size: 10px;
+}
+.skill + .skill {
+  margin-top: 15px;
+}
+.skill .bar {
+  margin-top: 7px;
+  background: var(--wash);
+}
+.mMetrics {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.mMetrics button {
+  justify-content: flex-start;
+  gap: 13px;
+  padding: 12px 15px;
+  text-align: left;
+}
+.mMetrics b {
+  display: block;
+  font-size: 23px;
+  line-height: 1.2;
+  margin-top: 3px;
+}
+.triplet {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  text-align: center;
+}
+.triplet b {
+  display: block;
+  font-size: 21px;
+  color: var(--p);
+  margin-bottom: 3px;
+}
+.triplet > div + div {
+  border-left: 1px solid var(--line);
+}
+.photos {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.shareLine {
+  margin-top: 12px;
+  text-align: right;
+}
+.photoAdd,
+.thumb {
+  width: 100%;
+  height: 145px;
+  overflow: hidden;
+  position: relative;
+  font-size: 12px;
+  padding: 10px;
+}
+.thumb .sheet {
+  width: 420%;
+  transform: scale(0.24);
+  transform-origin: top left;
+  position: absolute;
+  top: 0;
+  left: 0;
+  box-shadow: none;
+}
+.thumb {
+  border: 1px solid var(--line);
+  border-radius: 5px;
+}
+.photo {
+  font-size: 12px;
+}
+.familyIntro {
+  text-align: center;
+  padding: 42px 16px 18px;
+}
+.familyIntro .tile {
+  width: 58px;
+  height: 58px;
+  border-radius: 18px;
+}
+.familyIntro .tile svg {
+  width: 30px;
+  height: 30px;
+}
+.familyIntro h2 {
+  margin: 16px 0 8px;
+}
+.familyIntro p {
+  color: var(--muted);
+  max-width: 260px;
+  margin: 0 auto;
+}
+.familyChoice {
+  width: 100%;
+  padding: 20px 16px;
+  gap: 12px;
+  text-align: left;
+}
+.familyChoice span:nth-child(2) {
+  flex: 1;
+  font-size: 16px;
+}
+.familyChoice small {
+  display: block;
+  margin-top: 5px;
+  line-height: 1.5;
+}
+.familyChoice > svg {
+  color: var(--muted);
+}
+.mobile .cap h3,
+.mobile .row b,
+.mobile .child h3 {
+  overflow-wrap: anywhere;
+}
+.scanner {
+  height: 360px;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 32px;
+  background: #15202c;
+  color: white;
+}
+.scanner > div {
+  padding: 36px;
+  color: #67868d;
+  outline: 2px solid #28f0d4;
+  border-radius: 6px;
+  position: relative;
+}
+.scanner > div:after {
+  content: '';
+  position: absolute;
+  left: 3px;
+  right: 3px;
+  height: 2px;
+  top: 58%;
+  background: #28f0d4;
+  box-shadow: 0 1px 10px #28f0d4;
+}
+@media (max-width: 520px) {
+  .mobile {
+    border: none;
+    width: 100%;
+    height: 100dvh;
+    box-shadow: none;
+    border-radius: 0;
+  }
+  .previewTools {
+    display: none;
+  }
+  .hand dialog {
+    max-width: 93vw;
+  }
+  .hand .dialogBody {
+    padding: 15px;
+  }
+  .dialogBody .grid {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 370px) {
+  .navBar > b {
+    font-size: 15px;
+  }
+  .child small {
+    font-size: 10px;
+  }
+  .mobile main {
+    padding: 10px;
+  }
+  .summary {
+    padding: 11px;
+  }
+  .hand .btn.soft {
+    font-size: 12px;
+    padding: 0 9px;
+  }
+  .mline {
+    gap: 7px;
+  }
+  .initial {
+    height: 34px;
+    width: 34px;
+  }
+  .taskCard {
+    padding: 12px 10px;
+    gap: 8px;
+  }
+}
+
+.reportNav {
+  display: grid;
+  gap: 10px;
+}
+.reportNav .between,
+.selectRow .flex {
+  gap: 6px;
+}
+.reportNav .between select:first-child,
+.selectRow > select {
+  max-width: 46%;
+  min-width: 0;
+}
+.selectRow .flex {
+  flex-shrink: 0;
+}
+.selectRow .tag,
+.reportNav .tag {
+  padding: 3px 8px;
+}
+.reportNav .btn.text {
+  font-size: 13px;
+  gap: 4px;
+}
+.hand .segment.subjects {
+  background: var(--line);
+  padding: 4px;
+}
+.hand .segment.subjects .btn {
+  height: 34px;
+}
+.mobile .reportMetrics b {
+  font-size: 20px;
+}
+.mobile .trendRow {
+  grid-template-columns: 52px minmax(68px, 1fr) 42px 38px 14px;
+  gap: 6px;
+  min-height: 48px;
+}
+.mobile .loads {
+  grid-template-columns: 1fr 1fr;
+  gap: 12px 16px;
+}
+.mobile .loads small {
+  display: none;
+}
+.mobile .loads b {
+  margin-left: auto;
+}
+.mobile .staffList .row b {
+  font-weight: 500;
+}
+@media (max-width: 370px) {
+  .selectRow,
+  .reportNav .between {
+    gap: 4px;
+  }
+  .selectRow select,
+  .reportNav select {
+    padding: 0 5px;
+    font-size: 13px;
+  }
+  .reportNav .btn.text {
+    font-size: 12px;
+  }
+  .mobile .trendRow {
+    gap: 3px;
+  }
+  .mobile .watchRow {
+    gap: 4px;
+  }
+  .mobile .watchRow small {
+    font-size: 11px;
+  }
+  .mobile .reportMetrics b {
+    font-size: 18px;
+  }
+}
+
+/* KratosMyPage 的资料卡、扩展区和设置列表。 */
+.accountCard {
+  padding: 18px 16px;
+  gap: 13px;
+  text-align: left;
+}
+.accountCard div {
+  min-width: 0;
+  flex: 1;
+}
+.accountCard b,
+.accountCard small {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.accountCard b {
+  font-size: 17px;
+}
+.accountCard small {
+  margin-top: 4px;
+  font-size: 11px;
+}
+.accountCard > span:last-child {
+  font-size: 12px;
+  color: var(--p);
+  background: var(--soft);
+  padding: 7px 10px;
+  border-radius: 6px;
+  white-space: nowrap;
+}
+.accountLinks {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 5px;
+}
+.accountLinks button {
+  flex-direction: column;
+  font-size: 13px;
+  color: var(--text);
+}
+.accountLinks svg {
+  color: var(--p);
+}
+.settingGroup {
+  display: grid;
+  gap: 9px;
+}
+.settingGroup h3 {
+  color: var(--muted);
+  font-size: 13px;
+  margin: 4px 0 0 4px;
+  font-weight: 500;
+}
+.settingGroup .mline {
+  min-height: 64px;
+  gap: 12px;
+  font-size: 15px;
+}
+.settingGroup small {
+  font-size: 13px;
+}
+.settingGroup .tile,
+.openMail .tile {
+  height: 38px;
+  width: 38px;
+  border-radius: 10px;
+}
+.hand .memberSave .wide {
+  margin-top: 0;
+}
+.hand .gender {
+  gap: 9px;
+}
+.hand .mockPassword {
+  width: auto;
+}
+/* 分类与阅读状态相互独立，操作留在胶囊下方的内容区。 */
+.mailTop {
+  min-height: 28px;
+  font-weight: 500;
+  color: var(--text);
+}
+.mailChips {
+  display: flex;
+  gap: 7px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.hand .mailChips .btn {
+  flex: 1;
+  font-size: 13px;
+  border-radius: 18px;
+  padding: 0 11px;
+  height: 33px;
+  border-color: transparent;
+}
+.hand .mailChips .soft {
+  background: var(--p);
+  color: var(--on);
+}
+.hand .mailTabs {
+  background: var(--line);
+}
+.mailItem {
+  position: relative;
+}
+.newMail::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: var(--red);
+}
+.openMail {
+  width: 100%;
+  text-align: left;
+  gap: 12px;
+  padding: 16px 15px 4px;
+  justify-content: flex-start;
+}
+.openMail b,
+.openMail small {
+  display: block;
+}
+.openMail b {
+  font-size: 15px;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+.newMail b {
+  font-weight: 600;
+}
+.openMail small {
+  margin-top: 6px;
+}
+.openMail time {
+  margin-left: 12px;
+}
+.mailOps {
+  display: flex;
+  justify-content: flex-end;
+  padding: 0 15px 7px;
+  font-size: 13px;
+}
+.mailOps .btn.text {
+  min-height: 32px;
+  min-width: 37px;
+}
+.mailEmpty {
+  padding: 70px 0;
+  text-align: center;
+}
+.mailEmpty .tile {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+}
+.mailEmpty h3 {
+  margin: 14px 0 5px;
+}
+@media (max-width: 370px) {
+  .accountCard {
+    padding: 14px 12px;
+    gap: 9px;
+  }
+  .accountCard > span:last-child {
+    padding: 6px;
+  }
+  .hand .mailChips .btn {
+    padding: 0 7px;
+  }
+  .hand .gender {
+    gap: 6px;
+    font-size: 13px;
+  }
+  .settingGroup .mline {
+    font-size: 14px;
+    gap: 7px;
+  }
+}
+
+.mailTop .flex {
+  gap: 6px;
+  min-width: 0;
+}
+.mailTop select {
+  padding: 0 6px;
+  font-size: 13px;
+}
+.mailTop select[data-field='学科'] {
+  flex: none;
+}
+@media (max-width: 370px) {
+  .mailTop {
+    gap: 6px;
+  }
+  .mailTop select {
+    padding: 0 3px;
+  }
+  .mailTop .btn.text {
+    font-size: 13px;
+  }
+}

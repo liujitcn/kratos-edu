@@ -1,0 +1,35 @@
+syntax = "proto3";
+
+package manager.common.v1;
+
+// 练习来源。
+enum PracticeSource {
+  PRACTICE_SOURCE_UNSPECIFIED = 0; // 未指定
+  PRACTICE_SOURCE_GUARDIAN = 1; // 家长安排
+  PRACTICE_SOURCE_SELF = 2; // 学生自主练习
+  PRACTICE_SOURCE_SIMILAR = 3; // 同类新题再练
+}
+
+// 练习计划重复周期。
+enum PracticeRecurrence {
+  PRACTICE_RECURRENCE_UNSPECIFIED = 0; // 未指定
+  PRACTICE_RECURRENCE_ONCE = 1; // 单次
+  PRACTICE_RECURRENCE_DAILY = 2; // 每日
+}
+
+// 练习计划状态。停用只影响后续生成。
+enum PracticePlanStatus {
+  PRACTICE_PLAN_STATUS_UNSPECIFIED = 0; // 未指定
+  PRACTICE_PLAN_STATUS_ACTIVE = 1; // 生效中
+  PRACTICE_PLAN_STATUS_COMPLETED = 2; // 已完成
+  PRACTICE_PLAN_STATUS_STOPPED = 3; // 已停用
+}
+
+// 一次实际练习的完成状态。
+enum PracticeSessionStatus {
+  PRACTICE_SESSION_STATUS_UNSPECIFIED = 0; // 未指定
+  PRACTICE_SESSION_STATUS_PENDING = 1; // 待练习
+  PRACTICE_SESSION_STATUS_IN_PROGRESS = 2; // 练习中
+  PRACTICE_SESSION_STATUS_COMPLETED = 3; // 已完成
+  PRACTICE_SESSION_STATUS_AWAITING_ASSESSMENT = 4; // 待自评或家长确认
+}

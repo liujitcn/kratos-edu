@@ -1,0 +1,41 @@
+syntax = "proto3";
+
+package manager.app.v1;
+
+import "buf/validate/validate.proto";
+import "gnostic/openapi/v3/annotations.proto";
+import "google/api/annotations.proto";
+import "manager/common/v1/question_enum.proto";
+
+// 练习选题服务
+service QuestionItemService {
+  // 查询共享题量与出题规则
+  rpc ListPracticeChoices(ListPracticeChoicesRequest) returns (ListPracticeChoicesResponse) {
+    option (google.api.http) = {
+      get: "/api/v1/app/question/choices"
+    };
+  }
+}
+
+// 查询共享题量与出题规则请求
+message ListPracticeChoicesRequest {
+  int64 grade_id = 1 [(gnostic.openapi.v3.property) = {description: "年级ID"}, (buf.validate.field).int64.gt = 0]; // 年级ID
+  int64 subject_id = 2 [(gnostic.openapi.v3.property) = {description: "学科ID"}, (buf.validate.field).int64.gt = 0]; // 学科ID
+  repeated int64 point_ids = 3 [(gnostic.openapi.v3.property) = {description: "知识点列表"}, (buf.validate.field).repeated = {max_items: 100, items: {int64: {gt: 0}}, unique: true}]; // 知识点列表
+}
+
+// 查询共享题量与出题规则结果
+message ListPracticeChoicesResponse {
+  repeated PracticeChoice items = 1 [(gnostic.openapi.v3.property) = {description: "可选题目"}]; // 可选题目
+  int32 total = 2 [(gnostic.openapi.v3.property) = {description: "固定题总量"}]; // 固定题总量
+}
+
+// 共享选题摘要
+message PracticeChoice {
+  .manager.common.v1.QuestionKind kind = 1 [(gnostic.openapi.v3.property) = {description: "题型：枚举【QuestionKind】"}]; // 题型：枚举【QuestionKind】
+  .manager.common.v1.QuestionDifficulty difficulty = 2 [(gnostic.openapi.v3.property) = {description: "难度：枚举【QuestionDifficulty】"}]; // 难度：枚举【QuestionDifficulty】
+  int32 count = 3 [(gnostic.openapi.v3.property) = {description: "可选数量"}]; // 可选数量
+  optional int64 rule_id = 4 [(gnostic.openapi.v3.property) = {description: "规则ID"}]; // 规则ID
+  string name = 5 [(gnostic.openapi.v3.property) = {description: "规则名称"}]; // 规则名称
+  repeated int64 point_ids = 6 [(gnostic.openapi.v3.property) = {description: "知识点列表"}]; // 知识点列表
+}
